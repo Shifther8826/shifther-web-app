@@ -2184,5 +2184,440 @@ Do not stop now. What you continue will eventually produce.`,
     "What blessing from God do I need to receive as I enter the next month?",
   prayerFocus:
     "Lord, bless me, keep me, shine upon me, and give me peace."
+  },
+{
+  month: 10,
+  year: 2026,
+  week: "Week 1 — Discern the Season",
+  day: 1,
+  scripture: "Ecclesiastes 3:1",
+  verse: "To every thing there is a season, and a time to every purpose under the heaven.",
+  reflection:
+    "Every season has purpose. Some seasons are for building, some are for waiting, some are for healing, and some are for harvest. When you understand that God works through seasons, you can stop fighting the process and begin asking Him what this season is meant to produce in you.",
+  heartWork:
+    "What season do I believe I am in right now, and what might God be teaching me through it?",
+  prayerFocus:
+    "Lord, help me discern the season I am in and trust Your purpose in it."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 1 — Discern the Season",
+  day: 2,
+  scripture: "1 Chronicles 12:32",
+  verse: "And of the children of Issachar, which were men that had understanding of the times, to know what Israel ought to do.",
+  reflection:
+    "Discernment helps you know what to do in the season you are in. The sons of Issachar understood the times and knew how to respond. You do not only need information; you need spiritual understanding so you can move with wisdom.",
+  heartWork:
+    "Where do I need God to give me understanding instead of just information?",
+  prayerFocus:
+    "Lord, give me wisdom to understand the times and know what to do."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 1 — Discern the Season",
+  day: 3,
+  scripture: "Psalm 31:15",
+  verse: "My times are in thy hand.",
+  reflection:
+    "Your times are in God’s hands. That means your process, your delay, your development, your open doors, and your next season are not outside of His care. Even when timing feels uncomfortable, God is still holding you.",
+  heartWork:
+    "Where have I been anxious about timing instead of trusting God’s hand?",
+  prayerFocus:
+    "Lord, I place my times, seasons, and future back into Your hands."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 1 — Discern the Season",
+  day: 4,
+  scripture: "Daniel 2:21",
+  verse: "And he changeth the times and the seasons.",
+  reflection:
+    "God is Lord over changing seasons. When seasons shift, He is not surprised. He knows how to remove, establish, reposition, and prepare. Change may feel uncertain to you, but it is never uncertain to Him.",
+  heartWork:
+    "What change do I need to trust God with instead of fearing it?",
+  prayerFocus:
+    "Lord, help me trust You as the One who changes times and seasons."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 1 — Discern the Season",
+  day: 5,
+  scripture: "Habakkuk 2:3",
+  verse: "For the vision is yet for an appointed time... though it tarry, wait for it.",
+  reflection:
+    "The vision has an appointed time. Delay does not mean denial, and waiting does not mean God forgot. Some promises require preparation before manifestation. Do not grow weary because it has not appeared yet. Wait with faith.",
+  heartWork:
+    "What vision do I need to keep trusting God for, even while I wait?",
+  prayerFocus:
+    "Lord, strengthen me to wait for the appointed time without losing faith."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 1 — Discern the Season",
+  day: 6,
+  scripture: "Psalm 90:12",
+  verse: "So teach us to number our days, that we may apply our hearts unto wisdom.",
+  reflection:
+    "Wisdom teaches you how to steward time. Every season should not be handled the same way. Ask God how to use your days well, where to focus, what to release, and what deserves your attention now.",
+  heartWork:
+    "How can I steward this season with more wisdom?",
+  prayerFocus:
+    "Lord, teach me to number my days and apply my heart to wisdom."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 1 — Discern the Season",
+  day: 7,
+  scripture: "Isaiah 43:19",
+  verse: "Behold, I will do a new thing; now it shall spring forth.",
+  reflection:
+    "Sometimes a new thing begins before you fully recognize it. God may already be causing something to spring forth, but weariness can make it hard to perceive. Ask Him to open your eyes to the new thing He is doing.",
+  heartWork:
+    "What new thing might God be doing that I have not fully recognized yet?",
+  prayerFocus:
+    "Lord, open my eyes to see the new thing You are doing in this season."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 2 — Release What Cannot Go Forward",
+  day: 8,
+  scripture: "Isaiah 43:18",
+  verse: "Remember ye not the former things, neither consider the things of old.",
+  reflection:
+    "Some seasons require release. You cannot fully embrace what God is doing while continually rehearsing what was. Remembering the former thing too long can keep your heart tied to a place God is calling you beyond.",
+  heartWork:
+    "What former thing have I been rehearsing that I need to release?",
+  prayerFocus:
+    "Lord, help me release the former thing so I can receive what You are doing now."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 2 — Release What Cannot Go Forward",
+  day: 9,
+  scripture: "John 15:2",
+  verse: "Every branch that beareth fruit, he purgeth it, that it may bring forth more fruit.",
+  reflection:
+    "Pruning is not punishment. God prunes what is fruitful so it can become more fruitful. Some things may be removed in this season, not because you failed, but because God is preparing you to carry more.",
+  heartWork:
+    "Where might God be pruning me so I can become more fruitful?",
+  prayerFocus:
+    "Lord, help me trust Your pruning and surrender to Your process."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 2 — Release What Cannot Go Forward",
+  day: 10,
+  scripture: "Philippians 3:13",
+  verse: "Forgetting those things which are behind, and reaching forth unto those things which are before.",
+  reflection:
+    "Reaching forward requires letting go. You cannot keep one hand on yesterday and fully embrace tomorrow. God gives grace to release what is behind so you can reach for what is before you.",
+  heartWork:
+    "What do I need to let go of so I can reach forward?",
+  prayerFocus:
+    "Lord, help me release what is behind and reach toward what is before me."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 2 — Release What Cannot Go Forward",
+  day: 11,
+  scripture: "Hebrews 12:1",
+  verse: "Let us lay aside every weight, and the sin which doth so easily beset us.",
+  reflection:
+    "Not every weight looks wrong at first. Some weights are old responsibilities, fears, habits, thoughts, or relationships that slow down obedience. This season may require laying aside what has been draining your strength.",
+  heartWork:
+    "What weight has been slowing down my obedience?",
+  prayerFocus:
+    "Lord, show me what to lay aside so I can run with endurance."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 2 — Release What Cannot Go Forward",
+  day: 12,
+  scripture: "Matthew 9:17",
+  verse: "Neither do men put new wine into old bottles.",
+  reflection:
+    "New wine requires a new wineskin. God may be changing your capacity, mindset, structure, or rhythm so you can carry what is next. Do not cling to old containers when God is preparing you for new wine.",
+  heartWork:
+    "What old structure or mindset cannot carry what God is doing next?",
+  prayerFocus:
+    "Lord, make me ready to carry the new wine with wisdom and humility."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 2 — Release What Cannot Go Forward",
+  day: 13,
+  scripture: "2 Corinthians 5:17",
+  verse: "Old things are passed away; behold, all things are become new.",
+  reflection:
+    "In Christ, old things do not have the final say. God gives new identity, new grace, and new direction. Do not grow weary by continually answering to an old version of yourself that God has already redeemed.",
+  heartWork:
+    "What old identity do I need to stop agreeing with?",
+  prayerFocus:
+    "Lord, help me walk in the new life You have given me."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 2 — Release What Cannot Go Forward",
+  day: 14,
+  scripture: "Ecclesiastes 3:6",
+  verse: "A time to get, and a time to lose; a time to keep, and a time to cast away.",
+  reflection:
+    "There is a time to keep and a time to cast away. Discernment helps you know the difference. Releasing what cannot go forward creates space for what God is assigning to your next season.",
+  heartWork:
+    "What do I need to keep, and what do I need to cast away in this season?",
+  prayerFocus:
+    "Lord, give me discernment to release what cannot go forward."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 3 — Do Not Grow Weary",
+  day: 15,
+  scripture: "Galatians 6:9",
+  verse: "And let us not be weary in well doing: for in due season we shall reap, if we faint not.",
+  reflection:
+    "Do not grow weary. Weariness can make you question the seed, the soil, and the promise. But God says there is a due season. Your obedience is not wasted. Keep sowing, keep believing, and do not faint before the harvest.",
+  heartWork:
+    "Where have I become weary in doing what God told me to do?",
+  prayerFocus:
+    "Lord, strengthen me not to faint before my due season."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 3 — Do Not Grow Weary",
+  day: 16,
+  scripture: "James 1:4",
+  verse: "But let patience have her perfect work, that ye may be perfect and entire, wanting nothing.",
+  reflection:
+    "Patience has a work to do. Some things cannot mature overnight. God uses time, process, and endurance to produce wholeness. Do not despise the part of the season that is making you mature.",
+  heartWork:
+    "What process have I been resisting that may be maturing me?",
+  prayerFocus:
+    "Lord, help me let patience complete its work in me."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 3 — Do Not Grow Weary",
+  day: 17,
+  scripture: "Psalm 1:3",
+  verse: "And he shall be like a tree planted by the rivers of water, that bringeth forth his fruit in his season.",
+  reflection:
+    "Fruit comes in season. A tree does not panic because fruit is not visible every day. It stays planted. Your assignment is to remain rooted in God so fruit can come in the right time.",
+  heartWork:
+    "Where do I need to stay planted instead of uprooting myself too soon?",
+  prayerFocus:
+    "Lord, keep me planted by the waters and fruitful in my season."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 3 — Do Not Grow Weary",
+  day: 18,
+  scripture: "Mark 4:27",
+  verse: "And should sleep, and rise night and day, and the seed should spring and grow up, he knoweth not how.",
+  reflection:
+    "Seeds grow even when you do not know how. Some growth is hidden beneath the surface before it is visible above ground. Do not grow weary because you cannot see everything yet. God is still working.",
+  heartWork:
+    "Where do I need to trust hidden growth?",
+  prayerFocus:
+    "Lord, help me trust what You are growing beneath the surface."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 3 — Do Not Grow Weary",
+  day: 19,
+  scripture: "Colossians 2:7",
+  verse: "Rooted and built up in him, and stablished in the faith.",
+  reflection:
+    "You are not only being built upward; you are being rooted downward. Roots are often unseen, but they determine stability. Let God deepen you before He expands you.",
+  heartWork:
+    "What root system is God strengthening in me right now?",
+  prayerFocus:
+    "Lord, root me deeper in You and establish me in faith."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 3 — Do Not Grow Weary",
+  day: 20,
+  scripture: "Hebrews 10:36",
+  verse: "For ye have need of patience, that, after ye have done the will of God, ye might receive the promise.",
+  reflection:
+    "There is a space between obedience and receiving the promise. That space requires patience. Do not quit after doing the will of God. Stay faithful long enough to receive what He promised.",
+  heartWork:
+    "Where do I need patience after obedience?",
+  prayerFocus:
+    "Lord, give me patience to remain faithful until the promise is fulfilled."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 3 — Do Not Grow Weary",
+  day: 21,
+  scripture: "1 Corinthians 15:58",
+  verse: "Be ye stedfast, unmoveable, always abounding in the work of the Lord.",
+  reflection:
+    "Your labor in the Lord is not in vain. Weariness can make you feel like nothing is working, nothing is changing, and nothing matters. But God sees faithful labor. Stay steadfast. It counts.",
+  heartWork:
+    "Where do I need to become steadfast again?",
+  prayerFocus:
+    "Lord, remind me that my labor in You is not in vain."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 4 — Prepare for Harvest",
+  day: 22,
+  scripture: "Genesis 8:22",
+  verse: "While the earth remaineth, seedtime and harvest... shall not cease.",
+  reflection:
+    "Seedtime and harvest are part of God’s order. What you sow matters. Some seasons are for planting, some are for watering, and some are for gathering. Trust God with the full process.",
+  heartWork:
+    "What seed have I been sowing, and what harvest am I trusting God for?",
+  prayerFocus:
+    "Lord, help me honor seedtime and trust You for harvest."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 4 — Prepare for Harvest",
+  day: 23,
+  scripture: "Psalm 126:5",
+  verse: "They that sow in tears shall reap in joy.",
+  reflection:
+    "Tears can become harvest. God does not waste the painful places where you kept obeying, kept praying, and kept sowing. What was sown in tears can be gathered in joy.",
+  heartWork:
+    "Where have I sown through tears and need to believe God for joy?",
+  prayerFocus:
+    "Lord, turn what I have sown in tears into a harvest of joy."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 4 — Prepare for Harvest",
+  day: 24,
+  scripture: "John 4:35",
+  verse: "Lift up your eyes, and look on the fields; for they are white already to harvest.",
+  reflection:
+    "Sometimes harvest requires lifted eyes. Weariness can make you look down, but Jesus says to look at the fields. There may be opportunity, fruit, and readiness around you that you have not noticed.",
+  heartWork:
+    "Where do I need to lift my eyes and see what God is showing me?",
+  prayerFocus:
+    "Lord, lift my eyes to see the harvest You are preparing."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 4 — Prepare for Harvest",
+  day: 25,
+  scripture: "2 Corinthians 9:6",
+  verse: "He which soweth bountifully shall reap also bountifully.",
+  reflection:
+    "Sowing reveals expectation. When you sow with faith, generosity, obedience, and consistency, you are participating in God’s harvest principle. Do not let fear make you sow sparingly in a season that requires faith.",
+  heartWork:
+    "Where is God asking me to sow with greater faith?",
+  prayerFocus:
+    "Lord, help me sow with faith, wisdom, and expectation."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 4 — Prepare for Harvest",
+  day: 26,
+  scripture: "Proverbs 10:5",
+  verse: "He that gathereth in summer is a wise son: but he that sleepeth in harvest is a son that causeth shame.",
+  reflection:
+    "Harvest must be stewarded. When God brings fruit, wisdom is needed to gather, manage, and honor what He has released. Do not mishandle harvest because of distraction, fear, or lack of preparation.",
+  heartWork:
+    "How can I better steward what God is placing in my hands?",
+  prayerFocus:
+    "Lord, give me wisdom to steward the harvest well."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 4 — Prepare for Harvest",
+  day: 27,
+  scripture: "John 15:5",
+  verse: "He that abideth in me, and I in him, the same bringeth forth much fruit.",
+  reflection:
+    "Fruitfulness comes from abiding. You do not have to force what only connection with Christ can produce. Stay close to Him, and fruit will come from your life in the right season.",
+  heartWork:
+    "Where have I been striving instead of abiding?",
+  prayerFocus:
+    "Lord, teach me to abide in You and bear lasting fruit."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 4 — Prepare for Harvest",
+  day: 28,
+  scripture: "Psalm 67:6",
+  verse: "Then shall the earth yield her increase; and God, even our own God, shall bless us.",
+  reflection:
+    "Increase belongs to God. He knows how to cause the earth to yield, the seed to grow, and the harvest to come forth. Receive His blessing with gratitude and humility.",
+  heartWork:
+    "Where do I need to thank God for the increase He has already released?",
+  prayerFocus:
+    "Lord, thank You for increase, fruitfulness, and blessing in due season."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 5 — Trust God for What Is Next",
+  day: 29,
+  scripture: "Deuteronomy 31:8",
+  verse: "And the LORD, he it is that doth go before thee.",
+  reflection:
+    "God goes before you into the next season. You are not stepping into the unknown alone. He is already there, preparing, leading, covering, and making a way.",
+  heartWork:
+    "What next step do I need to trust God with?",
+  prayerFocus:
+    "Lord, go before me and help me move forward without fear."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 5 — Trust God for What Is Next",
+  day: 30,
+  scripture: "Joshua 1:9",
+  verse: "Be strong and of a good courage; be not afraid.",
+  reflection:
+    "New seasons require courage. God did not tell Joshua to be courageous because there would be no challenges. He told him to be courageous because God would be with him wherever he went.",
+  heartWork:
+    "Where do I need courage for the next season?",
+  prayerFocus:
+    "Lord, strengthen me with courage and remind me that You are with me."
+},
+{
+  month: 10,
+  year: 2026,
+  week: "Week 5 — Trust God for What Is Next",
+  day: 31,
+  scripture: "Philippians 1:6",
+  verse: "He which hath begun a good work in you will perform it until the day of Jesus Christ.",
+  reflection:
+    "God finishes what He starts. As October closes, remember that your season is not wasted, your growth is not invisible, and your process is not unfinished. The God who began the good work will complete it.",
+  heartWork:
+    "What good work do I need to trust God to complete in me?",
+  prayerFocus:
+    "Lord, complete the good work You have begun in me."
 }
-];
+  ];
+  
