@@ -237,7 +237,7 @@ export default function BiblePage() {
           <h1 style={title}>Bible Lookup & Reflection</h1>
 
           <p style={introText}>
-            Look up a scripture, save verses to your SHIFTHer account, and use
+            Look up a scripture, save verses to your Ascent & Becoming account, and use
             the reflection prompt to help you apply the Word with intention.
           </p>
 
@@ -279,7 +279,7 @@ export default function BiblePage() {
 
         <div style={grid}>
           <div style={card}>
-            <h2 style={yellowHeading}>SHIFTHer Scripture Library</h2>
+            <h2 style={yellowHeading}>Ascent & Becoming Scripture Library</h2>
 
             <input
               type="text"
