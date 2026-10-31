@@ -2618,6 +2618,426 @@ Do not stop now. What you continue will eventually produce.`,
     "What good work do I need to trust God to complete in me?",
   prayerFocus:
     "Lord, complete the good work You have begun in me."
+},
+ {
+  month: 11,
+  year: 2026,
+  week: "Week 1 — Created to Reflect Him",
+  day: 1,
+  scripture: "Genesis 1:26",
+  verse: "And God said, Let us make man in our image, after our likeness.",
+  reflection:
+    "You were created with reflection in mind. Humanity was made to bear the image and likeness of God in the earth. Sin distorted that reflection, but in Christ, God restores what was broken. This month is an invitation to look again at who you were created to reflect.",
+  heartWork:
+    "What has shaped my identity more than the truth of who God created me to be?",
+  prayerFocus:
+    "Lord, restore in me a clear reflection of Your image."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 1 — Created to Reflect Him",
+  day: 2,
+  scripture: "Colossians 1:15",
+  verse: "Who is the image of the invisible God, the firstborn of every creature.",
+  reflection:
+    "Jesus is the perfect image of the invisible God. If you want to know what God is like, look at Christ. His compassion, truth, holiness, obedience, love, and authority reveal the Father. Becoming like Christ begins with seeing Christ clearly.",
+  heartWork:
+    "What part of Christ’s character do I need to study more closely?",
+  prayerFocus:
+    "Lord, reveal Jesus to me more clearly so I can reflect Him more faithfully."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 1 — Created to Reflect Him",
+  day: 3,
+  scripture: "Hebrews 1:3",
+  verse: "Who being the brightness of his glory, and the express image of his person.",
+  reflection:
+    "Jesus is the exact expression of the Father. He does not merely represent God loosely; He reveals Him fully. The closer we walk with Christ, the more accurately our lives should display the heart of God.",
+  heartWork:
+    "What does my life currently communicate about the God I say I know?",
+  prayerFocus:
+    "Lord, let my life become a clearer expression of Your nature."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 1 — Created to Reflect Him",
+  day: 4,
+  scripture: "Romans 8:29",
+  verse: "For whom he did foreknow, he also did predestinate to be conformed to the image of his Son.",
+  reflection:
+    "God’s goal is not simply to improve your circumstances. He is conforming you to the image of His Son. Every season can become part of that formation when you allow God to use it.",
+  heartWork:
+    "Where might God be using my present season to make me more like Christ?",
+  prayerFocus:
+    "Lord, conform me to the image of Your Son."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 1 — Created to Reflect Him",
+  day: 5,
+  scripture: "Galatians 2:20",
+  verse: "I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me.",
+  reflection:
+    "The Christian life is not about adding Jesus to the old self. It is about Christ living through a surrendered life. His life becomes visible as self-rule decreases and His leadership increases.",
+  heartWork:
+    "Where am I still trying to live independently from Christ?",
+  prayerFocus:
+    "Lord, live through me in every area of my life."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 1 — Created to Reflect Him",
+  day: 6,
+  scripture: "1 Corinthians 6:20",
+  verse: "For ye are bought with a price: therefore glorify God in your body, and in your spirit, which are God's.",
+  reflection:
+    "You belong to God. Your body, words, decisions, habits, and relationships are places where His image can be displayed. Identity in Christ carries both privilege and responsibility.",
+  heartWork:
+    "What area of my life needs to come back under God’s ownership?",
+  prayerFocus:
+    "Lord, help me glorify You in my body, spirit, and choices."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 1 — Created to Reflect Him",
+  day: 7,
+  scripture: "2 Corinthians 3:18",
+  verse: "But we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image.",
+  reflection:
+    "What you behold shapes what you become. As you look to Christ, the Holy Spirit transforms you from the inside out. Transformation is not produced by striving alone; it grows through continued exposure to His glory.",
+  heartWork:
+    "What have I been beholding consistently, and how is it shaping me?",
+  prayerFocus:
+    "Lord, fix my attention on You and change me into Your image."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 2 — Renewed in Mind",
+  day: 8,
+  scripture: "Romans 12:2",
+  verse: "Be ye transformed by the renewing of your mind.",
+  reflection:
+    "Transformation requires renewed thinking. You cannot consistently live like Christ while continually thinking from fear, pride, insecurity, or old patterns. The mind must come into agreement with truth.",
+  heartWork:
+    "What thought pattern is keeping me from reflecting Christ?",
+  prayerFocus:
+    "Lord, renew my mind and transform the way I think."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 2 — Renewed in Mind",
+  day: 9,
+  scripture: "Ephesians 4:22",
+  verse: "That ye put off concerning the former conversation the old man.",
+  reflection:
+    "There are old patterns that belong to the former life. Becoming like Christ requires recognizing what no longer belongs. You cannot keep feeding the old man and expect the new life to dominate.",
+  heartWork:
+    "What old pattern do I need to intentionally put off?",
+  prayerFocus:
+    "Lord, help me release the habits and attitudes of the old life."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 2 — Renewed in Mind",
+  day: 10,
+  scripture: "Ephesians 4:24",
+  verse: "And that ye put on the new man, which after God is created in righteousness and true holiness.",
+  reflection:
+    "God does not only tell you what to remove; He tells you what to put on. The new man reflects righteousness, holiness, truth, and a life shaped by God.",
+  heartWork:
+    "What characteristic of the new man do I need to put on more intentionally?",
+  prayerFocus:
+    "Lord, help me put on the new man and walk in true holiness."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 2 — Renewed in Mind",
+  day: 11,
+  scripture: "Colossians 3:10",
+  verse: "And have put on the new man, which is renewed in knowledge after the image of him that created him.",
+  reflection:
+    "Renewal and image are connected. As your knowledge of God deepens, your life should increasingly reflect Him. True knowledge of Christ changes more than what you know; it changes how you live.",
+  heartWork:
+    "Has what I know about God actually changed how I live?",
+  prayerFocus:
+    "Lord, renew me in knowledge until my life reflects You."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 2 — Renewed in Mind",
+  day: 12,
+  scripture: "Philippians 2:5",
+  verse: "Let this mind be in you, which was also in Christ Jesus.",
+  reflection:
+    "The mind of Christ is marked by humility, obedience, surrender, and love. Thinking like Christ changes how you respond when you are misunderstood, overlooked, challenged, or asked to serve.",
+  heartWork:
+    "Where do my reactions reveal that I need the mind of Christ?",
+  prayerFocus:
+    "Lord, let the mind of Christ govern my thoughts and responses."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 2 — Renewed in Mind",
+  day: 13,
+  scripture: "Colossians 3:2",
+  verse: "Set your affection on things above, not on things on the earth.",
+  reflection:
+    "Your focus shapes your direction. When your mind is fixed only on earthly pressures, your perspective becomes limited. Setting your mind above helps you respond from heaven’s perspective.",
+  heartWork:
+    "What earthly concern has been dominating my thoughts?",
+  prayerFocus:
+    "Lord, help me set my mind on things above."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 2 — Renewed in Mind",
+  day: 14,
+  scripture: "John 8:31-32",
+  verse: "If ye continue in my word... ye shall know the truth, and the truth shall make you free.",
+  reflection:
+    "Truth changes behavior when we continue in it. Freedom does not come from hearing truth once. It comes from remaining in the Word until truth becomes the framework through which we live.",
+  heartWork:
+    "What truth do I need to continue in until it changes my behavior?",
+  prayerFocus:
+    "Lord, establish me in Your truth and let it produce freedom in my life."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 3 — Formed in Character",
+  day: 15,
+  scripture: "John 13:34",
+  verse: "That ye love one another; as I have loved you.",
+  reflection:
+    "Jesus made His love the standard. Christlike love is not based on convenience, preference, or perfect treatment. It reflects how He has loved us.",
+  heartWork:
+    "Where is God calling me to love more like Christ?",
+  prayerFocus:
+    "Lord, teach me to love others the way You have loved me."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 3 — Formed in Character",
+  day: 16,
+  scripture: "Philippians 2:3",
+  verse: "In lowliness of mind let each esteem other better than themselves.",
+  reflection:
+    "Humility is central to the character of Christ. It does not mean thinking less of your God-given value. It means refusing to make yourself the center of everything.",
+  heartWork:
+    "Where is pride affecting the way I respond to others?",
+  prayerFocus:
+    "Lord, form humility in me and help me honor others well."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 3 — Formed in Character",
+  day: 17,
+  scripture: "Matthew 9:36",
+  verse: "But when he saw the multitudes, he was moved with compassion on them.",
+  reflection:
+    "Jesus saw people and was moved with compassion. Christlike character notices pain without becoming hardened by it. Compassion allows you to see beyond behavior and respond with mercy and wisdom.",
+  heartWork:
+    "Where have I become impatient instead of compassionate?",
+  prayerFocus:
+    "Lord, give me the compassion of Christ."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 3 — Formed in Character",
+  day: 18,
+  scripture: "Colossians 3:13",
+  verse: "Forgiving one another... even as Christ forgave you, so also do ye.",
+  reflection:
+    "Forgiveness is one of the clearest reflections of Christ. Forgiveness does not call wrong right, but it refuses to allow offense to rule the heart.",
+  heartWork:
+    "Who or what do I need to release from the debt I keep holding?",
+  prayerFocus:
+    "Lord, help me forgive as You have forgiven me."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 3 — Formed in Character",
+  day: 19,
+  scripture: "John 14:15",
+  verse: "If ye love me, keep my commandments.",
+  reflection:
+    "Obedience reveals love. Becoming like Christ is not only about emotion or inspiration. Jesus lived in complete obedience to the Father, and His followers are called to do the same.",
+  heartWork:
+    "What instruction from God do I already know but still need to obey?",
+  prayerFocus:
+    "Lord, let my obedience demonstrate my love for You."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 3 — Formed in Character",
+  day: 20,
+  scripture: "Mark 10:45",
+  verse: "For even the Son of man came not to be ministered unto, but to minister.",
+  reflection:
+    "Jesus carried authority without losing the heart of a servant. Christlike maturity does not ask only, 'Who will serve me?' It also asks, 'Who can I serve?'",
+  heartWork:
+    "Where can I serve with a more Christlike heart?",
+  prayerFocus:
+    "Lord, give me the heart of a servant."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 3 — Formed in Character",
+  day: 21,
+  scripture: "James 1:4",
+  verse: "But let patience have her perfect work.",
+  reflection:
+    "Patience is part of formation. God uses waiting, difficult people, delayed answers, and long processes to expose what still needs to mature in us.",
+  heartWork:
+    "What is my impatience revealing about where I still need growth?",
+  prayerFocus:
+    "Lord, let patience complete its work in me."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 4 — Walking Like Christ",
+  day: 22,
+  scripture: "1 Peter 2:21",
+  verse: "Christ also suffered for us, leaving us an example, that ye should follow his steps.",
+  reflection:
+    "Jesus did not only save us; He left us an example. Following Christ means allowing His life to shape our choices, reactions, relationships, and priorities.",
+  heartWork:
+    "In what area do I need to follow Christ’s example more closely?",
+  prayerFocus:
+    "Lord, help me follow in the steps of Jesus."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 4 — Walking Like Christ",
+  day: 23,
+  scripture: "John 15:4",
+  verse: "Abide in me, and I in you.",
+  reflection:
+    "Christlikeness grows through abiding. You cannot produce the life of Christ through human effort alone. Stay connected to the Vine and allow His life to flow through you.",
+  heartWork:
+    "Where have I been trying to produce spiritually without abiding?",
+  prayerFocus:
+    "Lord, teach me to remain deeply connected to You."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 4 — Walking Like Christ",
+  day: 24,
+  scripture: "Galatians 5:22-23",
+  verse: "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance.",
+  reflection:
+    "The fruit of the Spirit reveals the character of Christ being formed in us. Spiritual maturity is not only measured by gifts, knowledge, or activity. Fruit matters.",
+  heartWork:
+    "Which fruit of the Spirit needs greater development in my life?",
+  prayerFocus:
+    "Holy Spirit, produce the character of Christ in me."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 4 — Walking Like Christ",
+  day: 25,
+  scripture: "1 Peter 1:15",
+  verse: "But as he which hath called you is holy, so be ye holy in all manner of conversation.",
+  reflection:
+    "Holiness is part of reflecting God. It means being set apart for Him in thought, speech, conduct, and desire. Holiness is not performance; it is a life increasingly aligned with the One who called you.",
+  heartWork:
+    "What area of my life needs greater alignment with holiness?",
+  prayerFocus:
+    "Lord, form holiness in every part of my life."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 4 — Walking Like Christ",
+  day: 26,
+  scripture: "Luke 22:42",
+  verse: "Nevertheless not my will, but thine, be done.",
+  reflection:
+    "Jesus showed us surrender in Gethsemane. Christlikeness is revealed when we can trust the Father even when His will costs us something.",
+  heartWork:
+    "Where is my will resisting God’s will?",
+  prayerFocus:
+    "Father, not my will, but Yours be done."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 4 — Walking Like Christ",
+  day: 27,
+  scripture: "John 6:38",
+  verse: "For I came down from heaven, not to do mine own will, but the will of him that sent me.",
+  reflection:
+    "Jesus lived with assignment awareness. His decisions were governed by the Father’s will. A Christlike life asks more than, 'What do I want?' It asks, 'What is the Father requiring?'",
+  heartWork:
+    "What decision needs to be brought back under the Father’s will?",
+  prayerFocus:
+    "Lord, align my desires and decisions with Your will."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 4 — Walking Like Christ",
+  day: 28,
+  scripture: "Matthew 5:16",
+  verse: "Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.",
+  reflection:
+    "The goal is not that people admire us. The goal is that our lives point back to the Father. When Christ is seen in your character, conduct, and good works, God receives glory.",
+  heartWork:
+    "Does my life point attention toward me or toward the Father?",
+  prayerFocus:
+    "Lord, let Christ be seen in me and let my life bring You glory."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 5 — From Glory to Glory",
+  day: 29,
+  scripture: "2 Corinthians 3:18",
+  verse: "We... are changed into the same image from glory to glory, even as by the Spirit of the Lord.",
+  reflection:
+    "Transformation is progressive. God is taking you from glory to glory. You may not be everything you are becoming yet, but the Spirit is still working. Do not despise the process of transformation.",
+  heartWork:
+    "Where can I recognize evidence that God has already changed me?",
+  prayerFocus:
+    "Lord, continue transforming me from glory to glory."
+},
+{
+  month: 11,
+  year: 2026,
+  week: "Week 5 — From Glory to Glory",
+  day: 30,
+  scripture: "Romans 8:29",
+  verse: "To be conformed to the image of his Son.",
+  reflection:
+    "The month ends where the journey is headed: the image of Christ. God is forming more than success, achievement, or outward progress. He is forming Christ in you. Every surrender, every renewed thought, every act of obedience, and every season of growth is part of becoming more like Jesus.",
+  heartWork:
+    "As I look back over this month, where is God calling me to continue becoming more like Christ?",
+  prayerFocus:
+    "Lord, continue Your work in me until my life increasingly reflects the image of Your Son."
 }
-  ];
+]; 
   
