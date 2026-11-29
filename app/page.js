@@ -1,4 +1,6 @@
 "use client";
+
+import { useEffect, useState } from "react";
 import {
   SignInButton,
   SignUpButton,
@@ -6,606 +8,482 @@ import {
   SignedOut,
   UserButton,
 } from "@clerk/nextjs";
-<SignedIn>
-  <a
-    href="/admin"
-    style={{
-      position: "absolute",
-      top: 70,
-      right: 20,
-      backgroundColor: "#642a9d",
-      color: "white",
-      padding: "10px 16px",
-      borderRadius: "8px",
-      fontWeight: "bold",
-      textDecoration: "none",
-    }}
-  >
-    Admin
-  </a>
-</SignedIn>
-export default function HomePage() {
 
-  const focus = [
-    "Make room for God today. Slow down and draw near.",
-    "Guard your heart today. Be intentional about what you allow in.",
-    "Stay consistent today. Small obedience leads to transformation.",
-    "Trust God fully today. Release what you cannot control.",
-    "Examine your heart today. What is God revealing to you?",
-    "Surrender your plans today. Let God lead your steps.",
-    "Give God your full attention today. Not just a moment, but your focus.",
-  ];
+const prayerUrl =
+  "https://forms.gle/pNgSug4vDDtzsFXNA";
 
-  const today = new Date().getDay();
+const dailyFocus = [
+  "Make room for God today. Slow down and draw near.",
+  "Guard your heart today. Be intentional about what you allow in.",
+  "Stay consistent today. Small obedience leads to transformation.",
+  "Trust God fully today. Release what you cannot control.",
+  "Examine your heart today. What is God revealing to you?",
+  "Surrender your plans today. Let God lead your steps.",
+  "Give God your full attention today. Not just a moment, but your focus.",
+];
+
+const features = [
+  {
+    title: "Daily Devotional",
+    description: "Renew your mind through the Word of God.",
+    icon: "book",
+    href: "/devotionals/today",
+  },
+  {
+    title: "Weekly Decree",
+    description: "Speak the Word and strengthen your faith.",
+    icon: "headphones",
+    href: "/decrees",
+  },
+  {
+    title: "Bible Study",
+    description: "Explore Scripture, reflect and grow.",
+    icon: "bible",
+    href: "/bible",
+  },
+  {
+    title: "Prayer Requests",
+    description: "Allow us to stand with you in prayer.",
+    icon: "heart",
+    href: prayerUrl,
+    external: true,
+  },
+  {
+    title: "Saved Decrees",
+    description: "Return to your personal declarations.",
+    icon: "bookmark",
+    href: "/saved-decrees",
+  },
+  {
+    title: "Resource Library",
+    description: "Discover tools for personal transformation.",
+    icon: "library",
+    href: "/resources",
+  },
+  {
+    title: "Upcoming Events",
+    description: "Connect, learn and grow in community.",
+    icon: "calendar",
+    href: "/events",
+  },
+];
+
+function Icon({ name }) {
+  const paths = {
+    home: (
+      <>
+        <path d="M3 10l9-7 9 7" />
+        <path d="M5 9v12h14V9M9 21v-7h6v7" />
+      </>
+    ),
+    book: (
+      <>
+        <path d="M12 7c-3-3-7-3-10-2v15c4-1 7-1 10 2" />
+        <path d="M12 7c3-3 7-3 10-2v15c-4-1-7-1-10 2M12 7v15" />
+      </>
+    ),
+    bible: (
+      <>
+        <rect x="5" y="3" width="14" height="18" rx="2" />
+        <path d="M12 6v9M9 9h6M8 18h8" />
+      </>
+    ),
+    headphones: (
+      <>
+        <path d="M3 14v-3a9 9 0 0118 0v3" />
+        <rect x="3" y="12" width="5" height="9" rx="2" />
+        <rect x="16" y="12" width="5" height="9" rx="2" />
+      </>
+    ),
+    heart: (
+      <path d="M20.8 4.6a5.5 5.5 0 00-7.8 0l-1 1-1-1a5.5 5.5 0 00-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 000-7.8z" />
+    ),
+    bookmark: (
+      <path d="M6 3h12v18l-6-4-6 4z" />
+    ),
+    library: (
+      <>
+        <rect x="3" y="4" width="4" height="16" rx="1" />
+        <rect x="10" y="4" width="4" height="16" rx="1" />
+        <path d="M17 5l4 14" />
+      </>
+    ),
+    calendar: (
+      <>
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M7 3v4M17 3v4M3 10h18" />
+      </>
+    ),
+    user: (
+      <>
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21v-2a8 8 0 0116 0v2" />
+      </>
+    ),
+  };
 
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(180deg, #0d1b2a 0%, #1b263b 100%)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "40px 20px",
-      }}
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
     >
-      <section
-        style={{
-          width: "100%",
-          maxWidth: "900px",
-          textAlign: "center",
-          backgroundColor: "rgba(255,255,255,0.04)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: "24px",
-          padding: "50px 24px",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
-        }}
-      >
-        <h1
-          style={{
-            color: "#ffeb3b",
-            fontSize: "clamp(2rem, 5vw, 3.5rem)",
-            fontWeight: "800",
-            margin: "0 0 20px 0",
-            lineHeight: "1.1",
-          }}
-        >
-          Welcome to Ascent & Becoming
-        </h1>
+      {paths[name]}
+    </svg>
+  );
+}
 
-        <p
-          style={{
-            color: "white",
-            fontSize: "18px",
-            lineHeight: "1.7",
-            maxWidth: "700px",
-            margin: "0 auto 30px auto",
-          }}
-        >
-          Welcome to the Ascent & Becoming app. This is your space to grow in faith,
-          identity, and transformation through devotionals, prayer, encouragment,
-          events, and pratical resources.
-        </p>
-<div>
-  <div
-  style={{
-    marginTop: "24px",
-    padding: "20px",
-    borderRadius: "16px",
-    backgroundColor: "rgba(255,255,255,0.08)",
-    maxWidth: "520px",
-    marginLeft: "auto",
-    marginRight: "auto",
-  }}
->
-  <p
-    style={{
-      color: "#ffeb3b",
-      fontSize: "12px",
-      fontWeight: "bold",
-      letterSpacing: "2px",
-      textTransform: "uppercase",
-      marginBottom: "10px",
-    }}
-  >
-    Ascent & Becoming Sound
-  </p>
+export default function HomePage() {
+  const [today, setToday] = useState(null);
+  const [month, setMonth] = useState(null);
 
-  <h3 style={{ color: "white", margin: "0 0 12px 0" }}>
-    Press play and enter the experience
-  </h3>
+  useEffect(() => {
+    function updateDate() {
+      const date = new Date();
+      setToday(date.getDay());
+      setMonth(date.getMonth());
+    }
 
-  <audio controls style={{ width: "100%" }}>
-    <source src="/im-becoming-theme.mp3" type="audio/mpeg" />
-  </audio>
-</div>
-  <div
-  style={{
-    margin: "0 auto 35px auto",
-    display: "flex",
-    justifyContent: "center",
-  }}
->
-  <img
-    src="/michelle-ascent.jpg"
-    alt="Michelle"
-    style={{
-      width: "240px",
-      height: "240px",
-      objectFit: "cover",
-      objectPosition: "center 20%",
-      borderRadius: "50%",
-      border: "5px solid #ffeb3b",
-      boxShadow: "0 12px 30px rgba(0,0,0,0.45)",
-    }}
-  />
-</div>
-        <div
-          style={{
-            display: "flex",
-            gap: "12px",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            marginBottom: "30px",
-          }}
-        >
-         <a
-  href="/devotionals/today"
-  style={{
-    display: "inline-block",
-    backgroundColor: "#ffeb3b",
-    color: "#0d1b2a",
-    borderRadius: "10px",
-    padding: "14px 20px",
-    fontWeight: "700",
-    textDecoration: "none",
-  }}
->
-  Explore Devotionals
-</a>
-         <a
-            href="https://forms.gle/pNgSug4vDDtzsFXNA"
-            target="_blank"
-            rel="noopener noreferrer"
+    updateDate();
+
+    const timer = setInterval(updateDate, 60000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const theme =
+    month === 11
+      ? {
+          label: "DECEMBER 2026 | MONTHLY FOCUS",
+          title: "Be Still",
+          description:
+            "Be still and know that He is God. Make room for His presence, direction and wisdom.",
+          scripture: "Psalm 46:10",
+        }
+      : month === 0
+      ? {
+          label: "JANUARY | MONTHLY FOCUS",
+          title: "Connected to the Vine",
+          description:
+            "Moving from self-dependence to total dependence on Christ.",
+          scripture: "John 15:5",
+        }
+      : {
+          label: "YOUR SPIRITUAL GROWTH JOURNEY",
+          title: "Rise Higher. Become More.",
+          description:
+            "Grow in faith, renew your mind and become intentional about your identity in Christ.",
+          scripture: "Romans 12:2",
+        };
+
+  return (
+    <div className="ab-app">
+
+      {/* APPLICATION HEADER */}
+
+      <header className="ab-header">
+        <div className="ab-header-inner">
+
+          <div>
+            <div className="ab-brand">
+              ASCENT &amp; BEcoming
+            </div>
+
+            <div className="ab-tagline">
+              Rise Higher. Become More.
+            </div>
+          </div>
+
+          <div className="ab-auth" id="account">
+
+            <SignedOut>
+              <SignInButton mode="modal">
+                <button className="ab-button ab-button-outline">
+                  Sign In
+                </button>
+              </SignInButton>
+
+              <SignUpButton mode="modal">
+                <button className="ab-button ab-button-primary">
+                  Create Account
+                </button>
+              </SignUpButton>
+            </SignedOut>
+
+            <SignedIn>
+              <UserButton />
+            </SignedIn>
+
+          </div>
+        </div>
+      </header>
+
+      <main className="ab-container">
+
+        {/* PERSONAL WELCOME */}
+
+        <section className="ab-welcome">
+          <p className="ab-eyebrow">
+            FAITH • IDENTITY • TRANSFORMATION
+          </p>
+
+          <h1>
+            Welcome to your BEcoming journey.
+          </h1>
+
+          <p>
+            Your personal space to grow in Christ,
+            renew your mind and become all that
+            God has called you to be.
+          </p>
+        </section>
+
+        {/* MONTHLY SPIRITUAL THEME */}
+
+        <section className="ab-hero">
+
+          <div
             style={{
-              display: "inline-block",
-              backgroundColor: "#642a9d",
-              color: "white",
-              borderRadius: "10px",
-              padding: "14px 20px",
-              fontWeight: "700",
-              textDecoration: "none",
+              height: "8px",
+              background:
+                "linear-gradient(90deg, #79518e, #c5a052, #eee5f3)",
             }}
+          />
+
+          <div className="ab-hero-content">
+
+            <p className="ab-eyebrow">
+              {theme.label}
+            </p>
+
+            <h2>{theme.title}</h2>
+
+            <p>{theme.description}</p>
+
+            <p
+              style={{
+                color: "#efd6a0",
+                fontStyle: "italic",
+              }}
+            >
+              {theme.scripture}
+            </p>
+
+            <a
+              href="/devotionals/today"
+              className="ab-button ab-button-gold"
+            >
+              Explore Today's Devotional
+            </a>
+
+          </div>
+        </section>
+
+        {/* DAILY FOCUS */}
+
+        <section className="ab-focus">
+
+          <p className="ab-eyebrow">
+            DAILY ENCOURAGEMENT
+          </p>
+
+          <h2>Today's Focus</h2>
+
+          <p style={{ marginBottom: 0 }}>
+            {today === null
+              ? "Take a moment to draw near to God."
+              : dailyFocus[today]}
+          </p>
+
+        </section>
+
+        {/* SPIRITUAL GROWTH DASHBOARD */}
+
+        <section id="grow">
+
+          <h2 className="ab-section-title">
+            Grow With Intention
+          </h2>
+
+          <p style={{ color: "var(--ab-muted)" }}>
+            Choose how you want to engage in your
+            spiritual growth journey today.
+          </p>
+
+          <div className="ab-grid">
+
+            {features.map((feature) => (
+              <a
+                key={feature.title}
+                href={feature.href}
+                className="ab-card"
+                target={feature.external ? "_blank" : undefined}
+                rel={
+                  feature.external
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+              >
+
+                <div className="ab-card-icon">
+                  <Icon name={feature.icon} />
+                </div>
+
+                <h3>{feature.title}</h3>
+
+                <p>{feature.description}</p>
+
+              </a>
+            ))}
+
+          </div>
+        </section>
+
+        {/* WORSHIP AUDIO */}
+
+        <section className="ab-audio">
+
+          <p
+            className="ab-eyebrow"
+            style={{ color: "#efd6a0" }}
           >
-            Submit Prayer Request
+            AN ATMOSPHERE OF WORSHIP
+          </p>
+
+          <h2>Ascent &amp; BEcoming Sound</h2>
+
+          <p>
+            Take a moment to quiet your thoughts
+            and create an atmosphere of worship.
+          </p>
+
+          <audio
+            controls
+            preload="none"
+            aria-label="Ascent and Becoming worship audio"
+          >
+            <source
+              src="/im-becoming-theme.mp3"
+              type="audio/mpeg"
+            />
+            Your browser does not support audio playback.
+          </audio>
+
+        </section>
+
+        {/* FOUNDER WELCOME */}
+
+        <section className="ab-founder">
+
+          <img
+            src="/michelle-ascent.jpg"
+            alt="Dr. Michelle McCormick, Founder"
+            loading="lazy"
+          />
+
+          <div>
+
+            <p className="ab-eyebrow">
+              FROM OUR FOUNDER
+            </p>
+
+            <h2>Be Intentional About Becoming.</h2>
+
+            <p>
+              My desire is to see women rise above
+              the limitations of their past, renew
+              their minds through the Word of God,
+              develop God-confidence and boldly
+              walk in their God-given purpose.
+            </p>
+
+            <p>
+              <strong>
+                Dr. Michelle McCormick
+              </strong>
+
+              <br />
+
+              Founder, Ascent &amp; BEcoming Institute
+            </p>
+
+          </div>
+        </section>
+
+        {/* PRIVACY AND ACCOUNT MANAGEMENT */}
+
+        <footer className="ab-footer">
+
+          <p>
+            ASCENT &amp; BEcoming Institute
+            <br />
+            Rise Higher. Become More.
+          </p>
+
+          <a href="/privacy">
+            Privacy Policy
+          </a>
+
+          <a href="/account-deletion">
+            Account Deletion
+          </a>
+
+          <p>
+            &copy; {new Date().getFullYear()} Ascent &amp; BEcoming.
+          </p>
+
+        </footer>
+
+      </main>
+
+      {/* BOTTOM NAVIGATION */}
+
+      <nav
+        className="ab-nav"
+        aria-label="Main navigation"
+      >
+
+        <div className="ab-nav-inner">
+
+          <a href="/" aria-current="page">
+            <Icon name="home" />
+            <span>Home</span>
+          </a>
+
+          <a href="#grow">
+            <Icon name="book" />
+            <span>Grow</span>
           </a>
 
           <a
-            href="/events"
-            style={{
-              display: "inline-block",
-              backgroundColor: "transparent",
-              color: "white",
-              border: "1px solid white",
-              borderRadius: "10px",
-              padding: "14px 20px",
-              fontWeight: "700",
-              textDecoration: "none",
-            }}
+            href={prayerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            View Upcoming Events
+            <Icon name="heart" />
+            <span>Prayer</span>
           </a>
+
+          <a href="/resources">
+            <Icon name="library" />
+            <span>Resources</span>
+          </a>
+
+          <a href="#account">
+            <Icon name="user" />
+            <span>Account</span>
+          </a>
+
         </div>
-<div style={{ marginTop: "20px", display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-  </div>
-  <SignedOut>
-    <SignInButton mode="modal">
-      <button style={{
-        backgroundColor: "transparent",
-        color: "white",
-        border: "1px solid white",
-        borderRadius: "10px",
-        padding: "12px 18px",
-        fontWeight: "bold",
-        cursor: "pointer",
-      }}>
-        Sign In
-      </button>
-    </SignInButton>
 
-    <SignUpButton mode="modal">
-      <button style={{
-        backgroundColor: "#ffeb3b",
-        color: "#0d1b2a",
-        border: "none",
-        borderRadius: "10px",
-        padding: "12px 18px",
-        fontWeight: "bold",
-        cursor: "pointer",
-      }}>
-        Create Account
-      </button>
-    </SignUpButton>
-  </SignedOut>
+      </nav>
 
-  <SignedIn>
-    <UserButton />
-  </SignedIn>
-
-</div>
-        <div
-  style={{
-    marginTop: "10px",
-    padding: "20px",
-    borderRadius: "16px",
-    backgroundColor: "rgba(255,255,255,0.06)",
-    maxWidth: "700px",
-    marginLeft: "auto",
-    marginRight: "auto",
-    textAlign: "center",
-  }}
->
-  <h2
-    style={{
-      color: "#ffeb3b",
-      fontSize: "24px",
-      margin: "0 0 10px 0",
-    }}
-  >
-    Today’s Focus
-  </h2>
-
-  <p
-    style={{
-      color: "#ffeb3b",
-      fontSize: "13px",
-      marginBottom: "8px",
-      letterSpacing: "2px",
-      opacity: 0.8,
-    }}
-  >
-    DAILY FOCUS
-  </p>
-
-  <p
-    style={{
-      color: "white",
-      fontSize: "16px",
-      lineHeight: "1.6",
-      margin: 0,
-    }}
-  >
-    {focus[today]}
-  </p>
-</div>
-<div
-  style={{
-    marginTop: "25px",
-    padding: "24px",
-    borderRadius: "18px",
-    backgroundColor: "rgba(255,255,255,0.06)",
-    maxWidth: "700px",
-    marginLeft: "auto",
-    marginRight: "auto",
-    textAlign: "center",
-    border: "1px solid rgba(255,235,59,0.2)",
-  }}
->
-  <p style={{
-    color: "#ffeb3b",
-    letterSpacing: "2px",
-    fontSize: "12px",
-    marginBottom: "8px"
-  }}>
-    THIS WEEK
-  </p>
-
- <h2 style={{ 
-  color: "#ffeb3b", 
-  fontSize: "24px", 
-  marginBottom: "10px" 
-}}>
-  Weekly Decree
-</h2>
-
- <p style={{ color: "white", opacity: 0.85 }}>
-    Step into alignment, silence distraction, and anchor your focus for this week.
-  </p>
-
-  <a href="/decrees">
-    <button
-      style={{
-        backgroundColor: "#ffeb3b",
-        color: "#0d1b2a",
-        border: "none",
-        borderRadius: "12px",
-        padding: "14px 22px",
-        fontWeight: "bold",
-        fontSize: "16px",
-        cursor: "pointer",
-        boxShadow: "0 8px 20px rgba(0,0,0,0.25)",
-      }}
-    >
-      Enter This Week’s Decree
-    </button>
-  </a>
-</div>
-<h2
-  style={{
-    color: "#ffeb3b",
-    fontSize: "24px",
-    margin: "0 0 10px 0",
-  }}
->
-  Resources
-</h2>
-
-  <p
-    style={{
-      color: "#ffeb3b",
-      fontSize: "13px",
-      marginBottom: "10px",
-      letterSpacing: "2px",
-      opacity: 0.8,
-    }}
-  >
-    TOOLS FOR GROWTH
-  </p>
-
-  <p
-    style={{
-      color: "white",
-      fontSize: "16px",
-      lineHeight: "1.7",
-      margin: "0 auto 20px auto",
-      maxWidth: "600px",
-    }}
-  >
-    Access worksheets, teachings, and guides designed to help you stay focused,
-    aligned, and growing in your journey.
-  </p>
-
-<div style={{ textAlign: "center" }}>
-  <a
-    href="/resources"
-    style={{
-      display: "inline-block",
-      backgroundColor: "#ffeb3b",
-      color: "#0d1b2a",
-      border: "none",
-      borderRadius: "12px",
-      padding: "14px 22px",
-      fontWeight: "bold",
-      fontSize: "16px",
-      textDecoration: "none",
-      cursor: "pointer",
-    }}
-  >
-    Explore Resources
-  </a>
-</div>
-
-<div
-  style={{
-    marginTop: "24px",
-    padding: "24px",
-    borderRadius: "16px",
-    backgroundColor: "rgba(255,255,255,0.06)",
-    maxWidth: "700px",
-    marginLeft: "auto",
-    marginRight: "auto",
-    textAlign: "center",
-  }}
->
-  <h2
-    style={{
-      color: "#ffeb3b",
-      fontSize: "24px",
-      margin: "0 0 10px 0",
-    }}
-  >
-<div
-  style={{
-    marginTop: "28px",
-    marginBottom: "56px",
-    textAlign: "center",
-  }}
->
-  <h2
-    style={{
-      fontSize: "26px",
-      marginBottom: "8px",
-      color: "#ffeb3b",
-    }}
-  >
-    Bible Study & Reflection
-  </h2>
-
-  <p
-    style={{
-      color: "#ffeb3b",
-      fontSize: "12px",
-      fontWeight: "bold",
-      letterSpacing: "1px",
-      textTransform: "uppercase",
-      marginBottom: "12px",
-    }}
-  >
-    Scripture + Application
-  </p>
-
-  <p
-    style={{
-      color: "#f8f5ff",
-      fontSize: "16px",
-      lineHeight: "1.7",
-      margin: "0 auto 20px",
-      maxWidth: "620px",
-    }}
-  >
-    Search scriptures, save verses, and reflect on God’s Word with intention.
-  </p>
-
-  <a
-    href="/bible"
-    style={{
-      display: "inline-block",
-      backgroundColor: "#ffeb3b",
-      color: "#0d1b2a",
-      border: "none",
-      borderRadius: "12px",
-      padding: "14px 22px",
-      fontWeight: "bold",
-      fontSize: "16px",
-      textDecoration: "none",
-      cursor: "pointer",
-    }}
-  >
-    Open Bible Study
-  </a>
-</div>
-    The Ascent & Becoming Gathering 2026
-  </h2>
-
-  <p
-    style={{
-      color: "#ffeb3b",
-      fontSize: "13px",
-      marginBottom: "10px",
-      letterSpacing: "2px",
-      opacity: 0.8,
-    }}
-  >
-    DECEMBER 3–5, 2026
-  </p>
-
-  <p
-    style={{
-      color: "white",
-      fontSize: "16px",
-      lineHeight: "1.7",
-      margin: "0 auto 20px auto",
-      maxWidth: "600px",
-    }}
-  >
-    The Ascent & Becoming Gathering is coming. Join us for a powerful time of faith, 
-      transformation, connection, and becoming. Reserve your place and stay connected
-      for conference updates.
- </p>
-
-<div
-  style={{
-    display: "flex",
-    justifyContent: "center",
-    marginBottom: "20px",
-  }}
->
-  <a
-    href="/ascent-becoming-gathering-2026.png"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <img
-      src="/ascent-becoming-gathering-2026.png"
-      alt="Ascent & Becoming Gathering 2026 Flyer"
-      style={{
-        width: "100%",
-        maxWidth: "420px",
-        borderRadius: "14px",
-        boxShadow: "0 12px 30px rgba(0,0,0,0.35)",
-        cursor: "pointer",
-      }}
-    />
-  </a>
-</div>
-
-<a
-href="https://form.jotform.com/Lvonean/ascent-2026-conference"
-    target="_blank"
-    rel="noopener noreferrer"
-    style={{
-      display: "inline-block",
-      backgroundColor: "#ffeb3b",
-      color: "#0d1b2a",
-      borderRadius: "10px",
-      padding: "14px 22px",
-      fontWeight: "700",
-      textDecoration: "none",
-    }}
-  >
-    Register for the Gathering
-  </a>
-</div>
-<div
-  style={{
-    marginTop: "24px",
-    padding: "24px",
-    borderRadius: "16px",
-    backgroundColor: "rgba(255,255,255,0.06)",
-    maxWidth: "700px",
-    marginLeft: "auto",
-    marginRight: "auto",
-    textAlign: "center",
-  }}
->
-  <h2
-    style={{
-      color: "#ffeb3b",
-      fontSize: "24px",
-      margin: "0 0 10px 0",
-    }}
-  >
-    Today’s Devotional
-  </h2>
-
-  <p
-    style={{
-      color: "#ffeb3b",
-      fontSize: "13px",
-      marginBottom: "10px",
-      letterSpacing: "2px",
-      opacity: 0.8,
-    }}
-  >
-    KEEP GOING DEEPER
-  </p>
-
-  <p
-    style={{
-      color: "white",
-      fontSize: "16px",
-      marginBottom: "10px",
-    }}
-  >
-    Week 1 — Drawing Near to God
-  </p>
-
-  <p
-    style={{
-      color: "#d9d9d9",
-      fontSize: "15px",
-      marginBottom: "20px",
-      lineHeight: "1.6",
-    }}
-  >
-    Today’s focus: Draw near to Him and He will draw near to you.
-  </p>
-<a
-  href="/devotionals/today"
-  style={{
-    display: "inline-block",
-    backgroundColor: "#ffeb3b",
-    color: "#0d1b2a",
-    borderRadius: "10px",
-    padding: "14px 20px",
-    fontWeight: "700",
-    textDecoration: "none",
-  }}
->
-  Explore Devotionals
-</a>
     </div>
-   </section>
-</main>
-);
+  );
 }
