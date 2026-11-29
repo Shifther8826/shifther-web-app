@@ -424,7 +424,7 @@ export default function HomePage() {
               Founder, Ascent &amp; BEcoming Institute
             </p>
 <a
-  href="https://michelleshifts.com"
+  href="https://www.michelleshifts.com"
   target="_blank"
   rel="noopener noreferrer"
   className="ab-button ab-button-primary"
@@ -445,7 +445,7 @@ export default function HomePage() {
           </p>
 <p>
   <a
-    href="https://michelleshifts.com"
+    href="https://www.michelleshifts.com"
     target="_blank"
     rel="noopener noreferrer"
   >
