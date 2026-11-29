@@ -1,0 +1,497 @@
+/* =========================================
+   ASCENT & BECOMING
+   2027 APP DESIGN SYSTEM
+   Rise Higher. Become More.
+========================================= */
+
+:root {
+  --ab-purple: #49245f;
+  --ab-purple-dark: #351746;
+  --ab-purple-light: #79518e;
+  --ab-gold: #c5a052;
+  --ab-lavender: #eee5f3;
+  --ab-ivory: #faf7f0;
+  --ab-white: #ffffff;
+  --ab-charcoal: #29252d;
+  --ab-muted: #655a69;
+  --ab-border: #e5dde8;
+  --ab-radius: 18px;
+  --ab-shadow: 0 6px 24px rgba(73, 36, 95, 0.08);
+}
+
+/* APPLICATION FOUNDATION */
+
+body {
+  margin: 0;
+}
+
+.ab-app,
+.ab-app * {
+  box-sizing: border-box;
+}
+
+.ab-app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ab-ivory);
+  color: var(--ab-charcoal);
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ab-app h1,
+.ab-app h2,
+.ab-app h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--ab-purple);
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+.ab-app p {
+  margin-top: 0;
+}
+
+.ab-app img {
+  max-width: 100%;
+}
+
+.ab-app button,
+.ab-app input,
+.ab-app textarea,
+.ab-app select {
+  font: inherit;
+}
+
+.ab-app a,
+.ab-app button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ab-app :focus-visible {
+  outline: 3px solid var(--ab-purple-light);
+  outline-offset: 4px;
+}
+
+/* MAIN CONTAINER */
+
+.ab-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  padding-bottom: 110px;
+}
+
+/* HEADER */
+
+.ab-header {
+  background: var(--ab-white);
+  border-bottom: 1px solid var(--ab-border);
+  padding: 18px 24px;
+  padding-top: calc(18px + env(safe-area-inset-top));
+}
+
+.ab-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ab-brand {
+  color: var(--ab-purple);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(20px, 4vw, 30px);
+  font-weight: 700;
+}
+
+.ab-tagline {
+  color: #82652f;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* WELCOME SECTION */
+
+.ab-welcome {
+  padding: 20px 0;
+}
+
+.ab-welcome h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 10px;
+}
+
+.ab-welcome p {
+  color: var(--ab-muted);
+  font-size: 16px;
+}
+
+/* MONTHLY THEME */
+
+.ab-hero {
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--ab-purple);
+  color: var(--ab-white);
+  box-shadow: var(--ab-shadow);
+  margin-bottom: 24px;
+}
+
+.ab-hero-image {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 30vw, 320px);
+  object-fit: cover;
+}
+
+.ab-hero-content {
+  padding: 28px;
+}
+
+.ab-hero h1,
+.ab-hero h2,
+.ab-hero h3 {
+  color: var(--ab-white);
+  margin-bottom: 12px;
+}
+
+.ab-hero h2 {
+  font-size: clamp(28px, 5vw, 42px);
+}
+
+.ab-hero p {
+  color: #f5edf9;
+}
+
+.ab-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ab-purple);
+  margin-bottom: 10px;
+}
+
+.ab-hero .ab-eyebrow {
+  color: #efd6a0;
+}
+
+/* DAILY FOCUS */
+
+.ab-focus {
+  background: var(--ab-lavender);
+  border-left: 4px solid var(--ab-purple-light);
+  border-radius: var(--ab-radius);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.ab-focus h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* SECTION HEADINGS */
+
+.ab-section-title {
+  font-size: clamp(24px, 4vw, 30px);
+  margin: 32px 0 18px;
+}
+
+/* FEATURE CARDS */
+
+.ab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ab-card {
+  display: block;
+  background: var(--ab-white);
+  border: 1px solid var(--ab-border);
+  border-radius: var(--ab-radius);
+  padding: 24px;
+  box-shadow: var(--ab-shadow);
+  color: var(--ab-charcoal);
+  text-decoration: none;
+  min-width: 0;
+  transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ab-card h3 {
+  font-size: 20px;
+  margin: 12px 0 8px;
+}
+
+.ab-card p {
+  color: var(--ab-muted);
+  font-size: 14px;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.ab-card-icon {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ab-lavender);
+  color: var(--ab-purple);
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+@media (hover: hover) {
+  .ab-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(73, 36, 95, 0.13);
+  }
+}
+
+/* BUTTONS */
+
+.ab-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ab-button-primary {
+  background: var(--ab-purple);
+  color: var(--ab-white);
+}
+
+.ab-button-gold {
+  background: var(--ab-gold);
+  color: var(--ab-charcoal);
+}
+
+.ab-button-outline {
+  background: transparent;
+  color: var(--ab-purple);
+  border-color: var(--ab-purple);
+}
+
+/* AUTHENTICATION */
+
+.ab-auth {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* WORSHIP AUDIO */
+
+.ab-audio {
+  background: var(--ab-purple);
+  color: var(--ab-white);
+  border-radius: var(--ab-radius);
+  padding: 24px;
+  margin-top: 30px;
+}
+
+.ab-audio h2,
+.ab-audio h3 {
+  color: var(--ab-white);
+}
+
+.ab-audio p {
+  color: #f1e6f7;
+}
+
+.ab-audio audio {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* FOUNDER SECTION */
+
+.ab-founder {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--ab-white);
+  border: 1px solid var(--ab-border);
+  border-radius: var(--ab-radius);
+  padding: 28px;
+  margin-top: 30px;
+}
+
+.ab-founder img {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid var(--ab-gold);
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.ab-founder h2 {
+  margin-bottom: 12px;
+}
+
+/* BOTTOM NAVIGATION */
+
+.ab-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--ab-white);
+  border-top: 1px solid var(--ab-border);
+  box-shadow: 0 -4px 20px rgba(73, 36, 95, 0.06);
+  padding: 8px 10px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+.ab-nav-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.ab-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 48px;
+  color: var(--ab-purple);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ab-nav-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* FOOTER */
+
+.ab-footer {
+  text-align: center;
+  padding: 28px 12px;
+  color: var(--ab-muted);
+  font-size: 13px;
+}
+
+.ab-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ab-purple);
+  margin: 0 10px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+  .ab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ab-container {
+    padding: 18px;
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+
+  .ab-header {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .ab-hero-content {
+    padding: 22px;
+  }
+
+  .ab-card {
+    padding: 18px;
+  }
+
+  .ab-founder {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .ab-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .ab-card {
+    padding: 16px;
+  }
+
+  .ab-card h3 {
+    font-size: 17px;
+  }
+
+  .ab-card p {
+    font-size: 13px;
+  }
+
+  .ab-focus {
+    padding: 18px;
+  }
+
+  .ab-nav a {
+    font-size: 11px;
+  }
+
+  .ab-founder img {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 320px) {
+  .ab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-app *,
+  .ab-app *::before,
+  .ab-app *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
