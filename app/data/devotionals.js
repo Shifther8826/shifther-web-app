@@ -3473,7 +3473,443 @@ Do not stop now. What you continue will eventually produce.`,
     "What has this month taught me about stillness, surrender, and knowing God more deeply?",
   prayerFocus:
     "Father, thank You for carrying me through this year. I surrender what is behind, trust You with what is ahead, and enter the new year knowing that You are God."
+},
+
+{
+  month: 1,
+  year: 2027,
+  week: "Week 1 — Recognizing the Source",
+  day: 1,
+  scripture: "John 15:5",
+  verse: "I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing.",
+  reflection:
+    "As we begin a new year, Jesus gives us a truth that challenges the way we live. He is the Vine, and we are the branches. A branch cannot sustain itself apart from the vine, regardless of how strong it appears. Yet many of us have learned to depend on our own knowledge, determination, and ability. We acknowledge God but continue making decisions without seeking Him. This year must be different. Before pursuing another goal, ask yourself whether Christ is truly your source or simply someone you call upon when your strength runs out.",
+  heartWork:
+    "Where in my life have I been functioning independently of Christ while believing I am still connected to Him?",
+  prayerFocus:
+    "Father, expose every area of self-dependence in my life. Teach me to live connected to Christ as my true source."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 1 — Recognizing the Source",
+  day: 2,
+  scripture: "John 15:4",
+  verse: "Abide in me, and I in you. As the branch cannot bear fruit of itself, except it abide in the vine; no more can ye, except ye abide in me.",
+  reflection:
+    "Jesus did not tell His disciples to visit the Vine occasionally. He instructed them to abide. Abiding speaks of remaining, continuing, and maintaining fellowship with Him. Some women have developed a habit of seeking God when problems arise but returning to self-sufficiency when circumstances improve. That is not abiding. Genuine dependence requires a consistent connection with Christ in every season, not only during difficult moments.",
+  heartWork:
+    "Is my relationship with Christ a daily connection or something I return to when I need help?",
+  prayerFocus:
+    "Lord Jesus, teach me to abide in You consistently rather than seeking You only when I have a need."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 1 — Recognizing the Source",
+  day: 3,
+  scripture: "Acts 17:28",
+  verse: "For in him we live, and move, and have our being.",
+  reflection:
+    "Everything about our existence depends upon God. Our strength, ability, opportunities, and very breath come from Him. Yet it is easy to become impressed with what we have accomplished and forget the One who made it possible. Recognizing God as our source produces gratitude and humility. Your accomplishments may reflect discipline and effort, but they should never become reasons to believe you are independent of Him.",
+  heartWork:
+    "What accomplishment or ability have I begun to credit primarily to myself rather than acknowledging God's grace?",
+  prayerFocus:
+    "Father, keep me mindful that my life, abilities, and opportunities come from You."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 1 — Recognizing the Source",
+  day: 4,
+  scripture: "James 1:17",
+  verse: "Every good gift and every perfect gift is from above, and cometh down from the Father of lights.",
+  reflection:
+    "God is the source of every good gift. He has placed abilities, wisdom, creativity, and opportunities within our reach. However, receiving a gift from God does not mean we should operate that gift apart from Him. The gift must remain surrendered to the Giver. Your ability may open a door, but dependence on Christ helps you steward what God has entrusted to you.",
+  heartWork:
+    "Have I become more dependent on my gifts and abilities than on the God who gave them?",
+  prayerFocus:
+    "Lord, help me steward every gift in humility, obedience, and continued dependence on You."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 1 — Recognizing the Source",
+  day: 5,
+  scripture: "2 Corinthians 3:5",
+  verse: "Not that we are sufficient of ourselves to think any thing as of ourselves; but our sufficiency is of God.",
+  reflection:
+    "There is a difference between being capable and believing you are sufficient without God. The Apostle Paul understood that his ability to fulfill his ministry came from the Lord. We must learn the same lesson. God may have equipped you with knowledge, experience, education, and resources, but none of those replaces His sufficiency. Spiritual maturity begins when we recognize that what God requires must be accomplished through reliance on Him.",
+  heartWork:
+    "Where have I mistaken being capable for being spiritually self-sufficient?",
+  prayerFocus:
+    "Father, deliver me from the illusion of self-sufficiency and teach me to depend on Your grace."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 1 — Recognizing the Source",
+  day: 6,
+  scripture: "Psalm 121:1-2",
+  verse: "I will lift up mine eyes unto the hills, from whence cometh my help. My help cometh from the LORD, which made heaven and earth.",
+  reflection:
+    "When challenges arise, our first response often reveals where our confidence rests. Do we immediately become anxious, begin searching for people to rescue us, or attempt to solve everything ourselves? The psalmist reminds us that our ultimate help comes from the Lord. God can certainly use people and resources, but our confidence must remain in Him rather than in the instruments He chooses to use.",
+  heartWork:
+    "When I face difficulty, where do I instinctively turn first for help?",
+  prayerFocus:
+    "Lord, train my heart to look to You first and trust You as my ultimate source of help."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 1 — Recognizing the Source",
+  day: 7,
+  scripture: "Jeremiah 17:7-8",
+  verse: "Blessed is the man that trusteth in the LORD, and whose hope the LORD is. For he shall be as a tree planted by the waters.",
+  reflection:
+    "A tree planted beside water remains connected to its source of nourishment. Even when difficult conditions come, its roots have access to what sustains it. This is a picture of the believer whose confidence remains in God. Challenges may arise, but our spiritual stability must not depend entirely on favorable circumstances. Examine where your roots have been growing. Are they established in God's faithfulness or in things that can quickly change?",
+  heartWork:
+    "What circumstances, people, or resources have become the foundation of my security instead of God?",
+  prayerFocus:
+    "Father, establish my roots in Your faithfulness so I remain spiritually stable in every season."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 2 — Breaking Self-Dependence",
+  day: 8,
+  scripture: "Proverbs 3:5",
+  verse: "Trust in the LORD with all thine heart; and lean not unto thine own understanding.",
+  reflection:
+    "Self-dependence often begins with the belief that we must understand everything before we can trust God. We want explanations, certainty, and control. Yet Scripture calls us to trust Him with our whole heart. Our understanding is valuable, but it has limitations. God's wisdom extends beyond what we can presently see. Breaking self-dependence requires surrendering the belief that our perspective must always determine our direction.",
+  heartWork:
+    "What situation am I refusing to surrender because I cannot understand or control the outcome?",
+  prayerFocus:
+    "Lord, teach me to trust Your wisdom above my own understanding."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 2 — Breaking Self-Dependence",
+  day: 9,
+  scripture: "Proverbs 16:3",
+  verse: "Commit thy works unto the LORD, and thy thoughts shall be established.",
+  reflection:
+    "It is possible to develop a plan, begin the work, and then ask God to bless what we have already decided. But dependence requires a different order. We must first surrender our intentions, examine our motives, and seek God's direction. Committing our work to the Lord means giving Him permission to correct, redirect, or even interrupt our plans. His approval matters more than our personal preference.",
+  heartWork:
+    "What plan have I developed without first sincerely seeking God's direction?",
+  prayerFocus:
+    "Father, I surrender my plans and invite Your correction, guidance, and wisdom."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 2 — Breaking Self-Dependence",
+  day: 10,
+  scripture: "James 4:6",
+  verse: "God resisteth the proud, but giveth grace unto the humble.",
+  reflection:
+    "Pride does not always look like arrogance. Sometimes it appears as the inability to ask for help, receive correction, or admit that we do not have the answers. Self-dependence can become a hidden expression of pride when we refuse to acknowledge our need for God. Humility allows us to receive His grace. We must be willing to confront the attitudes that make us believe everything depends upon us.",
+  heartWork:
+    "Where has pride caused me to resist correction, avoid asking for help, or insist on doing things my own way?",
+  prayerFocus:
+    "Lord, expose hidden pride and develop genuine humility within me."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 2 — Breaking Self-Dependence",
+  day: 11,
+  scripture: "2 Corinthians 12:9",
+  verse: "My grace is sufficient for thee: for my strength is made perfect in weakness.",
+  reflection:
+    "Many women have been conditioned to believe that weakness must be hidden and strength must always be demonstrated. Yet Paul learned that God's strength could be revealed through his weakness. Recognizing your limitations does not disqualify you from God's purpose. It reminds you of your need for His grace. You do not have to pretend that you are strong enough for everything. You can acknowledge your need and depend on Christ.",
+  heartWork:
+    "What weakness or limitation have I been trying to hide rather than surrendering it to God's grace?",
+  prayerFocus:
+    "Lord, help me receive Your sufficient grace and stop pretending I can carry everything alone."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 2 — Breaking Self-Dependence",
+  day: 12,
+  scripture: "Matthew 6:25",
+  verse: "Therefore I say unto you, Take no thought for your life, what ye shall eat, or what ye shall drink.",
+  reflection:
+    "Worry can become a form of self-dependence because it convinces us that our constant concern will somehow produce a solution. Jesus taught His followers to trust the Father's care. Responsible planning is necessary, but anxiety is not the same as stewardship. When worry begins controlling your thoughts, return to the truth that your heavenly Father knows your needs.",
+  heartWork:
+    "What responsibility have I allowed to become a source of constant worry because I believe everything depends on me?",
+  prayerFocus:
+    "Father, teach me to handle my responsibilities without surrendering my peace to worry."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 2 — Breaking Self-Dependence",
+  day: 13,
+  scripture: "Luke 9:23",
+  verse: "If any man will come after me, let him deny himself, and take up his cross daily, and follow me.",
+  reflection:
+    "Following Christ requires more than adding spiritual practices to our existing lifestyles. Jesus calls us to deny ourselves and follow Him daily. Self-denial means surrendering the right to make personal desires the highest authority in our lives. Total dependence on Christ requires a willingness to obey even when His direction challenges our comfort, preferences, and expectations.",
+  heartWork:
+    "What personal desire or preference have I placed above obedience to Christ?",
+  prayerFocus:
+    "Lord, teach me to deny myself and follow You faithfully each day."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 2 — Breaking Self-Dependence",
+  day: 14,
+  scripture: "Galatians 2:20",
+  verse: "I am crucified with Christ: nevertheless I live; yet not I, but Christ liveth in me.",
+  reflection:
+    "The Christian life is not intended to be lived independently from Christ. Paul understood that his old way of living had been surrendered, and his new life was rooted in faith in the Son of God. This is the foundation of true dependence. We cannot claim Christ as Lord while continually insisting on governing every area of our lives. Let His life shape your identity, decisions, and responses.",
+  heartWork:
+    "What area of my life am I still attempting to govern independently from Christ?",
+  prayerFocus:
+    "Jesus, live through me. Let Your will become greater than my own."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 3 — Learning to Abide",
+  day: 15,
+  scripture: "John 15:7",
+  verse: "If ye abide in me, and my words abide in you, ye shall ask what ye will, and it shall be done unto you.",
+  reflection:
+    "Jesus connects abiding with His Word remaining in us. A dependent life is shaped by Scripture, not merely personal feelings or occasional inspiration. As His Word takes root, our desires and prayers become increasingly aligned with His will. Ask yourself whether the Word is simply something you read or something that actively governs the way you live.",
+  heartWork:
+    "What area of my life demonstrates that I know God's Word but have not fully submitted to it?",
+  prayerFocus:
+    "Lord, let Your Word abide in me and transform my desires, decisions, and prayers."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 3 — Learning to Abide",
+  day: 16,
+  scripture: "Psalm 63:1",
+  verse: "O God, thou art my God; early will I seek thee: my soul thirsteth for thee.",
+  reflection:
+    "Dependence develops through a genuine desire for God's presence. David described a soul that thirsted for the Lord. Many people desire God's blessings, but do we hunger for Him? Learning to abide requires cultivating a relationship in which we seek God because of who He is, not simply because of what we need. Begin each day with a heart that desires fellowship with Christ.",
+  heartWork:
+    "Do I hunger for God's presence, or have I become more interested in what He can provide?",
+  prayerFocus:
+    "Father, awaken a deeper hunger for Your presence and teach me to seek You first."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 3 — Learning to Abide",
+  day: 17,
+  scripture: "John 10:27",
+  verse: "My sheep hear my voice, and I know them, and they follow me.",
+  reflection:
+    "Hearing and following belong together. Jesus describes His sheep as those who recognize His voice and respond. Dependence is not demonstrated merely by seeking direction; it is demonstrated through obedience. We must become willing to follow God's instruction even when it requires patience, sacrifice, or changes to our plans. His Word provides the foundation for discerning His will.",
+  heartWork:
+    "What instruction from God have I recognized but delayed obeying?",
+  prayerFocus:
+    "Lord, strengthen my spiritual discernment and give me a willing heart to follow You."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 3 — Learning to Abide",
+  day: 18,
+  scripture: "Isaiah 40:31",
+  verse: "But they that wait upon the LORD shall renew their strength.",
+  reflection:
+    "Waiting on God is not evidence that you lack direction or purpose. It can be a necessary expression of trust. Self-dependence often pushes us to move simply because we are uncomfortable waiting. But abiding teaches us that God's timing matters. You can remain faithful in your present responsibilities while allowing Him to prepare you for what comes next.",
+  heartWork:
+    "Where have I been tempted to move ahead because waiting makes me uncomfortable?",
+  prayerFocus:
+    "Father, renew my strength and teach me to trust Your timing."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 3 — Learning to Abide",
+  day: 19,
+  scripture: "Philippians 4:13",
+  verse: "I can do all things through Christ which strengtheneth me.",
+  reflection:
+    "This Scripture is not a declaration of unlimited personal ability. Paul was describing the strength Christ supplied as he faced different circumstances. God-confidence does not mean believing we can accomplish anything we desire. It means trusting Christ to strengthen us for what He has called us to endure and obey. The difference is important. Our confidence must rest in His sufficiency, not our ambition.",
+  heartWork:
+    "Am I seeking Christ's strength for His will, or am I asking Him to support plans rooted mainly in my own desires?",
+  prayerFocus:
+    "Lord, establish true God-confidence in me and strengthen me to fulfill Your will."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 3 — Learning to Abide",
+  day: 20,
+  scripture: "James 1:22",
+  verse: "But be ye doers of the word, and not hearers only, deceiving your own selves.",
+  reflection:
+    "Abiding in Christ produces a response. It is possible to attend Bible studies, listen to teachings, and gain spiritual knowledge without allowing truth to change our conduct. Genuine dependence is revealed when we obey God's Word in everyday decisions. We must move beyond collecting revelation and begin applying what has already been revealed.",
+  heartWork:
+    "What biblical truth have I repeatedly heard but failed to put into consistent practice?",
+  prayerFocus:
+    "Father, make me a faithful doer of Your Word rather than a hearer only."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 3 — Learning to Abide",
+  day: 21,
+  scripture: "Colossians 2:6-7",
+  verse: "As ye have therefore received Christ Jesus the Lord, so walk ye in him: Rooted and built up in him, and stablished in the faith.",
+  reflection:
+    "The Christian journey begins with faith in Christ and continues through dependence upon Him. We do not receive salvation by grace and then attempt to mature through self-reliance. We must remain rooted in the same Lord who saved us. Roots provide stability and nourishment. A life rooted in Christ becomes increasingly established through faith, gratitude, and obedience.",
+  heartWork:
+    "Have I been trying to mature spiritually through personal effort without maintaining genuine fellowship with Christ?",
+  prayerFocus:
+    "Lord, deepen my roots in You and establish my life in faith and obedience."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 4 — Pruned to Bear Fruit",
+  day: 22,
+  scripture: "John 15:1",
+  verse: "I am the true vine, and my Father is the husbandman.",
+  reflection:
+    "Jesus identifies Himself as the true Vine and the Father as the One who tends it. This reminds us that spiritual growth is not ours to control independently. God understands what needs nourishment, attention, correction, and cultivation. Dependence requires allowing Him to oversee the development of our lives rather than insisting that every season unfold according to our expectations.",
+  heartWork:
+    "Where have I resisted God's involvement because I wanted to control my own development?",
+  prayerFocus:
+    "Father, cultivate my life according to Your wisdom and purpose."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 4 — Pruned to Bear Fruit",
+  day: 23,
+  scripture: "John 15:2",
+  verse: "Every branch that beareth fruit, he purgeth it, that it may bring forth more fruit.",
+  reflection:
+    "Pruning can be uncomfortable because it involves removing what interferes with healthy growth. Even fruitful branches require attention. In our lives, God may expose attitudes, habits, misplaced priorities, or unhealthy attachments that hinder spiritual maturity. Do not automatically interpret every difficulty as pruning, but remain open to His correction. The Father's purpose is greater fruitfulness.",
+  heartWork:
+    "What attitude, habit, or attachment might God be calling me to surrender so I can grow?",
+  prayerFocus:
+    "Lord, give me humility to receive Your correction and cooperate with Your work in my life."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 4 — Pruned to Bear Fruit",
+  day: 24,
+  scripture: "Hebrews 12:11",
+  verse: "Now no chastening for the present seemeth to be joyous, but grievous: nevertheless afterward it yieldeth the peaceable fruit of righteousness.",
+  reflection:
+    "Correction is rarely comfortable, but loving discipline can produce maturity. God is concerned with the fruit our lives produce. If we continually resist His correction, we may preserve our comfort while limiting our growth. Spiritual dependence includes trusting His wisdom when He confronts what needs to change. Receive correction with humility rather than allowing defensiveness to prevent transformation.",
+  heartWork:
+    "How do I respond when God's Word confronts an area of my life that needs correction?",
+  prayerFocus:
+    "Father, help me receive Your discipline and allow it to produce righteousness in me."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 4 — Pruned to Bear Fruit",
+  day: 25,
+  scripture: "Galatians 5:22-23",
+  verse: "But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance.",
+  reflection:
+    "Fruitfulness is not measured only by accomplishments, opportunities, or recognition. The Holy Spirit produces character that reflects Christ. We may appear successful outwardly while struggling with impatience, pride, unforgiveness, or a lack of self-control. Dependence on Christ should produce visible changes in how we speak, respond, love, and treat others. Examine the fruit, not merely the activity.",
+  heartWork:
+    "Which fruit of the Spirit is least evident in my daily behavior, especially when I am under pressure?",
+  prayerFocus:
+    "Holy Spirit, develop Christlike character in me and reveal where my conduct needs transformation."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 4 — Pruned to Bear Fruit",
+  day: 26,
+  scripture: "John 15:3",
+  verse: "Now ye are clean through the word which I have spoken unto you.",
+  reflection:
+    "The Word of God has a cleansing and correcting influence on our lives. We cannot become spiritually mature while refusing to examine ourselves through Scripture. God's Word reveals what needs to be removed and what must be developed. If we want to remain connected to the Vine, we must give the Word authority over our thoughts, attitudes, and decisions.",
+  heartWork:
+    "What has God's Word recently revealed about me that I have not yet addressed?",
+  prayerFocus:
+    "Lord, cleanse my thinking and conduct through Your Word and help me respond with obedience."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 4 — Pruned to Bear Fruit",
+  day: 27,
+  scripture: "John 15:8",
+  verse: "Herein is my Father glorified, that ye bear much fruit; so shall ye be my disciples.",
+  reflection:
+    "Fruitfulness brings glory to the Father. The purpose of remaining connected to Christ is not to make ourselves impressive but to reveal His life through ours. When others encounter our character, service, and obedience, they should see evidence of God's transforming power. A fruitful life points attention back to the Source rather than taking personal credit for everything produced.",
+  heartWork:
+    "Does the fruit of my life bring attention primarily to Christ or to my own accomplishments?",
+  prayerFocus:
+    "Father, let the fruit produced through my life glorify You rather than elevate me."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 4 — Pruned to Bear Fruit",
+  day: 28,
+  scripture: "Galatians 6:9",
+  verse: "And let us not be weary in well doing: for in due season we shall reap, if we faint not.",
+  reflection:
+    "Fruit takes time to develop. A branch cannot rush the natural process of growth, and neither can we force spiritual maturity to happen overnight. Dependence requires patience, perseverance, and faithfulness. Keep obeying what God has instructed, even when the results are not immediately visible. Your responsibility is to remain connected and faithful while trusting Him with the increase.",
+  heartWork:
+    "Where have I become frustrated because spiritual growth or visible fruit is taking longer than I expected?",
+  prayerFocus:
+    "Lord, strengthen me to remain faithful, patient, and connected to You throughout the process."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 5 — Fruit That Remains",
+  day: 29,
+  scripture: "John 15:16",
+  verse: "Ye have not chosen me, but I have chosen you, and ordained you, that ye should go and bring forth fruit, and that your fruit should remain.",
+  reflection:
+    "Jesus calls His disciples to produce fruit that remains. This challenges us to look beyond temporary accomplishments and consider the lasting spiritual impact of our lives. Recognition fades, circumstances change, and seasons end. But a life surrendered to Christ can influence others through faithful obedience, godly character, love, and service. Lasting fruit begins with remaining connected to the true Vine.",
+  heartWork:
+    "If my titles, accomplishments, and recognition were removed, what evidence of Christ would remain in my life?",
+  prayerFocus:
+    "Father, produce lasting fruit through my life that reflects Your character and advances Your purpose."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 5 — Fruit That Remains",
+  day: 30,
+  scripture: "Philippians 1:6",
+  verse: "Being confident of this very thing, that he which hath begun a good work in you will perform it until the day of Jesus Christ.",
+  reflection:
+    "Spiritual transformation is an ongoing work of God. We cooperate through faith, obedience, surrender, and spiritual discipline, but the work belongs to Him. Self-dependence places the entire burden of becoming on our shoulders. God-confidence recognizes that the One who began the work remains faithful. Continue growing without forgetting who is shaping you.",
+  heartWork:
+    "Where have I become overly focused on fixing myself instead of cooperating with God's transforming work?",
+  prayerFocus:
+    "Lord, thank You for beginning a good work in me. Help me remain surrendered as You continue shaping my life."
+},
+{
+  month: 1,
+  year: 2027,
+  week: "Week 5 — Fruit That Remains",
+  day: 31,
+  scripture: "John 15:5",
+  verse: "I am the vine, ye are the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing.",
+  reflection:
+    "We began this month with the declaration that Christ is the Vine and we are the branches. Now the question is whether we are willing to live differently because of that truth. Total dependence on Christ does not mean abandoning responsibility, preparation, or action. It means refusing to make ourselves the source of our strength, wisdom, identity, or fruitfulness. As this month closes, make a conscious decision to stop building your life around what you can accomplish independently and begin living from a place of abiding faith. You were never created to be the Vine. Your calling is to remain connected to Him.",
+  heartWork:
+    "What specific change will I make beginning today to move from self-dependence into daily, intentional dependence on Christ?",
+  prayerFocus:
+    "Lord Jesus, You are the Vine and I am the branch. I surrender self-dependence, pride, fear, and the need for control. Teach me to abide in You, trust Your Word, obey Your direction, and bear fruit that glorifies the Father. Let my confidence rest in You alone."
 }
 ];
+
 
   
