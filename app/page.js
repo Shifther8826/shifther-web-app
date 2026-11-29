@@ -412,7 +412,14 @@ export default function HomePage() {
 
               Founder, Ascent &amp; BEcoming Institute
             </p>
-
+<a
+  href="https://michelleshifts.com"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="ab-button ab-button-primary"
+>
+  Visit Our Website ↗
+</a>
           </div>
         </section>
 
@@ -425,7 +432,15 @@ export default function HomePage() {
             <br />
             Rise Higher. Become More.
           </p>
-
+<p>
+  <a
+    href="https://michelleshifts.com"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    michelleshifts.com
+  </a>
+</p>
           <a href="/privacy">
             Privacy Policy
           </a>
