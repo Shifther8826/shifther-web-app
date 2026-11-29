@@ -3038,6 +3038,442 @@ Do not stop now. What you continue will eventually produce.`,
     "As I look back over this month, where is God calling me to continue becoming more like Christ?",
   prayerFocus:
     "Lord, continue Your work in me until my life increasingly reflects the image of Your Son."
+},
+
+{
+  month: 12,
+  year: 2026,
+  week: "Week 1 — The Invitation to Be Still",
+  day: 1,
+  scripture: "Psalm 46:10",
+  verse: "Be still, and know that I am God.",
+  reflection:
+    "God begins this month with an invitation to be still. Stillness is more than the absence of noise; it is the surrender of our need to control everything. Sometimes we become so busy doing things for God that we neglect being with Him. Before you make another plan or pursue another assignment, allow your heart to settle in His presence. Remember who He is.",
+  heartWork:
+    "What has been occupying my attention more than God's presence?",
+  prayerFocus:
+    "Father, teach me to be still, surrender control, and recognize that You are God."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 1 — The Invitation to Be Still",
+  day: 2,
+  scripture: "Exodus 14:14",
+  verse: "The LORD shall fight for you, and ye shall hold your peace.",
+  reflection:
+    "There are moments when God calls us to act and moments when He calls us to trust. Israel stood before the Red Sea with no visible way forward. Yet God was preparing their deliverance. Everything does not require your intervention. Sometimes you must stop fighting battles in your own strength and trust the One who goes before you.",
+  heartWork:
+    "What battle am I attempting to fight that I need to surrender to God?",
+  prayerFocus:
+    "Lord, help me hold my peace and trust Your power to work on my behalf."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 1 — The Invitation to Be Still",
+  day: 3,
+  scripture: "Isaiah 30:15",
+  verse: "In quietness and in confidence shall be your strength.",
+  reflection:
+    "We often associate strength with activity, but God teaches us that quietness and confidence also produce strength. Being still does not mean you have lost your courage. It means you recognize where your strength comes from. Quiet your heart and place your confidence in God's faithfulness rather than your own ability.",
+  heartWork:
+    "Where have I confused constant activity with spiritual strength?",
+  prayerFocus:
+    "Father, develop quiet confidence in me as I learn to depend upon You."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 1 — The Invitation to Be Still",
+  day: 4,
+  scripture: "Psalm 62:5",
+  verse: "My soul, wait thou only upon God; for my expectation is from him.",
+  reflection:
+    "David spoke directly to his soul and instructed it to wait on God. Sometimes you must remind your own thoughts and emotions where your expectation belongs. People may disappoint you, circumstances may shift, and answers may be delayed. But your expectation can remain anchored in the Lord.",
+  heartWork:
+    "Have I placed expectations on people that should rest in God?",
+  prayerFocus:
+    "Lord, settle my expectations in You and teach my soul to wait patiently."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 1 — The Invitation to Be Still",
+  day: 5,
+  scripture: "Mark 6:31",
+  verse: "Come ye yourselves apart into a desert place, and rest a while.",
+  reflection:
+    "Jesus recognized the need for His disciples to withdraw from the demands surrounding them. Rest was not a sign that their assignment was finished. It was necessary for continuing the work. You cannot continually pour without receiving. Make room for spiritual, emotional, and physical rest.",
+  heartWork:
+    "What adjustments do I need to make to create intentional time for rest?",
+  prayerFocus:
+    "Lord, help me honor rest as part of faithful stewardship of my life."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 1 — The Invitation to Be Still",
+  day: 6,
+  scripture: "Psalm 23:2",
+  verse: "He maketh me to lie down in green pastures: he leadeth me beside the still waters.",
+  reflection:
+    "The Shepherd understands what His sheep need. He knows when to lead us forward and when to lead us into rest. Still waters remind us of the care and gentleness of God. You do not have to live continually driven by urgency. Allow the Shepherd to lead your pace.",
+  heartWork:
+    "Am I allowing God to lead my pace, or am I driven by pressure?",
+  prayerFocus:
+    "Good Shepherd, lead me beside still waters and restore the places where I have become weary."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 1 — The Invitation to Be Still",
+  day: 7,
+  scripture: "Luke 10:41-42",
+  verse: "Martha, Martha, thou art careful and troubled about many things: But one thing is needful.",
+  reflection:
+    "Martha was busy serving while Mary chose to sit at the feet of Jesus. Her service was not the problem, but her distraction revealed something important. We can become so consumed with responsibilities that we overlook the necessity of His presence. Choose the better portion. Make time to sit and listen.",
+  heartWork:
+    "What responsibilities have distracted me from simply sitting with Jesus?",
+  prayerFocus:
+    "Lord, help me choose Your presence above unnecessary distractions."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 2 — Quieting the Noise Within",
+  day: 8,
+  scripture: "Philippians 4:6",
+  verse: "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God.",
+  reflection:
+    "An anxious heart can become filled with thoughts about things that have not happened. God invites us to bring those concerns to Him in prayer. We do not have to pretend the concerns are absent. Instead, we acknowledge them and surrender them. Prayer creates space for our hearts to return to trust.",
+  heartWork:
+    "What concern have I repeatedly rehearsed instead of bringing it to God?",
+  prayerFocus:
+    "Father, I surrender my anxious thoughts and bring every concern before You."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 2 — Quieting the Noise Within",
+  day: 9,
+  scripture: "Isaiah 26:3",
+  verse: "Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.",
+  reflection:
+    "Peace is connected to where we place our minds. When our thoughts continually dwell on fear, disappointment, or uncertainty, it becomes difficult to remain settled. A mind stayed on God returns repeatedly to His character and His Word. Peace grows as trust becomes our response.",
+  heartWork:
+    "What thoughts have been pulling my focus away from God's truth?",
+  prayerFocus:
+    "Lord, establish my mind in Your Word and keep me in Your peace."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 2 — Quieting the Noise Within",
+  day: 10,
+  scripture: "2 Corinthians 10:5",
+  verse: "Casting down imaginations, and every high thing that exalteth itself against the knowledge of God.",
+  reflection:
+    "Not every thought deserves your agreement. Some thoughts must be challenged because they contradict the truth of God's Word. Quieting the mind does not mean ignoring what is happening inside you. It means examining your thoughts and refusing to give authority to what opposes the knowledge of God.",
+  heartWork:
+    "What thought have I allowed to influence me that does not agree with God's Word?",
+  prayerFocus:
+    "Lord, teach me to recognize and reject thoughts that oppose Your truth."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 2 — Quieting the Noise Within",
+  day: 11,
+  scripture: "Proverbs 3:5",
+  verse: "Trust in the LORD with all thine heart; and lean not unto thine own understanding.",
+  reflection:
+    "Sometimes the noise within comes from trying to figure everything out. We want answers, explanations, and certainty before we move. But trusting God requires us to acknowledge the limits of our understanding. His wisdom is greater than what we can presently see.",
+  heartWork:
+    "Where am I allowing my need for answers to interfere with trusting God?",
+  prayerFocus:
+    "Father, help me surrender my need to understand everything and trust Your wisdom."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 2 — Quieting the Noise Within",
+  day: 12,
+  scripture: "Psalm 139:23",
+  verse: "Search me, O God, and know my heart: try me, and know my thoughts.",
+  reflection:
+    "Stillness gives us an opportunity for honest examination. When we quiet our schedules and distractions, we may discover emotions, motives, and thoughts that need attention. Invite God to search your heart. His correction is an expression of His love and His desire to lead you in truth.",
+  heartWork:
+    "What has God been revealing about the condition of my heart?",
+  prayerFocus:
+    "Lord, search my heart, reveal what needs correction, and lead me in Your truth."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 2 — Quieting the Noise Within",
+  day: 13,
+  scripture: "Colossians 3:15",
+  verse: "And let the peace of God rule in your hearts.",
+  reflection:
+    "Many things compete for authority within our hearts. Fear wants to rule. Offense wants to rule. Disappointment wants to rule. Yet Scripture instructs us to let the peace of God rule. This requires a decision to submit our responses to Christ rather than allowing our emotions to govern every action.",
+  heartWork:
+    "What emotion has been exercising too much authority in my decisions?",
+  prayerFocus:
+    "Lord, let Your peace govern my heart, words, and responses."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 2 — Quieting the Noise Within",
+  day: 14,
+  scripture: "Psalm 131:2",
+  verse: "Surely I have behaved and quieted myself, as a child that is weaned of his mother.",
+  reflection:
+    "David described the intentional quieting of his soul. Spiritual maturity includes learning to settle ourselves before God rather than allowing every emotion to direct us. We can acknowledge our feelings without becoming governed by them. A quieted soul learns to rest in the Father's care.",
+  heartWork:
+    "How can I practice quieting my soul instead of reacting immediately?",
+  prayerFocus:
+    "Father, teach me to settle my soul and rest in Your care."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 3 — Knowing God in the Stillness",
+  day: 15,
+  scripture: "Jeremiah 9:24",
+  verse: "But let him that glorieth glory in this, that he understandeth and knoweth me.",
+  reflection:
+    "God desires more than our knowledge about Him. He invites us into a relationship where we increasingly understand His character. Stillness creates room to know Him beyond what we need Him to do. Today, let your pursuit be His heart, not simply His hand.",
+  heartWork:
+    "Have I been seeking God primarily for answers or for a deeper relationship with Him?",
+  prayerFocus:
+    "Lord, deepen my understanding of who You are and draw me closer to Your heart."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 3 — Knowing God in the Stillness",
+  day: 16,
+  scripture: "John 10:27",
+  verse: "My sheep hear my voice, and I know them, and they follow me.",
+  reflection:
+    "Jesus described a relationship between the Shepherd and His sheep that includes hearing and following. Knowing His voice develops through relationship, Scripture, and obedience. We must become intentional about reducing distractions that interfere with our attention to Him.",
+  heartWork:
+    "What distraction do I need to remove so I can give greater attention to God's Word?",
+  prayerFocus:
+    "Lord, help me grow in spiritual discernment and respond obediently to Your voice."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 3 — Knowing God in the Stillness",
+  day: 17,
+  scripture: "1 Kings 19:12",
+  verse: "And after the fire a still small voice.",
+  reflection:
+    "Elijah experienced powerful events, yet the Lord addressed him through a quiet voice. This reminds us not to measure God's presence only by dramatic experiences. We must remain attentive to Him in ordinary moments as well. Quiet your expectations and allow God to lead you according to His Word.",
+  heartWork:
+    "Have I become so accustomed to seeking dramatic experiences that I overlook quiet moments with God?",
+  prayerFocus:
+    "Father, make my heart attentive to You in both quiet and extraordinary moments."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 3 — Knowing God in the Stillness",
+  day: 18,
+  scripture: "Psalm 27:4",
+  verse: "One thing have I desired of the LORD, that will I seek after.",
+  reflection:
+    "David expressed a focused desire to dwell in God's presence. His greatest pursuit was not position, recognition, or possession. It was communion with the Lord. Stillness invites us to examine what we desire most and to place intimacy with God above every other pursuit.",
+  heartWork:
+    "What has become more important to me than maintaining intimacy with God?",
+  prayerFocus:
+    "Lord, renew my desire to seek You above everything else."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 3 — Knowing God in the Stillness",
+  day: 19,
+  scripture: "James 4:8",
+  verse: "Draw nigh to God, and he will draw nigh to you.",
+  reflection:
+    "Drawing near to God requires intentionality. A relationship does not deepen through occasional attention alone. Make room for prayer, worship, Scripture, and reflection. The purpose of stillness is not simply to become calmer but to cultivate greater closeness with the Lord.",
+  heartWork:
+    "What daily practice will help me become more intentional about drawing near to God?",
+  prayerFocus:
+    "Lord, draw me closer as I intentionally seek Your presence."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 3 — Knowing God in the Stillness",
+  day: 20,
+  scripture: "Philippians 3:10",
+  verse: "That I may know him, and the power of his resurrection, and the fellowship of his sufferings.",
+  reflection:
+    "Even after years of serving Christ, Paul continued to desire a deeper knowledge of Him. Spiritual maturity does not eliminate our need to keep growing. There is always more to understand about God's character, His power, and what it means to walk faithfully with Him.",
+  heartWork:
+    "In what area of my relationship with Christ do I need greater maturity?",
+  prayerFocus:
+    "Lord, increase my knowledge of You and form greater spiritual maturity within me."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 3 — Knowing God in the Stillness",
+  day: 21,
+  scripture: "Psalm 63:1",
+  verse: "O God, thou art my God; early will I seek thee: my soul thirsteth for thee.",
+  reflection:
+    "There is a difference between a routine and a genuine hunger for God. David expressed a deep thirst for the Lord. This hunger draws us beyond religious activity into sincere relationship. Allow your time of stillness to awaken a fresh desire for His presence.",
+  heartWork:
+    "Has my pursuit of God become routine rather than a genuine desire for His presence?",
+  prayerFocus:
+    "Father, renew my spiritual hunger and deepen my desire to know You."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 4 — Trusting God Without Striving",
+  day: 22,
+  scripture: "Psalm 37:7",
+  verse: "Rest in the LORD, and wait patiently for him.",
+  reflection:
+    "Waiting can expose our desire to control outcomes. We may trust God with the promise but struggle to trust His timing. Resting in the Lord means remaining faithful without allowing impatience to determine our decisions. You do not have to manufacture what only God can establish.",
+  heartWork:
+    "Where am I becoming impatient with God's timing?",
+  prayerFocus:
+    "Lord, teach me to rest in You while remaining faithful in the waiting."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 4 — Trusting God Without Striving",
+  day: 23,
+  scripture: "Matthew 6:33",
+  verse: "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.",
+  reflection:
+    "When our priorities are out of alignment, striving becomes a way of life. Jesus teaches us to seek God's kingdom first. This does not remove our responsibilities, but it places them in proper order. Let your decisions begin with the pursuit of God's will rather than the pressure to accomplish everything.",
+  heartWork:
+    "What responsibility or desire have I allowed to take priority over seeking God's kingdom?",
+  prayerFocus:
+    "Father, realign my priorities and teach me to seek Your kingdom first."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 4 — Trusting God Without Striving",
+  day: 24,
+  scripture: "Psalm 127:1",
+  verse: "Except the LORD build the house, they labour in vain that build it.",
+  reflection:
+    "We can become so committed to building that we forget to invite God into the process. Whether you are building a family, ministry, business, or personal vision, God's wisdom must remain foundational. Stillness gives you an opportunity to examine whether your efforts are aligned with His direction.",
+  heartWork:
+    "What am I attempting to build without consistently seeking God's direction?",
+  prayerFocus:
+    "Lord, establish the work You have assigned to me and correct anything I am building outside Your will."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 4 — Trusting God Without Striving",
+  day: 25,
+  scripture: "Matthew 1:23",
+  verse: "And they shall call his name Emmanuel, which being interpreted is, God with us.",
+  reflection:
+    "Today we remember the wonder of Emmanuel, God with us. The coming of Jesus reminds us that God did not leave humanity without hope. His presence is the greatest gift. In the midst of celebrations, responsibilities, and activity, make room to worship Christ and reflect on the meaning of His coming.",
+  heartWork:
+    "How can I make Christ the center of my attention during this season?",
+  prayerFocus:
+    "Father, thank You for Jesus. Help me live with greater awareness of Your presence."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 4 — Trusting God Without Striving",
+  day: 26,
+  scripture: "Proverbs 16:3",
+  verse: "Commit thy works unto the LORD, and thy thoughts shall be established.",
+  reflection:
+    "Committing our work to God requires more than asking Him to bless decisions already made. It involves surrendering our plans to His wisdom. As the year approaches its close, take time to examine your commitments. What should continue? What needs adjustment? What must be surrendered?",
+  heartWork:
+    "What plan or commitment do I need to place before God for examination?",
+  prayerFocus:
+    "Lord, I commit my works to You. Establish my thoughts according to Your wisdom."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 4 — Trusting God Without Striving",
+  day: 27,
+  scripture: "Isaiah 40:31",
+  verse: "But they that wait upon the LORD shall renew their strength.",
+  reflection:
+    "Waiting on God is not wasted time. It provides an opportunity to exchange self-dependence for renewed confidence in Him. Before you rush into another year carrying the same exhaustion, allow God to renew your strength. Your next season requires dependence upon Him, not merely greater effort.",
+  heartWork:
+    "Where have I been depending on my own strength rather than waiting on God?",
+  prayerFocus:
+    "Lord, renew my strength and teach me to depend more fully upon You."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 4 — Trusting God Without Striving",
+  day: 28,
+  scripture: "Psalm 32:8",
+  verse: "I will instruct thee and teach thee in the way which thou shalt go: I will guide thee with mine eye.",
+  reflection:
+    "God promises instruction and guidance. But guidance requires a heart willing to follow. As you prepare for what comes next, resist the temptation to make decisions based only on urgency or opportunity. Seek His wisdom through Scripture, prayer, and godly counsel.",
+  heartWork:
+    "What decision requires me to slow down and seek God's instruction?",
+  prayerFocus:
+    "Father, guide my decisions and give me a willing heart to follow Your direction."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 5 — Clarity for What Comes Next",
+  day: 29,
+  scripture: "Habakkuk 2:2",
+  verse: "Write the vision, and make it plain upon tables, that he may run that readeth it.",
+  reflection:
+    "Stillness creates room for clarity, but clarity must also be stewarded. Take time to write what you believe God has been placing on your heart. Examine those impressions through His Word and consider what faithful action may be required. You do not need to rush, but you should be intentional.",
+  heartWork:
+    "What vision, instruction, or priority needs to be written and prayerfully examined?",
+  prayerFocus:
+    "Lord, give me clarity, wisdom, and discipline to steward what You are revealing."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 5 — Clarity for What Comes Next",
+  day: 30,
+  scripture: "Proverbs 3:5-6",
+  verse: "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.",
+  reflection:
+    "You do not have to enter the next year with every answer. Your responsibility is to acknowledge God and trust His direction. As you reflect on this year, recognize where He has been faithful, where you have grown, and where you still need to surrender. Let trust become the foundation of your next steps.",
+  heartWork:
+    "What am I still trying to figure out instead of placing it in God's hands?",
+  prayerFocus:
+    "Father, direct my paths as I trust You with my future."
+},
+{
+  month: 12,
+  year: 2026,
+  week: "Week 5 — Clarity for What Comes Next",
+  day: 31,
+  scripture: "Psalm 46:10",
+  verse: "Be still, and know that I am God.",
+  reflection:
+    "We began this month with an invitation to be still, and we end with the same truth. God is still God. He was God in your victories, your disappointments, your waiting, and your becoming. As this year closes, you do not need to carry fear or the pressure of having everything figured out. Carry the assurance that the Lord is with you. Enter the next year with a surrendered heart, a renewed mind, and confidence in His faithfulness.",
+  heartWork:
+    "What has this month taught me about stillness, surrender, and knowing God more deeply?",
+  prayerFocus:
+    "Father, thank You for carrying me through this year. I surrender what is behind, trust You with what is ahead, and enter the new year knowing that You are God."
 }
-]; 
+];
+
   
