@@ -191,9 +191,20 @@ export default function HomePage() {
         <div className="ab-header-inner">
 
           <div>
-            <div className="ab-brand">
-              ASCENT &amp; BEcoming
-            </div>
+<div className="ab-brand">
+  <img
+    src="/ascent-becoming-logo.png"
+    alt="Ascent & Becoming Institute"
+    width={650}
+    height={250}
+    style={{
+      width: "280px",
+      maxWidth: "100%",
+      height: "auto",
+      display: "block",
+    }}
+  />
+</div>
 
             <div className="ab-tagline">
               Rise Higher. Become More.
