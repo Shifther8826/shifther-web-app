@@ -8,7 +8,7 @@ import {
   SignedOut,
   UserButton,
 } from "@clerk/nextjs";
-
+import { supabase } from "../lib/supabase";
 const prayerUrl =
   "https://forms.gle/pNgSug4vDDtzsFXNA";
 
@@ -157,7 +157,7 @@ export default function HomePage() {
     return () => clearInterval(timer);
   }, []);
 
-  const theme =
+  const fallbackTheme =
     month === 11
       ? {
           label: "DECEMBER 2026 | MONTHLY FOCUS",
@@ -181,7 +181,45 @@ export default function HomePage() {
             "Grow in faith, renew your mind and become intentional about your identity in Christ.",
           scripture: "Romans 12:2",
         };
+const [monthlyTheme, setMonthlyTheme] = useState(null);
 
+useEffect(() => {
+  let active = true;
+
+  async function loadMonthlyTheme() {
+    const today = new Date();
+
+    const { data, error } = await supabase
+      .from("monthly_themes")
+      .select("*")
+      .eq("year", today.getFullYear())
+      .eq("month", today.getMonth() + 1)
+      .eq("is_published", true)
+      .maybeSingle();
+
+    if (!error && data && active) {
+      setMonthlyTheme({
+        ...data,
+        label: today.toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric",
+        }).toUpperCase() + " | MONTHLY FOCUS",
+      });
+    }
+
+    if (error) {
+      console.error("Monthly theme:", error.message);
+    }
+  }
+
+  loadMonthlyTheme();
+
+  return () => {
+    active = false;
+  };
+}, []);
+
+const theme = monthlyTheme || fallbackTheme;
   return (
     <div className="ab-app">
 
@@ -272,7 +310,20 @@ export default function HomePage() {
             <p className="ab-eyebrow">
               {theme.label}
             </p>
-
+{theme.image_url && (
+  <img
+    src={theme.image_url}
+    alt={theme.title}
+    style={{
+      width: "100%",
+      aspectRatio: "16 / 9",
+      objectFit: "cover",
+      borderRadius: "12px",
+      display: "block",
+      marginBottom: "20px",
+    }}
+  />
+)}
             <h2>{theme.title}</h2>
 
             <p>{theme.description}</p>
