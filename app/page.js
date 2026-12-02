@@ -220,6 +220,42 @@ useEffect(() => {
 }, []);
 
 const theme = monthlyTheme || fallbackTheme;
+
+  const [todayFocus, setTodayFocus] = useState(null);
+
+useEffect(() => {
+  let active = true;
+
+  async function loadDailyFocus() {
+    const today = new Date();
+
+    const dateKey =
+      today.getFullYear() + "-" +
+      String(today.getMonth() + 1).padStart(2, "0") + "-" +
+      String(today.getDate()).padStart(2, "0");
+
+    const { data, error } = await supabase
+      .from("daily_focus")
+      .select("focus_date, title, message, scripture")
+      .eq("focus_date", dateKey)
+      .eq("is_published", true)
+      .maybeSingle();
+
+    if (!error && active) {
+      setTodayFocus(data);
+    }
+
+    if (error) {
+      console.error("Daily Focus:", error.message);
+    }
+  }
+
+  loadDailyFocus();
+
+  return () => {
+    active = false;
+  };
+}, []);
   return (
     <div className="ab-app">
 
@@ -349,21 +385,51 @@ const theme = monthlyTheme || fallbackTheme;
 
         {/* DAILY FOCUS */}
 
-        <section className="ab-focus">
+<section className="ab-focus">
 
-          <p className="ab-eyebrow">
-            DAILY ENCOURAGEMENT
-          </p>
+  <p className="ab-eyebrow">
+    DAILY ENCOURAGEMENT
+    {todayFocus?.focus_date &&
+      " · " +
+      new Date(
+        todayFocus.focus_date + "T12:00:00"
+      ).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+      }).toUpperCase()}
+  </p>
 
-          <h2>Today's Focus</h2>
+  <h2>Today's Focus</h2>
 
-          <p style={{ marginBottom: 0 }}>
-            {today === null
-              ? "Take a moment to draw near to God."
-              : dailyFocus[today]}
-          </p>
+  {todayFocus?.title && (
+    <h3 style={{
+      color: "#49245F",
+      marginBottom: "8px",
+      fontSize: "18px",
+    }}>
+      {todayFocus.title}
+    </h3>
+  )}
 
-        </section>
+  <p style={{ marginBottom: 0 }}>
+    {todayFocus?.message ||
+      (today === null
+        ? "Take a moment to draw near to God."
+        : dailyFocus[today])}
+  </p>
+
+  {todayFocus?.scripture && (
+    <p style={{
+      color: "#79518E",
+      fontStyle: "italic",
+      marginTop: "12px",
+      marginBottom: 0,
+    }}>
+      {todayFocus.scripture}
+    </p>
+  )}
+
+</section>
 
         {/* SPIRITUAL GROWTH DASHBOARD */}
 
