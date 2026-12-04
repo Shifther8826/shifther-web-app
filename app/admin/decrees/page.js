@@ -1,126 +1,974 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { supabase } from "../../../lib/supabase";
+
+const colors = {
+  purple: "#49245F",
+  softPurple: "#79518E",
+  lavender: "#EEE5F3",
+  gold: "#C6A34F",
+  softGold: "#F1E8CE",
+  cream: "#FAF7F0",
+  white: "#FFFFFF",
+  text: "#38323B",
+};
+
+const MAX_SIZE = 25 * 1024 * 1024;
+
+const supportedTypes = [
+  "audio/webm",
+  "audio/mp4",
+  "audio/mpeg",
+  "audio/wav",
+  "audio/x-wav",
+  "audio/ogg",
+  "audio/aac",
+  "audio/x-m4a",
+];
+
+const cardStyle = {
+  backgroundColor: colors.white,
+  borderRadius: "18px",
+  padding: "24px",
+  marginBottom: "24px",
+  border: "1px solid #E5DFE8",
+};
+
+const headingStyle = {
+  color: colors.purple,
+  fontFamily: "Georgia, serif",
+  marginTop: 0,
+};
+
+const labelStyle = {
+  display: "block",
+  color: colors.purple,
+  fontSize: "14px",
+  fontWeight: "700",
+  marginBottom: "8px",
+};
+
+const inputStyle = {
+  width: "100%",
+  padding: "14px",
+  borderRadius: "10px",
+  border: "1px solid #D7C7E0",
+  backgroundColor: "#FCFAFD",
+  color: colors.text,
+  fontSize: "16px",
+  boxSizing: "border-box",
+};
+
+const buttonStyle = {
+  border: "none",
+  borderRadius: "10px",
+  padding: "14px 20px",
+  fontWeight: "700",
+  fontSize: "14px",
+  cursor: "pointer",
+};
 
 export default function DecreePage() {
   const [title, setTitle] = useState("");
   const [scripture, setScripture] = useState("");
   const [decree, setDecree] = useState("");
-  const [audio, setAudio] = useState("");
   const [releaseDate, setReleaseDate] = useState("");
-  
-  const handleSubmit = async (e) => {
-    e.preventDefault();
 
-    const response = await fetch("/api/decrees", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-  title,
-  scripture,
-  decree_text: decree,
-  audio_url: audio,
-  release_date: new Date(releaseDate).toISOString(),
-}),
-    });
+  const [recording, setRecording] = useState(false);
+  const [starting, setStarting] = useState(false);
+  const [seconds, setSeconds] = useState(0);
+  const [audioBlob, setAudioBlob] = useState(null);
+  const [audioUrl, setAudioUrl] = useState("");
+  const [audioName, setAudioName] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const [savedPath, setSavedPath] = useState("");
+  const [message, setMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
-    const result = await response.json();
+  const recorderRef = useRef(null);
+  const streamRef = useRef(null);
+  const timerRef = useRef(null);
+  const chunksRef = useRef([]);
+  const mountedRef = useRef(false);
+  const startTimeRef = useRef(0);
 
-    if (!response.ok) {
-      alert("Error saving decree: " + result.error);
+  useEffect(() => {
+    mountedRef.current = true;
+
+    return () => {
+      mountedRef.current = false;
+
+      clearInterval(timerRef.current);
+
+      const recorder = recorderRef.current;
+
+      if (recorder && recorder.state !== "inactive") {
+        recorder.ondataavailable = null;
+        recorder.onstop = null;
+        recorder.onerror = null;
+        recorder.stop();
+      }
+
+      streamRef.current?.getTracks().forEach(
+        (track) => track.stop()
+      );
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!audioBlob) {
+      setAudioUrl("");
       return;
     }
 
-    alert("Decree saved!");
-    setTitle("");
-    setScripture("");
-    setDecree("");
-    setAudio("");
-  };
+    const url = URL.createObjectURL(audioBlob);
+    setAudioUrl(url);
+
+    return () => URL.revokeObjectURL(url);
+  }, [audioBlob]);
+
+  function formatTime(value) {
+    const minutes = Math.floor(value / 60);
+    const remaining = value % 60;
+
+    return (
+      String(minutes).padStart(2, "0") +
+      ":" +
+      String(remaining).padStart(2, "0")
+    );
+  }
+
+  function stopMicrophone() {
+    clearInterval(timerRef.current);
+
+    streamRef.current?.getTracks().forEach(
+      (track) => track.stop()
+    );
+
+    streamRef.current = null;
+  }
+
+  async function startRecording() {
+    if (recording || starting || uploading) return;
+
+    setStarting(true);
+    setMessage("");
+    setErrorMessage("");
+
+    try {
+      if (
+        !navigator.mediaDevices?.getUserMedia ||
+        typeof MediaRecorder === "undefined"
+      ) {
+        throw new Error(
+          "Recording is not supported in this browser."
+        );
+      }
+
+      const stream =
+        await navigator.mediaDevices.getUserMedia({
+          audio: true,
+          video: false,
+        });
+
+      if (!mountedRef.current) {
+        stream.getTracks().forEach(
+          (track) => track.stop()
+        );
+        return;
+      }
+
+      streamRef.current = stream;
+
+      const preferredFormats = [
+        "audio/webm;codecs=opus",
+        "audio/webm",
+        "audio/mp4",
+        "audio/ogg;codecs=opus",
+      ];
+
+      const mimeType = preferredFormats.find(
+        (type) => MediaRecorder.isTypeSupported(type)
+      );
+
+      if (!mimeType) {
+        throw new Error(
+          "No compatible recording format is available."
+        );
+      }
+
+      const recorder = new MediaRecorder(stream, {
+        mimeType,
+        audioBitsPerSecond: 96000,
+      });
+
+      recorderRef.current = recorder;
+      chunksRef.current = [];
+
+      let recordingFailed = false;
+
+      recorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          chunksRef.current.push(event.data);
+        }
+      };
+
+      recorder.onstop = () => {
+        stopMicrophone();
+
+        if (!mountedRef.current) return;
+
+        setRecording(false);
+
+        if (recordingFailed) return;
+
+        const type = (
+          recorder.mimeType || mimeType
+        ).split(";")[0];
+
+        const blob = new Blob(chunksRef.current, {
+          type,
+        });
+
+        if (blob.size === 0) {
+          setErrorMessage(
+            "The recording is empty. Please try again."
+          );
+          return;
+        }
+
+        if (blob.size > MAX_SIZE) {
+          setErrorMessage(
+            "The recording exceeds the 25 MB limit."
+          );
+          return;
+        }
+
+        setAudioBlob(blob);
+        setAudioName("New voice recording");
+
+        setMessage(
+          "Recording complete. Listen before saving."
+        );
+      };
+
+      recorder.onerror = () => {
+        recordingFailed = true;
+        stopMicrophone();
+
+        if (mountedRef.current) {
+          setRecording(false);
+          setErrorMessage(
+            "Recording failed. Please try again."
+          );
+        }
+      };
+
+      recorder.start(1000);
+
+      setAudioBlob(null);
+      setAudioName("");
+      setSavedPath("");
+      setSeconds(0);
+      setRecording(true);
+
+      startTimeRef.current = Date.now();
+
+      timerRef.current = setInterval(() => {
+        setSeconds(
+          Math.floor(
+            (Date.now() - startTimeRef.current) / 1000
+          )
+        );
+      }, 1000);
+
+    } catch (error) {
+      stopMicrophone();
+
+      if (mountedRef.current) {
+        setErrorMessage(
+          error.name === "NotAllowedError"
+            ? "Please allow microphone access in your browser."
+            : error.message || "Unable to start recording."
+        );
+      }
+    } finally {
+      if (mountedRef.current) {
+        setStarting(false);
+      }
+    }
+  }
+
+  function stopRecording() {
+    const recorder = recorderRef.current;
+
+    clearInterval(timerRef.current);
+
+    if (recorder && recorder.state === "recording") {
+      recorder.stop();
+    }
+  }
+
+  function handleAudioFile(event) {
+    const file = event.target.files?.[0];
+
+    event.target.value = "";
+
+    if (!file || recording || uploading || starting) {
+      return;
+    }
+
+    setMessage("");
+    setErrorMessage("");
+
+    const type = file.type
+      .split(";")[0]
+      .toLowerCase();
+
+    if (!supportedTypes.includes(type)) {
+      setErrorMessage(
+        "Please select a supported audio file, such as MP3, M4A, WAV or WebM."
+      );
+      return;
+    }
+
+    if (file.size === 0 || file.size > MAX_SIZE) {
+      setErrorMessage(
+        "Please select an audio file smaller than 25 MB."
+      );
+      return;
+    }
+
+    setAudioBlob(file);
+    setAudioName(file.name);
+    setSavedPath("");
+    setSeconds(0);
+
+    setMessage(
+      "Audio selected. Listen before saving."
+    );
+  }
+
+  async function saveRecording() {
+    if (
+      !audioBlob ||
+      uploading ||
+      recording ||
+      starting ||
+      savedPath
+    ) {
+      return;
+    }
+
+    setUploading(true);
+    setMessage("");
+    setErrorMessage("");
+
+    try {
+      const response = await fetch(
+        "/api/decrees/upload",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            mimeType: audioBlob.type,
+            size: audioBlob.size,
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error ||
+          "Unable to authorize your upload."
+        );
+      }
+
+      if (
+        !result.success ||
+        result.bucket !== "decree-drafts" ||
+        !result.path ||
+        !result.token
+      ) {
+        throw new Error(
+          "Invalid upload authorization."
+        );
+      }
+
+      const { error } = await supabase.storage
+        .from("decree-drafts")
+        .uploadToSignedUrl(
+          result.path,
+          result.token,
+          audioBlob,
+          {
+            contentType: result.contentType,
+            upsert: false,
+          }
+        );
+
+      if (error) {
+        throw new Error(error.message);
+      }
+
+      setSavedPath(result.path);
+
+      setMessage(
+        "Success! Your recording has been saved privately in Supabase. It has not been published."
+      );
+
+    } catch (error) {
+      setErrorMessage(
+        error.message || "Unable to save recording."
+      );
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  function clearRecording() {
+    if (recording || uploading || starting) return;
+
+    setAudioBlob(null);
+    setAudioName("");
+    setSavedPath("");
+    setSeconds(0);
+    setMessage("");
+    setErrorMessage("");
+  }
+
+  const busy = recording || starting || uploading;
 
   return (
-    <main
-      style={{
-        padding: "30px",
-        backgroundColor: "#0d1b2a",
-        minHeight: "100vh",
-        color: "white",
-      }}
-    >
-      <a href="/admin" style={{ color: "#ffeb3b" }}>
-        ← Back to Admin
-      </a>
+    <main style={{
+      minHeight: "100vh",
+      backgroundColor: colors.cream,
+      color: colors.text,
+      padding: "24px 16px 80px",
+      fontFamily: "Arial, sans-serif",
+    }}>
 
-      <h1 style={{ color: "#ffeb3b", marginTop: "20px" }}>
-        Weekly Decree
-      </h1>
+      <div style={{
+        maxWidth: "800px",
+        margin: "0 auto",
+      }}>
 
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          display: "grid",
-          gap: "15px",
-          maxWidth: "700px",
-          marginTop: "25px",
-        }}
-      >
-        <input
-          placeholder="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          style={inputStyle}
-        />
+        <Link href="/admin" style={{
+          color: colors.purple,
+          fontWeight: "700",
+          textDecoration: "none",
+          fontSize: "14px",
+        }}>
+          ← Back to Administration
+        </Link>
 
-        <input
-          placeholder="Scripture"
-          value={scripture}
-          onChange={(e) => setScripture(e.target.value)}
-          style={inputStyle}
-        />
+        {/* STUDIO HEADER */}
 
-        <textarea
-          placeholder="Write decree..."
-          value={decree}
-          onChange={(e) => setDecree(e.target.value)}
-          rows="8"
-          style={inputStyle}
-        />
+        <section style={{
+          backgroundColor: colors.purple,
+          color: colors.white,
+          borderRadius: "20px",
+          padding: "30px 24px",
+          margin: "24px 0",
+        }}>
 
-        <input
-          placeholder="Audio URL"
-          value={audio}
-          onChange={(e) => setAudio(e.target.value)}
-          style={inputStyle}
-        />
-<input
-  type="datetime-local"
-  value={releaseDate}
-  onChange={(e) => setReleaseDate(e.target.value)}
-  style={inputStyle}
-/>
-        <button type="submit" style={buttonStyle}>
-          Save Decree
-        </button>
-      </form>
+          <p style={{
+            color: "#E5C66B",
+            fontSize: "12px",
+            fontWeight: "700",
+            letterSpacing: "1.5px",
+          }}>
+            ASCENT &amp; BECOMING INSTITUTE
+          </p>
+
+          <h1 style={{
+            fontFamily: "Georgia, serif",
+            fontSize: "32px",
+            color: colors.white,
+            margin: "14px 0",
+          }}>
+            Weekly Decree Studio
+          </h1>
+
+          <p style={{
+            color: "#F1E8F5",
+            lineHeight: "1.7",
+            marginBottom: 0,
+          }}>
+            Prepare your weekly decree, record your
+            voice and create an atmosphere of faith
+            and spiritual growth.
+          </p>
+
+        </section>
+
+        {/* DECREE INFORMATION */}
+
+        <section style={cardStyle}>
+
+          <h2 style={headingStyle}>
+            Prepare Your Decree
+          </h2>
+
+          <div style={{
+            display: "grid",
+            gap: "20px",
+          }}>
+
+            <div>
+              <label
+                htmlFor="decree-title"
+                style={labelStyle}
+              >
+                Decree Title
+              </label>
+
+              <input
+                id="decree-title"
+                value={title}
+                onChange={(e) =>
+                  setTitle(e.target.value)
+                }
+                placeholder="Enter decree title"
+                style={inputStyle}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="decree-scripture"
+                style={labelStyle}
+              >
+                Scripture Reference
+              </label>
+
+              <input
+                id="decree-scripture"
+                value={scripture}
+                onChange={(e) =>
+                  setScripture(e.target.value)
+                }
+                placeholder="Example: John 15:5"
+                style={inputStyle}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="release-date"
+                style={labelStyle}
+              >
+                Planned Release Date
+              </label>
+
+              <input
+                id="release-date"
+                type="datetime-local"
+                value={releaseDate}
+                onChange={(e) =>
+                  setReleaseDate(e.target.value)
+                }
+                style={inputStyle}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="written-decree"
+                style={labelStyle}
+              >
+                Written Decree
+              </label>
+
+              <textarea
+                id="written-decree"
+                value={decree}
+                onChange={(e) =>
+                  setDecree(e.target.value)
+                }
+                placeholder="I decree and declare..."
+                rows={10}
+                style={{
+                  ...inputStyle,
+                  lineHeight: "1.8",
+                  resize: "vertical",
+                }}
+              />
+
+              <p style={{
+                color: colors.softPurple,
+                fontSize: "12px",
+              }}>
+                {decree.trim()
+                  ? decree.trim().split(/\s+/).length
+                  : 0} words
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        {/* RECORDING STUDIO */}
+
+        <section style={cardStyle}>
+
+          <h2 style={headingStyle}>
+            Record Your Voice
+          </h2>
+
+          <p style={{
+            color: colors.softPurple,
+            lineHeight: "1.7",
+            fontSize: "14px",
+          }}>
+            Read your decree aloud. You can listen
+            to your recording before saving it.
+          </p>
+
+          <div style={{
+            backgroundColor: colors.lavender,
+            borderRadius: "16px",
+            padding: "30px 16px",
+            textAlign: "center",
+          }}>
+
+            <div style={{
+              backgroundColor: recording
+                ? "#A13A49"
+                : colors.purple,
+              color: colors.white,
+              borderRadius: "50%",
+              width: "76px",
+              height: "76px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              margin: "0 auto 16px",
+              fontSize: "32px",
+            }}>
+              🎙
+            </div>
+
+            <div style={{
+              fontSize: "42px",
+              color: colors.purple,
+              fontWeight: "700",
+              fontVariantNumeric: "tabular-nums",
+            }}>
+              {formatTime(seconds)}
+            </div>
+
+            <p style={{
+              fontSize: "14px",
+              color: recording
+                ? "#A13A49"
+                : colors.softPurple,
+              fontWeight: "600",
+              marginBottom: "24px",
+            }}>
+              {starting
+                ? "Waiting for microphone permission..."
+                : recording
+                ? "● Recording in progress"
+                : audioBlob
+                ? "Recording ready"
+                : "Ready to record"}
+            </p>
+
+            <div style={{
+              display: "flex",
+              justifyContent: "center",
+              gap: "12px",
+              flexWrap: "wrap",
+            }}>
+
+              <button
+                type="button"
+                onClick={startRecording}
+                disabled={busy}
+                style={{
+                  ...buttonStyle,
+                  backgroundColor: colors.purple,
+                  color: colors.white,
+                  opacity: busy ? 0.5 : 1,
+                }}
+              >
+                {audioBlob
+                  ? "Record Again"
+                  : "Start Recording"}
+              </button>
+
+              <button
+                type="button"
+                onClick={stopRecording}
+                disabled={!recording}
+                style={{
+                  ...buttonStyle,
+                  backgroundColor: "#A13A49",
+                  color: colors.white,
+                  opacity: recording ? 1 : 0.5,
+                }}
+              >
+                ■ Stop Recording
+              </button>
+
+            </div>
+
+          </div>
+
+          {/* AUDIO PREVIEW */}
+
+          {audioBlob && audioUrl && (
+            <div style={{
+              backgroundColor: "#F8F4FA",
+              borderRadius: "12px",
+              padding: "20px",
+              marginTop: "20px",
+            }}>
+
+              <h3 style={headingStyle}>
+                Listen to Your Recording
+              </h3>
+
+              <p style={{
+                color: colors.softPurple,
+                fontSize: "14px",
+                overflowWrap: "anywhere",
+              }}>
+                {audioName}
+              </p>
+
+              <audio
+                controls
+                src={audioUrl}
+                style={{
+                  width: "100%",
+                  margin: "12px 0",
+                }}
+              />
+
+              <p style={{
+                fontSize: "12px",
+                color: colors.softPurple,
+              }}>
+                File size: {
+                  (audioBlob.size / 1024 / 1024)
+                    .toFixed(2)
+                } MB
+              </p>
+
+              <button
+                type="button"
+                onClick={clearRecording}
+                disabled={busy}
+                style={{
+                  ...buttonStyle,
+                  backgroundColor: colors.lavender,
+                  color: colors.purple,
+                }}
+              >
+                Clear Recording
+              </button>
+
+            </div>
+          )}
+
+        </section>
+
+        {/* EXISTING AUDIO UPLOAD */}
+
+        <section style={cardStyle}>
+
+          <h2 style={headingStyle}>
+            Upload Existing Audio
+          </h2>
+
+          <p style={{
+            color: colors.softPurple,
+            fontSize: "14px",
+            lineHeight: "1.7",
+          }}>
+            Already have a recording? Select your
+            audio file instead of recording again.
+          </p>
+
+          <input
+            type="file"
+            accept="audio/*,.mp3,.m4a,.wav,.webm,.ogg"
+            onChange={handleAudioFile}
+            disabled={busy}
+            style={inputStyle}
+          />
+
+          <p style={{
+            fontSize: "12px",
+            color: colors.softPurple,
+            marginBottom: 0,
+          }}>
+            Maximum recording size: 25 MB.
+          </p>
+
+        </section>
+
+        {/* SAVE PRIVATE RECORDING */}
+
+        <section style={{
+          ...cardStyle,
+          backgroundColor: colors.softGold,
+        }}>
+
+          <h2 style={headingStyle}>
+            Save Your Recording
+          </h2>
+
+          <p style={{
+            fontSize: "14px",
+            lineHeight: "1.8",
+          }}>
+            Your audio will be stored privately.
+            Nothing will be published to app members
+            during this recording test.
+          </p>
+
+          <button
+            type="button"
+            onClick={saveRecording}
+            disabled={!audioBlob || busy || !!savedPath}
+            style={{
+              ...buttonStyle,
+              width: "100%",
+              backgroundColor: savedPath
+                ? "#356445"
+                : colors.purple,
+              color: colors.white,
+              opacity:
+                !audioBlob || busy ? 0.5 : 1,
+            }}
+          >
+            {uploading
+              ? "Saving your recording..."
+              : savedPath
+              ? "✓ Recording Saved Privately"
+              : "Save Recording Privately"}
+          </button>
+
+          {message && (
+            <p role="status" style={{
+              color: colors.purple,
+              backgroundColor: colors.white,
+              padding: "14px",
+              borderRadius: "10px",
+              lineHeight: "1.7",
+              fontSize: "14px",
+            }}>
+              {message}
+            </p>
+          )}
+
+          {errorMessage && (
+            <p role="alert" style={{
+              color: "#8F293A",
+              backgroundColor: "#FCE8EB",
+              padding: "14px",
+              borderRadius: "10px",
+              lineHeight: "1.7",
+              fontSize: "14px",
+            }}>
+              {errorMessage}
+            </p>
+          )}
+
+          {savedPath && (
+            <div style={{
+              backgroundColor: colors.white,
+              padding: "14px",
+              borderRadius: "10px",
+              marginTop: "16px",
+            }}>
+
+              <p style={{
+                color: colors.purple,
+                fontWeight: "700",
+                fontSize: "13px",
+              }}>
+                Private Recording Reference
+              </p>
+
+              <p style={{
+                fontSize: "12px",
+                overflowWrap: "anywhere",
+              }}>
+                {savedPath}
+              </p>
+
+            </div>
+          )}
+
+        </section>
+
+        {/* UPCOMING FEATURES */}
+
+        <section style={cardStyle}>
+
+          <h2 style={headingStyle}>
+            Coming to Your Studio
+          </h2>
+
+          {[
+            "Background worship music",
+            "Automatic monthly theme images",
+            "Save complete decree drafts",
+            "Schedule automatic publication",
+            "Manage monthly decree collections",
+          ].map((feature) => (
+            <p
+              key={feature}
+              style={{
+                color: colors.softPurple,
+                fontSize: "14px",
+                padding: "10px 0",
+                borderBottom: "1px solid #E5DFE8",
+              }}
+            >
+              ○ {feature}
+            </p>
+          ))}
+
+        </section>
+
+        <footer style={{
+          textAlign: "center",
+          padding: "20px 0",
+        }}>
+
+          <p style={{
+            fontFamily: "Georgia, serif",
+            fontSize: "20px",
+            color: colors.purple,
+            fontWeight: "700",
+          }}>
+            Rise Higher. Become More.
+          </p>
+
+          <p style={{
+            color: colors.softPurple,
+            fontSize: "12px",
+          }}>
+            Ascent &amp; Becoming Institute
+          </p>
+
+        </footer>
+
+      </div>
+
     </main>
   );
 }
-
-const inputStyle = {
-  padding: "14px",
-  borderRadius: "10px",
-  border: "1px solid rgba(255,255,255,0.2)",
-  fontSize: "16px",
-};
-
-const buttonStyle = {
-  backgroundColor: "#ffeb3b",
-  color: "#0d1b2a",
-  border: "none",
-  padding: "14px",
-  borderRadius: "10px",
-  fontWeight: "bold",
-  cursor: "pointer",
-};
