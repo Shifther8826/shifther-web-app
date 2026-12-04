@@ -552,6 +552,7 @@ async function createMixedAudio() {
   } finally {
     await audioContext.close();
   }
+  }
 
   function stopPreview() {
   if (previewAudioRef.current) {
