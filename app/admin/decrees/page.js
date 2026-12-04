@@ -17,6 +17,9 @@ const colors = {
 
 const MAX_SIZE = 25 * 1024 * 1024;
 
+const WORSHIP_URL =
+  "https://gmysobkvwnlowkwneoze.supabase.co/storage/v1/object/public/worship-music/In%20Quiet%20Reverence.mp3";
+
 const supportedTypes = [
   "audio/webm",
   "audio/mp4",
@@ -76,6 +79,10 @@ export default function DecreePage() {
   const [decree, setDecree] = useState("");
   const [releaseDate, setReleaseDate] = useState("");
 
+  const [includeWorship, setIncludeWorship] = useState(true);
+const [voiceVolume, setVoiceVolume] = useState(100);
+const [worshipVolume, setWorshipVolume] = useState(15);
+
   const [recording, setRecording] = useState(false);
   const [starting, setStarting] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -88,6 +95,9 @@ export default function DecreePage() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const recorderRef = useRef(null);
+  const previewAudioRef = useRef(null);
+const previewUrlRef = useRef(null);
+const [isPreviewing, setIsPreviewing] = useState(false);
   const streamRef = useRef(null);
   const timerRef = useRef(null);
   const chunksRef = useRef([]);
@@ -99,6 +109,18 @@ export default function DecreePage() {
 
     return () => {
       mountedRef.current = false;
+
+      if (previewAudioRef.current) {
+  previewAudioRef.current.onended = null;
+  previewAudioRef.current.onerror = null;
+  previewAudioRef.current.pause();
+  previewAudioRef.current = null;
+}
+
+if (previewUrlRef.current) {
+  URL.revokeObjectURL(previewUrlRef.current);
+  previewUrlRef.current = null;
+}
 
       clearInterval(timerRef.current);
 
@@ -350,8 +372,260 @@ export default function DecreePage() {
       "Audio selected. Listen before saving."
     );
   }
+async function createMixedAudio() {
+  if (!audioBlob) {
+    throw new Error("Please record your voice first.");
+  }
 
+  if (!includeWorship && voiceVolume === 100) {
+    return audioBlob;
+  }
+
+  const audioContext = new AudioContext();
+
+  try {
+    const voiceBuffer =
+      await audioContext.decodeAudioData(
+        await audioBlob.arrayBuffer()
+      );
+
+    const sampleRate = 24000;
+
+    const frameCount = Math.ceil(
+      voiceBuffer.duration * sampleRate
+    );
+
+    if (44 + frameCount * 2 > MAX_SIZE) {
+      throw new Error(
+        "The combined recording exceeds the 25 MB limit."
+      );
+    }
+
+    const offlineContext = new OfflineAudioContext(
+      1,
+      frameCount,
+      sampleRate
+    );
+
+    const voiceSource =
+      offlineContext.createBufferSource();
+
+    voiceSource.buffer = voiceBuffer;
+
+    const voiceGain = offlineContext.createGain();
+    const masterGain = offlineContext.createGain();
+
+    const musicLevel = includeWorship
+      ? worshipVolume / 100
+      : 0;
+
+    voiceGain.gain.value = voiceVolume / 100;
+
+    masterGain.gain.value = 1 / Math.max(
+      1,
+      voiceVolume / 100 + musicLevel
+    );
+
+    masterGain.connect(offlineContext.destination);
+
+    voiceSource.connect(voiceGain);
+    voiceGain.connect(masterGain);
+
+    voiceSource.start(0);
+
+    if (includeWorship && worshipVolume > 0) {
+      const response = await fetch(WORSHIP_URL);
+
+      if (!response.ok) {
+        throw new Error(
+          "Unable to load the worship instrumental."
+        );
+      }
+
+      const worshipBuffer =
+        await audioContext.decodeAudioData(
+          await response.arrayBuffer()
+        );
+
+      const musicSource =
+        offlineContext.createBufferSource();
+
+      musicSource.buffer = worshipBuffer;
+      musicSource.loop = true;
+
+      const musicGain =
+        offlineContext.createGain();
+
+      const duration = voiceBuffer.duration;
+      const fade = Math.min(1.5, duration / 2);
+
+      musicGain.gain.setValueAtTime(0, 0);
+
+      musicGain.gain.linearRampToValueAtTime(
+        musicLevel,
+        fade
+      );
+
+      musicGain.gain.setValueAtTime(
+        musicLevel,
+        duration - fade
+      );
+
+      musicGain.gain.linearRampToValueAtTime(
+        0,
+        duration
+      );
+
+      musicSource.connect(musicGain);
+      musicGain.connect(masterGain);
+
+      musicSource.start(0);
+    }
+
+    const renderedBuffer =
+      await offlineContext.startRendering();
+
+    const samples =
+      renderedBuffer.getChannelData(0);
+
+    const wavBuffer = new ArrayBuffer(
+      44 + samples.length * 2
+    );
+
+    const view = new DataView(wavBuffer);
+
+    function writeString(offset, value) {
+      for (let i = 0; i < value.length; i++) {
+        view.setUint8(
+          offset + i,
+          value.charCodeAt(i)
+        );
+      }
+    }
+
+    writeString(0, "RIFF");
+    view.setUint32(
+      4,
+      36 + samples.length * 2,
+      true
+    );
+
+    writeString(8, "WAVE");
+    writeString(12, "fmt ");
+
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+
+    writeString(36, "data");
+
+    view.setUint32(
+      40,
+      samples.length * 2,
+      true
+    );
+
+    for (let i = 0; i < samples.length; i++) {
+      const sample = Math.max(
+        -1,
+        Math.min(1, samples[i])
+      );
+
+      view.setInt16(
+        44 + i * 2,
+        sample < 0
+          ? sample * 32768
+          : sample * 32767,
+        true
+      );
+    }
+
+    return new Blob(
+      [wavBuffer],
+      { type: "audio/wav" }
+    );
+
+  } finally {
+    await audioContext.close();
+  }
+
+  function stopPreview() {
+  if (previewAudioRef.current) {
+    previewAudioRef.current.onended = null;
+    previewAudioRef.current.onerror = null;
+    previewAudioRef.current.pause();
+    previewAudioRef.current = null;
+  }
+
+  if (previewUrlRef.current) {
+    URL.revokeObjectURL(previewUrlRef.current);
+    previewUrlRef.current = null;
+  }
+
+  setIsPreviewing(false);
+  setUploading(false);
+  setMessage("Preview stopped.");
+}
+
+async function previewMixedAudio() {
+  if (!audioBlob || recording || starting || uploading || isPreviewing) {
+    return;
+  }
+
+  setUploading(true);
+  setMessage("Preparing your combined recording...");
+  setErrorMessage("");
+
+  try {
+    const mixedBlob = await createMixedAudio();
+
+    if (!mountedRef.current) return;
+
+    const previewUrl = URL.createObjectURL(mixedBlob);
+    previewUrlRef.current = previewUrl;
+
+    const preview = new Audio(previewUrl);
+    previewAudioRef.current = preview;
+
+    preview.onended = () => {
+      stopPreview();
+      setMessage("Preview complete.");
+    };
+
+    preview.onerror = () => {
+      stopPreview();
+      setErrorMessage("Unable to play the combined recording.");
+    };
+
+    await preview.play();
+
+    if (!mountedRef.current || previewAudioRef.current !== preview) {
+      return;
+    }
+
+    setIsPreviewing(true);
+
+    setMessage(
+      "Playing your voice with the selected worship settings."
+    );
+
+  } catch (error) {
+    if (mountedRef.current) {
+      stopPreview();
+      setMessage("");
+      setErrorMessage(
+        error.message || "Unable to preview combined audio."
+      );
+    }
+  }
+}
   async function saveRecording() {
+
+    
     if (
       !audioBlob ||
       uploading ||
@@ -367,6 +641,7 @@ export default function DecreePage() {
     setErrorMessage("");
 
     try {
+      const finalAudioBlob = await createMixedAudio();
       const response = await fetch(
         "/api/decrees/upload",
         {
@@ -375,8 +650,8 @@ export default function DecreePage() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            mimeType: audioBlob.type,
-            size: audioBlob.size,
+            mimeType: finalAudioBlob.type,
+            size: finalAudioBlob.size,
           }),
         }
       );
@@ -406,7 +681,7 @@ export default function DecreePage() {
         .uploadToSignedUrl(
           result.path,
           result.token,
-          audioBlob,
+          finalAudioBlob,
           {
             contentType: result.contentType,
             upsert: false,
@@ -782,6 +1057,163 @@ export default function DecreePage() {
           )}
 
         </section>
+
+{/* WORSHIP ATMOSPHERE */}
+
+<section style={cardStyle}>
+
+  <h2 style={headingStyle}>
+    Worship Atmosphere
+  </h2>
+
+  <p style={{
+    color: colors.softPurple,
+    fontSize: "14px",
+    lineHeight: "1.7",
+  }}>
+    Create a peaceful atmosphere of worship
+    behind your spoken decree.
+  </p>
+
+  <div style={{
+    backgroundColor: colors.lavender,
+    borderRadius: "14px",
+    padding: "20px",
+    marginBottom: "24px",
+  }}>
+
+    <h3 style={headingStyle}>
+      In Quiet Reverence
+    </h3>
+
+    <p style={{
+      color: colors.softPurple,
+      fontSize: "13px",
+    }}>
+      Signature worship instrumental
+    </p>
+
+    <audio
+      controls
+      preload="none"
+      src={WORSHIP_URL}
+      style={{ width: "100%" }}
+    />
+
+  </div>
+
+  <label style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    color: colors.purple,
+    fontWeight: "600",
+    marginBottom: "24px",
+  }}>
+
+    <input
+      type="checkbox"
+      checked={includeWorship}
+      onChange={(e) =>
+        setIncludeWorship(e.target.checked)
+      }
+    />
+
+    Include background worship
+
+  </label>
+
+  <div style={{ marginBottom: "24px" }}>
+
+    <label style={labelStyle}>
+      Voice Volume — {voiceVolume}%
+    </label>
+
+    <input
+      type="range"
+      min="0"
+      max="100"
+      step="5"
+      value={voiceVolume}
+      onChange={(e) =>
+        setVoiceVolume(Number(e.target.value))
+      }
+      style={{
+        width: "100%",
+        accentColor: colors.purple,
+      }}
+    />
+
+  </div>
+
+  <div style={{ marginBottom: "20px" }}>
+
+    <label style={labelStyle}>
+      Background Worship — {includeWorship
+        ? worshipVolume
+        : 0}%
+    </label>
+
+    <input
+      type="range"
+      min="0"
+      max="100"
+      step="5"
+      value={worshipVolume}
+      disabled={!includeWorship}
+      onChange={(e) =>
+        setWorshipVolume(Number(e.target.value))
+      }
+      style={{
+        width: "100%",
+        accentColor: colors.gold,
+      }}
+    />
+
+  </div>
+
+  <p style={{
+    color: colors.softPurple,
+    fontSize: "12px",
+    lineHeight: "1.7",
+  }}>
+    Recommended starting levels:
+    Voice 100% and background worship 15%.
+  </p>
+
+      <button
+  type="button"
+  onClick={previewMixedAudio}
+  disabled={!audioBlob || busy}
+  style={{
+    ...buttonStyle,
+    width: "100%",
+    backgroundColor: colors.purple,
+    color: colors.white,
+    marginTop: "16px",
+    opacity: !audioBlob || busy ? 0.5 : 1,
+  }}
+>
+  Preview Voice &amp; Worship
+</button>
+
+    <button
+  type="button"
+  onClick={stopPreview}
+  disabled={!isPreviewing}
+  style={{
+    ...buttonStyle,
+    width: "100%",
+    backgroundColor: colors.lavender,
+    color: colors.purple,
+    marginTop: "10px",
+    opacity: !isPreviewing ? 0.5 : 1,
+  }}
+>
+  Stop Preview
+</button>
+
+</section>
 
         {/* EXISTING AUDIO UPLOAD */}
 
