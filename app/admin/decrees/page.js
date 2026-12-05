@@ -832,6 +832,36 @@ worship_volume: savedMixSettings.worshipVolume,
     setErrorMessage("");
   }
 
+  function createNewDecree() {
+  if (recording || starting || uploading || isPreviewing) {
+    return;
+  }
+
+  if (title || scripture || decree || releaseDate || audioBlob || savedPath || draftId) {
+    const confirmed = window.confirm(
+      "Start a new decree? Any unsaved changes will be lost. Previously saved drafts will remain in your library."
+    );
+
+    if (!confirmed) return;
+  }
+
+  clearRecording();
+
+  setDraftId(null);
+  setTitle("");
+  setScripture("");
+  setDecree("");
+  setReleaseDate("");
+
+  setIncludeWorship(true);
+  setVoiceVolume(100);
+  setWorshipVolume(15);
+
+  setShowDraftLibrary(false);
+  setDraftsError("");
+  setMessage("Ready to prepare a new decree.");
+}
+
   const busy = recording || starting || uploading;
 
   return (
@@ -913,6 +943,24 @@ worship_volume: savedMixSettings.worshipVolume,
     Prepare, organize and manage your saved
     weekly decrees in one place.
   </p>
+
+      <button
+  type="button"
+  onClick={createNewDecree}
+  disabled={busy || isPreviewing || loadingDrafts}
+  style={{
+    ...buttonStyle,
+    width: "100%",
+    backgroundColor: colors.softGold,
+    color: colors.purple,
+    marginBottom: "12px",
+    opacity: busy || isPreviewing || loadingDrafts
+      ? 0.5
+      : 1,
+  }}
+>
+  + Create New Decree
+</button>
 
   <button
     type="button"
