@@ -78,6 +78,7 @@ export default function DecreePage() {
   const [scripture, setScripture] = useState("");
   const [decree, setDecree] = useState("");
   const [releaseDate, setReleaseDate] = useState("");
+  const [draftId, setDraftId] = useState(null);
 
   const [includeWorship, setIncludeWorship] = useState(true);
 const [voiceVolume, setVoiceVolume] = useState(100);
@@ -91,6 +92,7 @@ const [worshipVolume, setWorshipVolume] = useState(15);
   const [audioName, setAudioName] = useState("");
   const [uploading, setUploading] = useState(false);
   const [savedPath, setSavedPath] = useState("");
+  const [savedMixSettings, setSavedMixSettings] = useState(null);
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -293,6 +295,7 @@ if (previewUrlRef.current) {
       setAudioBlob(null);
       setAudioName("");
       setSavedPath("");
+      setSavedMixSettings(null);
       setSeconds(0);
       setRecording(true);
 
@@ -366,6 +369,7 @@ if (previewUrlRef.current) {
     setAudioBlob(file);
     setAudioName(file.name);
     setSavedPath("");
+    setSavedMixSettings(null);
     setSeconds(0);
 
     setMessage(
@@ -624,6 +628,77 @@ async function previewMixedAudio() {
     }
   }
 }
+ async function saveCompleteDraft() {
+  if (uploading || recording || starting || isPreviewing) {
+    return;
+  }
+
+  if (!title.trim() || !scripture.trim() || !decree.trim()) {
+    setErrorMessage(
+      "Please enter your title, scripture and written decree."
+    );
+    return;
+  }
+
+  if (!savedPath || !savedMixSettings) {
+    setErrorMessage(
+      "Please save your recording privately before saving the complete draft."
+    );
+    return;
+  }
+
+  setUploading(true);
+  setMessage("");
+  setErrorMessage("");
+
+  try {
+    const plannedDate = releaseDate
+      ? new Date(releaseDate).toISOString()
+      : null;
+
+    const themeMonth = releaseDate
+      ? releaseDate.slice(0, 7) + "-01"
+      : null;
+
+    const response = await fetch("/api/decrees/drafts", {
+      method: draftId ? "PATCH" : "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        id: draftId,
+        title: title.trim(),
+        scripture: scripture.trim(),
+        decree_text: decree.trim(),
+        theme_month: themeMonth,
+        audio_path: savedPath,
+include_worship: savedMixSettings.includeWorship,
+voice_volume: savedMixSettings.voiceVolume,
+worship_volume: savedMixSettings.worshipVolume,
+        release_date: plannedDate,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Unable to save complete draft."
+      );
+    }
+ setDraftId(result.draft.id);
+    setMessage(
+      "Success! Your complete decree draft has been saved privately."
+    );
+
+  } catch (error) {
+    setErrorMessage(
+      error.message || "Unable to save complete draft."
+    );
+  } finally {
+    setUploading(false);
+  }
+} 
   async function saveRecording() {
 
     
@@ -694,6 +769,11 @@ async function previewMixedAudio() {
       }
 
       setSavedPath(result.path);
+      setSavedMixSettings({
+  includeWorship,
+  voiceVolume,
+  worshipVolume,
+});
 
       setMessage(
         "Success! Your recording has been saved privately in Supabase. It has not been published."
@@ -714,6 +794,7 @@ async function previewMixedAudio() {
     setAudioBlob(null);
     setAudioName("");
     setSavedPath("");
+    setSavedMixSettings(null);
     setSeconds(0);
     setMessage("");
     setErrorMessage("");
@@ -1292,6 +1373,34 @@ async function previewMixedAudio() {
               ? "✓ Recording Saved Privately"
               : "Save Recording Privately"}
           </button>
+
+<button
+  type="button"
+  onClick={saveCompleteDraft}
+  disabled={!savedPath || !savedMixSettings || busy || isPreviewing}
+  style={{
+    ...buttonStyle,
+    width: "100%",
+    backgroundColor: colors.softGold,
+    color: colors.purple,
+    marginTop: "12px",
+    opacity: !savedPath || !savedMixSettings || busy || isPreviewing
+      ? 0.5
+      : 1,
+  }}
+>
+  {draftId ? "Update Complete Draft" : "Save Complete Draft"}
+</button>
+
+<p style={{
+  fontSize: "12px",
+  color: colors.softPurple,
+  lineHeight: "1.7",
+  textAlign: "center",
+}}>
+  Save your written decree, scripture, recording
+  and planned release date privately.
+</p>
 
           {message && (
             <p role="status" style={{
