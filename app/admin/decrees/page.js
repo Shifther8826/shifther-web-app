@@ -79,6 +79,10 @@ export default function DecreePage() {
   const [decree, setDecree] = useState("");
   const [releaseDate, setReleaseDate] = useState("");
   const [draftId, setDraftId] = useState(null);
+  const [savedDrafts, setSavedDrafts] = useState([]);
+const [loadingDrafts, setLoadingDrafts] = useState(false);
+const [draftsError, setDraftsError] = useState("");
+const [showDraftLibrary, setShowDraftLibrary] = useState(false);
 
   const [includeWorship, setIncludeWorship] = useState(true);
 const [voiceVolume, setVoiceVolume] = useState(100);
@@ -628,7 +632,35 @@ async function previewMixedAudio() {
     }
   }
 }
- async function saveCompleteDraft() {
+ async function loadSavedDrafts() {
+  setLoadingDrafts(true);
+  setDraftsError("");
+
+  try {
+    const response = await fetch("/api/decrees/drafts", {
+      method: "GET",
+      cache: "no-store",
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Unable to retrieve saved decrees."
+      );
+    }
+
+    setSavedDrafts(result.drafts || []);
+
+  } catch (error) {
+    setDraftsError(
+      error.message || "Unable to load saved decrees."
+    );
+  } finally {
+    setLoadingDrafts(false);
+  }
+}
+  async function saveCompleteDraft() {
   if (uploading || recording || starting || isPreviewing) {
     return;
   }
@@ -864,6 +896,131 @@ worship_volume: savedMixSettings.worshipVolume,
           </p>
 
         </section>
+
+{/* SAVED DECREE LIBRARY */}
+
+<section style={cardStyle}>
+
+  <h2 style={headingStyle}>
+    My Weekly Decrees
+  </h2>
+
+  <p style={{
+    color: colors.softPurple,
+    fontSize: "14px",
+    lineHeight: "1.7",
+  }}>
+    Prepare, organize and manage your saved
+    weekly decrees in one place.
+  </p>
+
+  <button
+    type="button"
+    disabled={busy || isPreviewing || loadingDrafts}
+    onClick={() => {
+      if (showDraftLibrary) {
+        setShowDraftLibrary(false);
+      } else {
+        setShowDraftLibrary(true);
+        loadSavedDrafts();
+      }
+    }}
+    style={{
+      ...buttonStyle,
+      width: "100%",
+      backgroundColor: colors.purple,
+      color: colors.white,
+    }}
+  >
+    {showDraftLibrary
+      ? "Close Saved Decrees"
+      : "View Saved Decrees"}
+  </button>
+
+  {showDraftLibrary && (
+    <div style={{ marginTop: "20px" }}>
+
+      <h3 style={{ color: colors.purple }}>
+        Saved Decree Library
+      </h3>
+
+      {loadingDrafts && (
+        <p>Loading your saved decrees...</p>
+      )}
+
+      {draftsError && (
+        <p style={{ color: "#B91C1C" }}>
+          {draftsError}
+        </p>
+      )}
+
+      {!loadingDrafts &&
+        !draftsError &&
+        savedDrafts.length === 0 && (
+          <p>No saved decrees yet.</p>
+      )}
+
+      {!loadingDrafts &&
+        !draftsError &&
+        savedDrafts.map((draft) => (
+          <div
+            key={draft.id}
+            style={{
+              backgroundColor: colors.lavender,
+              borderRadius: "12px",
+              padding: "16px",
+              marginBottom: "12px",
+            }}
+          >
+
+            <p style={{
+              color: colors.softPurple,
+              fontSize: "12px",
+              fontWeight: "700",
+            }}>
+              {draft.theme_month
+                ? new Date(
+                    draft.theme_month + "T00:00:00"
+                  ).toLocaleDateString("en-US", {
+                    month: "long",
+                    year: "numeric",
+                  })
+                : "Unassigned Month"}
+            </p>
+
+            <h3 style={{ color: colors.purple }}>
+              {draft.title}
+            </h3>
+
+            <p>{draft.scripture}</p>
+
+            <p style={{ fontSize: "13px" }}>
+              Planned release:{" "}
+              {draft.release_date
+                ? new Date(
+                    draft.release_date
+                  ).toLocaleDateString("en-US")
+                : "Not scheduled"}
+            </p>
+
+            <span style={{
+              backgroundColor: colors.softGold,
+              color: colors.purple,
+              padding: "6px 12px",
+              borderRadius: "20px",
+              fontSize: "12px",
+              textTransform: "capitalize",
+            }}>
+              {draft.status}
+            </span>
+
+          </div>
+      ))}
+
+    </div>
+  )}
+
+</section>
 
         {/* DECREE INFORMATION */}
 
