@@ -83,6 +83,10 @@ export default function DecreePage() {
 const [loadingDrafts, setLoadingDrafts] = useState(false);
 const [draftsError, setDraftsError] = useState("");
 const [showDraftLibrary, setShowDraftLibrary] = useState(false);
+  const [playingDraftId, setPlayingDraftId] = useState(null);
+const [savedAudioUrl, setSavedAudioUrl] = useState("");
+const [loadingPlayback, setLoadingPlayback] = useState(false);
+const [playbackError, setPlaybackError] = useState("");
 
   const [includeWorship, setIncludeWorship] = useState(true);
 const [voiceVolume, setVoiceVolume] = useState(100);
@@ -100,6 +104,7 @@ const [worshipVolume, setWorshipVolume] = useState(15);
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+  const playbackRequestRef = useRef(0);
   const recorderRef = useRef(null);
   const previewAudioRef = useRef(null);
 const previewUrlRef = useRef(null);
@@ -180,7 +185,7 @@ if (previewUrlRef.current) {
 
   async function startRecording() {
     if (recording || starting || uploading) return;
-
+resetSavedPlayback();
     setStarting(true);
     setMessage("");
     setErrorMessage("");
@@ -584,7 +589,7 @@ async function previewMixedAudio() {
   if (!audioBlob || recording || starting || uploading || isPreviewing) {
     return;
   }
-
+resetSavedPlayback();
   setUploading(true);
   setMessage("Preparing your combined recording...");
   setErrorMessage("");
@@ -632,7 +637,61 @@ async function previewMixedAudio() {
     }
   }
 }
- async function loadSavedDrafts() {
+
+  async function loadSavedRecording(draft) {
+  if (recording || starting || uploading || isPreviewing || loadingPlayback) {
+    return;
+  }
+const requestId = ++playbackRequestRef.current;
+  setPlayingDraftId(draft.id);
+  setSavedAudioUrl("");
+  setPlaybackError("");
+  setLoadingPlayback(true);
+
+  try {
+    const response = await fetch("/api/decrees/playback", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+      body: JSON.stringify({
+        draftId: draft.id,
+      }),
+    });
+
+    const result = await response.json();
+if (!mountedRef.current || requestId !== playbackRequestRef.current) {
+  return;
+}
+    if (!response.ok || !result.success || !result.audioUrl) {
+      throw new Error(
+        result.error || "Unable to load saved recording."
+      );
+    }
+
+    setSavedAudioUrl(result.audioUrl);
+
+} catch (error) {
+  if (mountedRef.current && requestId === playbackRequestRef.current) {
+    setPlaybackError(
+      error.message || "Unable to play saved recording."
+    );
+  }
+} finally {
+  if (mountedRef.current && requestId === playbackRequestRef.current) {
+    setLoadingPlayback(false);
+  }
+}
+}
+ function resetSavedPlayback() {
+  playbackRequestRef.current += 1;
+  setPlayingDraftId(null);
+  setSavedAudioUrl("");
+  setPlaybackError("");
+  setLoadingPlayback(false);
+}
+  async function loadSavedDrafts() {
   setLoadingDrafts(true);
   setDraftsError("");
 
@@ -848,7 +907,7 @@ worship_volume: savedMixSettings.worshipVolume,
 
     if (!confirmed) return;
   }
-
+resetSavedPlayback();
   clearRecording();
 
   setDraftId(draft.id);
@@ -897,7 +956,7 @@ worship_volume: savedMixSettings.worshipVolume,
 
     if (!confirmed) return;
   }
-
+resetSavedPlayback();
   clearRecording();
 
   setDraftId(null);
@@ -1021,6 +1080,7 @@ worship_volume: savedMixSettings.worshipVolume,
     onClick={() => {
       if (showDraftLibrary) {
         setShowDraftLibrary(false);
+        resetSavedPlayback();resetSavedPlayback();
       } else {
         setShowDraftLibrary(true);
         loadSavedDrafts();
@@ -1133,7 +1193,75 @@ worship_volume: savedMixSettings.worshipVolume,
   >
     Edit Decree
   </button>
-)}   
+)}
+
+  {draft.audio_path && (
+  <button
+    type="button"
+    onClick={() => loadSavedRecording(draft)}
+    disabled={busy || isPreviewing || loadingPlayback || loadingDrafts}
+    style={{
+      ...buttonStyle,
+      width: "100%",
+      backgroundColor: colors.softGold,
+      color: colors.purple,
+      marginTop: "12px",
+      opacity: busy || isPreviewing || loadingPlayback || loadingDrafts
+        ? 0.5
+        : 1,
+    }}
+  >
+    {loadingPlayback && playingDraftId === draft.id
+      ? "Loading recording..."
+      : "Listen to Saved Recording"}
+  </button>
+)}
+
+{playingDraftId === draft.id && playbackError && (
+  <p
+    role="alert"
+    style={{
+      color: "#B42318",
+      fontSize: "13px",
+      marginTop: "12px",
+    }}
+  >
+    {playbackError}
+  </p>
+)}
+
+{playingDraftId === draft.id && savedAudioUrl && (
+  <div style={{ marginTop: "12px" }}>
+    <audio
+      controls
+      preload="metadata"
+      src={savedAudioUrl}
+      style={{ width: "100%" }}
+      onError={() => {
+        setPlaybackError(
+          "Unable to play recording. Please select Listen to Saved Recording again."
+        );
+        setSavedAudioUrl("");
+      }}
+    />
+
+    <button
+      type="button"
+      onClick={() => {
+      resetSavedPlayback(); 
+      }}
+      style={{
+        ...buttonStyle,
+        width: "100%",
+        marginTop: "8px",
+        backgroundColor: colors.lavender,
+        color: colors.purple,
+      }}
+    >
+      Close Audio Player
+    </button>
+  </div>
+)}
 
           </div>
       ))}
