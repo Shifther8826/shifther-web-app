@@ -832,6 +832,59 @@ worship_volume: savedMixSettings.worshipVolume,
     setErrorMessage("");
   }
 
+  function editSavedDecree(draft) {
+  if (recording || starting || uploading || isPreviewing) {
+    return;
+  }
+
+  if (draft.status !== "draft") {
+    return;
+  }
+
+  if (title || scripture || decree || releaseDate || audioBlob || savedPath || draftId) {
+    const confirmed = window.confirm(
+      "Open this saved decree? Any unsaved changes to your current decree will be lost."
+    );
+
+    if (!confirmed) return;
+  }
+
+  clearRecording();
+
+  setDraftId(draft.id);
+  setTitle(draft.title || "");
+  setScripture(draft.scripture || "");
+  setDecree(draft.decree_text || "");
+
+  const date = draft.release_date
+    ? new Date(draft.release_date)
+    : null;
+
+  setReleaseDate(
+    date && !isNaN(date.getTime())
+      ? new Date(
+          date.getTime() - date.getTimezoneOffset() * 60000
+        ).toISOString().slice(0, 16)
+      : ""
+  );
+
+  setSavedPath(draft.audio_path || "");
+
+  setIncludeWorship(draft.include_worship ?? true);
+  setVoiceVolume(draft.voice_volume ?? 100);
+  setWorshipVolume(draft.worship_volume ?? 15);
+
+  setSavedMixSettings({
+    includeWorship: draft.include_worship ?? true,
+    voiceVolume: draft.voice_volume ?? 100,
+    worshipVolume: draft.worship_volume ?? 15,
+  });
+
+  setShowDraftLibrary(false);
+  setErrorMessage("");
+  setMessage("Saved decree opened for editing.");
+}
+
   function createNewDecree() {
   if (recording || starting || uploading || isPreviewing) {
     return;
@@ -1061,6 +1114,26 @@ worship_volume: savedMixSettings.worshipVolume,
             }}>
               {draft.status}
             </span>
+
+           {draft.status === "draft" && (
+  <button
+    type="button"
+    onClick={() => editSavedDecree(draft)}
+    disabled={busy || isPreviewing || loadingDrafts}
+    style={{
+      ...buttonStyle,
+      width: "100%",
+      backgroundColor: colors.purple,
+      color: colors.white,
+      marginTop: "16px",
+      opacity: busy || isPreviewing || loadingDrafts
+        ? 0.5
+        : 1,
+    }}
+  >
+    Edit Decree
+  </button>
+)}   
 
           </div>
       ))}
