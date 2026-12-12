@@ -83,6 +83,11 @@ export default function DecreePage() {
 const [loadingDrafts, setLoadingDrafts] = useState(false);
 const [draftsError, setDraftsError] = useState("");
 const [showDraftLibrary, setShowDraftLibrary] = useState(false);
+  const [selectedYear, setSelectedYear] = useState(2027);
+const [expandedMonth, setExpandedMonth] = useState(null);
+  const [monthlyThemes, setMonthlyThemes] = useState([]);
+const [loadingThemes, setLoadingThemes] = useState(false);
+const [themesError, setThemesError] = useState("");
   const [playingDraftId, setPlayingDraftId] = useState(null);
 const [savedAudioUrl, setSavedAudioUrl] = useState("");
 const [loadingPlayback, setLoadingPlayback] = useState(false);
@@ -691,6 +696,29 @@ if (!mountedRef.current || requestId !== playbackRequestRef.current) {
   setPlaybackError("");
   setLoadingPlayback(false);
 }
+  async function loadMonthlyThemes() {
+  setLoadingThemes(true);
+  setThemesError("");
+
+  try {
+    const { data, error } = await supabase
+      .from("monthly_themes")
+      .select("*")
+      .eq("is_published", true);
+
+    if (error) {
+      throw error;
+    }
+
+    setMonthlyThemes(data || []);
+  } catch (error) {
+    setThemesError(
+      error.message || "Unable to load monthly themes."
+    );
+  } finally {
+    setLoadingThemes(false);
+  }
+}
   async function loadSavedDrafts() {
   setLoadingDrafts(true);
   setDraftsError("");
@@ -974,6 +1002,53 @@ resetSavedPlayback();
   setMessage("Ready to prepare a new decree.");
 }
 
+ const monthlyCollections = Array.from(
+  { length: 12 },
+  (_, index) => {
+    const month = index + 1;
+
+    const monthName = new Date(
+      selectedYear,
+      index,
+      1
+    ).toLocaleDateString("en-US", {
+      month: "long",
+    });
+
+    const drafts = savedDrafts.filter((draft) => {
+      if (!draft.release_date) return false;
+
+      const date = new Date(draft.release_date);
+
+      return (
+        date.getFullYear() === selectedYear &&
+        date.getMonth() + 1 === month
+      );
+    });
+
+    const theme = monthlyThemes.find(
+  (item) =>
+    item.year === selectedYear &&
+    item.month === month
+);
+
+return {
+  month,
+  monthName,
+  year: selectedYear,
+  drafts,
+  themeTitle: theme?.title || "Theme not assigned",
+  themeScripture: theme?.scripture || "",
+  themeImage: theme?.image_url || "",
+};
+  }
+);
+
+const unscheduledDrafts = savedDrafts.filter(
+  (draft) =>
+    !draft.release_date ||
+    isNaN(new Date(draft.release_date).getTime())
+); 
   const busy = recording || starting || uploading;
 
   return (
@@ -1078,13 +1153,14 @@ resetSavedPlayback();
     type="button"
     disabled={busy || isPreviewing || loadingDrafts}
     onClick={() => {
-      if (showDraftLibrary) {
-        setShowDraftLibrary(false);
-        resetSavedPlayback();resetSavedPlayback();
-      } else {
-        setShowDraftLibrary(true);
-        loadSavedDrafts();
-      }
+     if (showDraftLibrary) {
+  setShowDraftLibrary(false);
+  resetSavedPlayback();
+} else {
+  setShowDraftLibrary(true);
+  loadSavedDrafts();
+  loadMonthlyThemes();
+}
     }}
     style={{
       ...buttonStyle,
@@ -1101,9 +1177,42 @@ resetSavedPlayback();
   {showDraftLibrary && (
     <div style={{ marginTop: "20px" }}>
 
-      <h3 style={{ color: colors.purple }}>
-        Saved Decree Library
-      </h3>
+     <h3 style={{ color: colors.purple }}>
+  Monthly Decree Collections
+</h3>
+
+<label style={labelStyle}>
+  Collection Year
+</label>
+
+<select
+  value={selectedYear}
+  onChange={(e) => {
+    resetSavedPlayback();
+    setSelectedYear(Number(e.target.value));
+    setExpandedMonth(null);
+  }}
+  style={{
+    ...inputStyle,
+    marginBottom: "20px",
+  }}
+>
+  {[2026, 2027, 2028, 2029, 2030].map((year) => (
+    <option key={year} value={year}>
+      {year}
+    </option>
+  ))}
+</select>
+
+{loadingThemes && (
+  <p>Loading monthly themes...</p>
+)}
+
+{themesError && (
+  <p style={{ color: "#B91C1C" }}>
+    {themesError}
+  </p>
+)}
 
       {loadingDrafts && (
         <p>Loading your saved decrees...</p>
@@ -1122,8 +1231,62 @@ resetSavedPlayback();
       )}
 
       {!loadingDrafts &&
-        !draftsError &&
-        savedDrafts.map((draft) => (
+  !draftsError &&
+  [
+    ...monthlyCollections,
+    {
+      month: "unscheduled",
+      monthName: "Unscheduled Drafts",
+      year: "",
+      themeTitle: "Decrees without a valid release date",
+      themeScripture: "",
+      drafts: unscheduledDrafts,
+    },
+  ].map((collection) => (
+    <div
+      key={collection.month}
+      style={{ marginBottom: "12px" }}
+    >
+      <button
+        type="button"
+        aria-expanded={expandedMonth === collection.month}
+        onClick={() => {
+          resetSavedPlayback();
+          setExpandedMonth(
+            expandedMonth === collection.month
+              ? null
+              : collection.month
+          );
+        }}
+        style={{
+          ...buttonStyle,
+          width: "100%",
+          textAlign: "left",
+          backgroundColor: colors.lavender,
+          color: colors.purple,
+          lineHeight: "1.7",
+        }}
+      >
+        <strong>
+          {collection.monthName} {collection.year}
+        </strong>
+        <div>{collection.themeTitle}</div>
+        {collection.themeScripture && (
+          <div>{collection.themeScripture}</div>
+        )}
+        <div>
+          {collection.drafts.length} saved decree(s)
+          {expandedMonth === collection.month ? " ▲" : " ▼"}
+        </div>
+      </button>
+
+      {expandedMonth === collection.month && (
+        <div style={{ marginTop: "12px" }}>
+          {collection.drafts.length === 0 && (
+            <p>No saved decrees in this collection yet.</p>
+          )}
+
+          {collection.drafts.map((draft) => (
           <div
             key={draft.id}
             style={{
@@ -1264,8 +1427,11 @@ resetSavedPlayback();
 )}
 
           </div>
-      ))}
-
+               ))}
+        </div>
+      )}
+    </div>
+  ))}
     </div>
   )}
 
