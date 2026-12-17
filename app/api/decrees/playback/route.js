@@ -137,3 +137,87 @@ export async function POST(request) {
     );
   }
 }
+export async function GET(request) {
+  try {
+    const decreeId = new URL(request.url)
+      .searchParams.get("decreeId");
+
+    if (
+      !decreeId ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(decreeId)
+    ) {
+      return reply({ error: "Invalid decree ID." }, 400);
+    }
+
+    const supabase = createClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.SUPABASE_SERVICE_ROLE_KEY,
+      {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+        },
+      }
+    );
+
+    const { data: decree, error: decreeError } =
+      await supabase
+        .from("weekly_decrees")
+        .select("id")
+        .eq("id", decreeId)
+        .eq(
+          "audio_url",
+          `/api/decrees/playback?decreeId=${decreeId}`
+        )
+        .lte("release_date", new Date().toISOString())
+        .maybeSingle();
+
+    if (decreeError) {
+      return reply({ error: "Playback unavailable." }, 500);
+    }
+
+    if (!decree) {
+      return reply({ error: "Decree not available." }, 404);
+    }
+
+    const { data: draft, error: draftError } =
+      await supabase
+        .from("weekly_decree_drafts")
+        .select("created_by, audio_path")
+        .eq("published_decree_id", decreeId)
+        .maybeSingle();
+
+    if (draftError) {
+      return reply({ error: "Playback unavailable." }, 500);
+    }
+
+    if (
+      !draft?.audio_path ||
+      !draft.created_by ||
+      !draft.audio_path.startsWith(`${draft.created_by}/`) ||
+      draft.audio_path.includes("..")
+    ) {
+      return reply({ error: "Recording unavailable." }, 404);
+    }
+
+    const { data, error } = await supabase.storage
+      .from("decree-drafts")
+      .createSignedUrl(draft.audio_path, 600);
+
+    if (error || !data?.signedUrl) {
+      return reply({ error: "Playback unavailable." }, 500);
+    }
+
+    return NextResponse.redirect(data.signedUrl, {
+      status: 307,
+      headers: {
+        "Cache-Control": "no-store",
+      },
+    });
+
+  } catch (error) {
+    console.error("Scheduled decree playback:", error);
+
+    return reply({ error: "Playback unavailable." }, 500);
+  }
+}
