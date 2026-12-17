@@ -87,8 +87,7 @@ async function prepareDraft(body, userId, supabase) {
 
   const themeMonth = body.theme_month || null;
   const audioPath = body.audio_path || null;
-  const imageUrl = body.image_url || null;
-
+  let imageUrl = body.image_url || null;
   const includeWorship = body.include_worship ?? true;
   const voiceVolume = body.voice_volume ?? 100;
   const worshipVolume = body.worship_volume ?? 15;
@@ -115,7 +114,23 @@ async function prepareDraft(body, userId, supabase) {
   ) {
     return { error: "Invalid theme month." };
   }
+if (themeMonth && !imageUrl) {
+  const [year, month] = themeMonth.split("-").map(Number);
 
+  const { data: theme, error: themeError } = await supabase
+    .from("monthly_themes")
+    .select("image_url")
+    .eq("year", year)
+    .eq("month", month)
+    .eq("is_published", true)
+    .maybeSingle();
+
+  if (themeError) {
+    return { error: "Unable to retrieve monthly theme image." };
+  }
+
+  imageUrl = theme?.image_url || null;
+}
   let releaseDate = null;
 
   if (body.release_date) {
