@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST(request) {
+async function handleDecreeAction(request, cancel = false) {
   try {
     const { userId } = await auth();
 
@@ -54,7 +54,9 @@ export async function POST(request) {
     );
 
     const { data, error } = await supabase.rpc(
-      "schedule_weekly_decree",
+      cancel
+        ? "cancel_scheduled_decree"
+        : "schedule_weekly_decree",
       {
         p_draft_id: draftId,
         p_user_id: userId,
@@ -62,13 +64,13 @@ export async function POST(request) {
     );
 
     if (error) {
-      console.error("Schedule decree:", error);
+      console.error("Decree action:", error);
 
       return NextResponse.json(
         {
           error: error.code === "P0001"
             ? error.message
-            : "Unable to schedule decree."
+            : "Unable to complete decree action.",
         },
         { status: error.code === "P0001" ? 400 : 500 }
       );
@@ -76,16 +78,26 @@ export async function POST(request) {
 
     return NextResponse.json({
       success: true,
-      decreeId: data,
-      message: "Your decree has been scheduled successfully.",
+      decreeId: cancel ? null : data,
+      message: cancel
+        ? "Scheduled release cancelled. Your decree is now a draft."
+        : "Your decree has been scheduled successfully.",
     });
 
   } catch (error) {
-    console.error("Decree scheduling:", error);
+    console.error("Decree action:", error);
 
     return NextResponse.json(
-      { error: "Unable to schedule decree." },
+      { error: "Unable to complete decree action." },
       { status: 500 }
     );
   }
+}
+
+export async function POST(request) {
+  return handleDecreeAction(request, false);
+}
+
+export async function DELETE(request) {
+  return handleDecreeAction(request, true);
 }
