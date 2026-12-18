@@ -1456,6 +1456,75 @@ const unscheduledDrafts = savedDrafts.filter(
     Schedule Decree
   </button>
 )}
+{draft.status === "scheduled" &&
+  draft.release_date &&
+  new Date(draft.release_date) > new Date() && (
+    <button
+      type="button"
+      disabled={busy || isPreviewing || loadingPlayback || loadingDrafts}
+      onClick={async () => {
+        const confirmed = window.confirm(
+          `Cancel the scheduled release of "${draft.title}" and return it to drafts?`
+        );
+
+        if (!confirmed) return;
+
+        setLoadingDrafts(true);
+        setDraftsError("");
+
+        try {
+          const response = await fetch("/api/decrees/schedule", {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              draftId: draft.id,
+            }),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            throw new Error(
+              result.error || "Unable to cancel scheduled decree."
+            );
+          }
+
+          setSavedDrafts((previous) =>
+            previous.map((item) =>
+              item.id === draft.id
+                ? {
+                    ...item,
+                    status: "draft",
+                    published_decree_id: null,
+                  }
+                : item
+            )
+          );
+
+          await loadSavedDrafts();
+
+          alert("Scheduled release cancelled. Your decree is now a draft.");
+
+        } catch (error) {
+          setDraftsError(error.message);
+          alert(error.message);
+        } finally {
+          setLoadingDrafts(false);
+        }
+      }}
+      style={{
+        ...buttonStyle,
+        width: "100%",
+        backgroundColor: "#FDE8E7",
+        color: "#B42318",
+        marginTop: "12px",
+      }}
+    >
+      Cancel Schedule
+    </button>
+)}
 {playingDraftId === draft.id && playbackError && (
   <p
     role="alert"
