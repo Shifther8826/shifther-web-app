@@ -1379,7 +1379,83 @@ const unscheduledDrafts = savedDrafts.filter(
       : "Listen to Saved Recording"}
   </button>
 )}
+{draft.status === "draft" && draft.audio_path && draft.release_date && (
+  <button
+    type="button"
+    disabled={busy || isPreviewing || loadingPlayback || loadingDrafts}
+    onClick={async () => {
+      const plannedRelease = new Date(draft.release_date);
 
+      if (
+        !Number.isFinite(plannedRelease.getTime()) ||
+        plannedRelease <= new Date()
+      ) {
+        alert("Please edit this decree and choose a future release date.");
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `Schedule "${draft.title}" for ${plannedRelease.toLocaleString()}?\n\nThis schedules the saved version of your decree and locks it from further editing.`
+      );
+
+      if (!confirmed) return;
+
+      setLoadingDrafts(true);
+      setDraftsError("");
+
+      try {
+        const response = await fetch("/api/decrees/schedule", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            draftId: draft.id,
+          }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Unable to schedule decree."
+          );
+        }
+
+        setSavedDrafts((previous) =>
+          previous.map((item) =>
+            item.id === draft.id
+              ? {
+                  ...item,
+                  status: "scheduled",
+                  published_decree_id: result.decreeId,
+                }
+              : item
+          )
+        );
+
+        await loadSavedDrafts();
+
+        alert("Success! Your decree has been scheduled.");
+
+      } catch (error) {
+        setDraftsError(error.message);
+        alert(error.message);
+      } finally {
+        setLoadingDrafts(false);
+      }
+    }}
+    style={{
+      ...buttonStyle,
+      width: "100%",
+      backgroundColor: colors.purple,
+      color: "white",
+      marginTop: "12px",
+    }}
+  >
+    Schedule Decree
+  </button>
+)}
 {playingDraftId === draft.id && playbackError && (
   <p
     role="alert"
