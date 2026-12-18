@@ -1335,7 +1335,12 @@ const unscheduledDrafts = savedDrafts.filter(
               fontSize: "12px",
               textTransform: "capitalize",
             }}>
-              {draft.status}
+             {draft.status === "scheduled" &&
+ draft.published_decree_id &&
+ draft.release_date &&
+ new Date(draft.release_date) <= new Date()
+  ? "published"
+  : draft.status}
             </span>
 
            {draft.status === "draft" && (
