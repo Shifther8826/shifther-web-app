@@ -265,9 +265,7 @@ function PersonalCollection({ favorites, decrees }) {
             encouragement, strength, and renewed faith.
           </p>
 
-          <a href="/decrees" style={buttonStyle}>
-            Explore Weekly Decree
-          </a>
+      
         </section>
       ) : (
         uniqueFavorites.map((favorite) => {
@@ -379,7 +377,7 @@ function CommunityImpact({ favorites, decrees }) {
           <p style={{ lineHeight: "1.7" }}>
             As members save their favorite decrees,
             we will celebrate the declarations that
-            are encouraging our Ascent &amp; BEcoming
+            are encouraging our Ascent &amp; Becoming
             community.
           </p>
         </section>
@@ -424,7 +422,7 @@ function CommunityImpact({ favorites, decrees }) {
                 fontWeight: "bold",
               }}
             >
-              {topDecree.saves} community saves
+              {topDecree.saves} community {topDecree.saves === 1 ? "save" : "saves"}
             </p>
           </section>
 
@@ -448,7 +446,7 @@ function CommunityImpact({ favorites, decrees }) {
                   fontWeight: "600",
                 }}
               >
-                {decree.saves} community saves
+                {decree.saves} community {decree.saves === 1 ? "save" : "saves"}
               </p>
             </section>
           ))}
@@ -560,7 +558,7 @@ export default async function SavedDecreesPage({
             }}
           >
             {communityView
-              ? "Discover the declarations that are strengthening our Ascent & BEcoming community."
+              ? "Discover the declarations that are strengthening our Ascent & Becoming community."
               : "Return to the words that strengthen your faith, renew your mind, and encourage your spiritual growth."}
           </p>
         </header>
