@@ -1,536 +1,796 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { devotionals } from "../../data/devotionals";
+import { supabase } from "../../../lib/supabase";
 
-export default function TodayDevotionalPage() {
-  const launchDate = new Date(2026, 4, 1); // May 1, 2026
-  const today = new Date();
-  const isLive = today >= launchDate;
+const colors = {
+  purple: "#49245F",
+  softPurple: "#79518E",
+  lavender: "#EEE5F3",
+  gold: "#C6A34F",
+  softGold: "#F1E8CE",
+  cream: "#FAF7F0",
+  text: "#38323B",
+  white: "#FFFFFF",
+};
 
-  if (!isLive) {
-    return (
-      <main
-        style={{
-          minHeight: "100vh",
-          backgroundColor: "#fffef4",
-          fontFamily: "Arial, sans-serif",
-          color: "#0d1b2a",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          padding: "24px",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "650px",
-            backgroundColor: "white",
-            borderRadius: "24px",
-            padding: "40px",
-            boxShadow: "0 12px 30px rgba(13,27,42,0.08)",
-          }}
-        >
-          <p
-            style={{
-              color: "#642a9d",
-              fontWeight: "bold",
-              letterSpacing: "2px",
-              textTransform: "uppercase",
-            }}
-          >
-            Coming May 1
-          </p>
-          <h1>Your daily devotional experience is almost ready.</h1>
-          <p style={{ lineHeight: "1.7" }}>
-            The 31-Day Distraction Detox devotional journey will unlock on May 1.
-          </p>
-          <a
-            href="/"
-            style={{
-              display: "inline-block",
-              marginTop: "20px",
-              backgroundColor: "#ffeb3b",
-              color: "#0d1b2a",
-              borderRadius: "10px",
-              padding: "12px 20px",
-              fontWeight: "bold",
-              textDecoration: "none",
-            }}
-          >
-            Back to Home
-          </a>
-        </div>
-      </main>
-    );
-  }
-const startDate = new Date(2026, 4, 1); // May 1, 2026
+function getDevotionalDate(devotional, index) {
+  const year = devotional.year || 2026;
+  const month = devotional.month || 5;
 
-let calculatedIndex = Math.floor(
-  (today - startDate) / (1000 * 60 * 60 * 24)
-);
+  const match = String(devotional.day || "")
+    .match(/^Day\s+(\d+)/i);
 
-if (calculatedIndex < 0) calculatedIndex = 0;
-if (calculatedIndex > devotionals.length - 1) {
-  calculatedIndex = devotionals.length - 1;
+  const day =
+    typeof devotional.day === "number"
+      ? devotional.day
+      : match
+      ? Number(match[1])
+      : index + 1;
+
+  return new Date(year, month - 1, day);
 }
 
-const todayIndex = calculatedIndex;
-const devotional = devotionals[todayIndex];
+function dateKey(date) {
+  return (
+    date.getFullYear() + "-" +
+    String(date.getMonth() + 1).padStart(2, "0") + "-" +
+    String(date.getDate()).padStart(2, "0")
+  );
+}
 
-const devotionalDate = new Date(2026, 4, todayIndex + 1);
+const cardStyle = {
+  backgroundColor: colors.white,
+  borderRadius: "18px",
+  padding: "24px",
+  marginBottom: "20px",
+  border: "1px solid #E5DFE8",
+  boxShadow: "0 4px 16px rgba(73,36,95,0.04)",
+};
 
-const dateLabel = devotionalDate.toLocaleDateString("en-US", {
-  weekday: "long",
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-});
-  
-  const journalKey = `journal-day-${todayIndex + 1}`;
-  const completeKey = `complete-day-${todayIndex + 1}`;
-  const streakKey = "devotional-streak";
-  const lastCompletedKey = "last-completed-day";
+const labelStyle = {
+  color: colors.softPurple,
+  fontSize: "12px",
+  letterSpacing: "2px",
+  fontWeight: "700",
+  textTransform: "uppercase",
+  marginBottom: "10px",
+};
 
+const headingStyle = {
+  color: colors.purple,
+  fontFamily: "Georgia, serif",
+  marginTop: 0,
+  marginBottom: "14px",
+};
+
+const buttonStyle = {
+  display: "block",
+  width: "100%",
+  padding: "15px 20px",
+  border: "none",
+  borderRadius: "10px",
+  fontSize: "15px",
+  fontWeight: "700",
+  cursor: "pointer",
+  boxSizing: "border-box",
+  textAlign: "center",
+  textDecoration: "none",
+};
+
+export default function TodayDevotionalPage() {
+  const [today, setToday] = useState(null);
+  const [monthlyTheme, setMonthlyTheme] = useState(null);
   const [journalText, setJournalText] = useState("");
   const [savedMessage, setSavedMessage] = useState("");
   const [isComplete, setIsComplete] = useState(false);
   const [streak, setStreak] = useState(0);
 
   useEffect(() => {
-  const savedJournal = localStorage.getItem(journalKey);
-  const savedComplete = localStorage.getItem(completeKey);
-  const savedStreak = localStorage.getItem(streakKey);
+    setToday(new Date());
+  }, []);
 
-  if (savedJournal) {
-    setJournalText(savedJournal);
-  }
+  const todayIndex = today
+    ? devotionals.findIndex((item, index) =>
+        dateKey(getDevotionalDate(item, index)) ===
+        dateKey(today)
+      )
+    : -1;
 
-  if (savedComplete === "true") {
-    setIsComplete(true);
-  }
+  const devotional =
+    todayIndex >= 0 ? devotionals[todayIndex] : null;
 
-  if (savedStreak) {
-    setStreak(Number(savedStreak));
-  }
-}, [journalKey, completeKey]);
+  const journalKey = `journal-day-${todayIndex + 1}`;
+  const completeKey = `complete-day-${todayIndex + 1}`;
+  const streakKey = "devotional-streak";
+  const lastCompletedKey = "last-completed-day";
+
+  const year = today?.getFullYear();
+  const month = today ? today.getMonth() + 1 : null;
+
   useEffect(() => {
-  const savedJournal = localStorage.getItem(journalKey);
-  const savedComplete = localStorage.getItem(completeKey);
-  const savedStreak = localStorage.getItem(streakKey);
+    if (!year || !month) return;
 
-  if (savedJournal) {
-    setJournalText(savedJournal);
-  }
+    let active = true;
 
-  if (savedComplete === "true") {
-    setIsComplete(true);
-  }
+    async function loadMonthlyTheme() {
+      const { data, error } = await supabase
+        .from("monthly_themes")
+        .select("*")
+        .eq("year", year)
+        .eq("month", month)
+        .eq("is_published", true)
+        .maybeSingle();
 
-  if (savedStreak) {
-    setStreak(Number(savedStreak));
-  }
-}, [journalKey, completeKey]);
+      if (!error && active) {
+        setMonthlyTheme(data);
+      }
 
-  const handleSaveJournal = () => {
-    localStorage.setItem(journalKey, journalText);
-    setSavedMessage("Journal saved.");
+      if (error) {
+        console.error("Monthly theme:", error.message);
+      }
+    }
 
-    setTimeout(() => {
-      setSavedMessage("");
-    }, 2000);
-  };
+    loadMonthlyTheme();
 
- const handleMarkComplete = () => {
-  if (isComplete) return;
+    return () => {
+      active = false;
+    };
+  }, [year, month]);
 
-  const lastCompleted = localStorage.getItem(lastCompletedKey);
-  const currentDay = todayIndex + 1;
+  useEffect(() => {
+    if (todayIndex < 0) return;
 
-  let newStreak = 1;
+    setJournalText(
+      localStorage.getItem(journalKey) || ""
+    );
 
-  if (lastCompleted) {
-    const previousDay = Number(lastCompleted);
+    setIsComplete(
+      localStorage.getItem(completeKey) === "true"
+    );
 
-    if (previousDay === currentDay - 1) {
-      newStreak = streak + 1;
-    } else if (previousDay === currentDay) {
-      newStreak = streak;
+    const previousDay = Number(
+      localStorage.getItem(lastCompletedKey)
+    );
+
+    const savedStreak = Number(
+      localStorage.getItem(streakKey) || 0
+    );
+
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const previousDevotional =
+      devotionals[previousDay - 1];
+
+    const previousDate = previousDevotional
+      ? getDevotionalDate(
+          previousDevotional,
+          previousDay - 1
+        )
+      : null;
+
+    const validStreak =
+      previousDate &&
+      (
+        dateKey(previousDate) === dateKey(today) ||
+        dateKey(previousDate) === dateKey(yesterday)
+      );
+
+    setStreak(validStreak ? savedStreak : 0);
+    setSavedMessage("");
+  }, [todayIndex, journalKey, completeKey, today]);
+
+  function handleSaveJournal() {
+    if (!devotional) return;
+
+    try {
+      localStorage.setItem(journalKey, journalText);
+      setSavedMessage("Your journal entry has been saved.");
+    } catch {
+      setSavedMessage(
+        "Unable to save your entry. Please try again."
+      );
     }
   }
 
-  localStorage.setItem(completeKey, "true");
-  localStorage.setItem(lastCompletedKey, String(currentDay));
-  localStorage.setItem(streakKey, String(newStreak));
+  function handleMarkComplete() {
+    if (!devotional || isComplete) return;
 
-  setIsComplete(true);
-  setStreak(newStreak);
-};
+    if (localStorage.getItem(completeKey) === "true") {
+      setIsComplete(true);
+      return;
+    }
 
-const handleContinue = () => {
-  const nextDay = todayIndex + 1;
+    const lastCompleted = Number(
+      localStorage.getItem(lastCompletedKey)
+    );
 
-  localStorage.setItem("current-day", String(nextDay));
+    const savedStreak = Number(
+      localStorage.getItem(streakKey) || 0
+    );
 
-  window.location.reload();
-};
+    const currentDay = todayIndex + 1;
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const previousDevotional =
+      devotionals[lastCompleted - 1];
+
+    const previousDate = previousDevotional
+      ? getDevotionalDate(
+          previousDevotional,
+          lastCompleted - 1
+        )
+      : null;
+
+    let newStreak = 1;
+
+    if (lastCompleted === currentDay) {
+      newStreak = Math.max(savedStreak, 1);
+    } else if (
+      previousDate &&
+      dateKey(previousDate) === dateKey(yesterday)
+    ) {
+      newStreak = savedStreak + 1;
+    }
+
+    localStorage.setItem(completeKey, "true");
+    localStorage.setItem(
+      lastCompletedKey,
+      String(currentDay)
+    );
+    localStorage.setItem(streakKey, String(newStreak));
+
+    setIsComplete(true);
+    setStreak(newStreak);
+  }
+
+  const dateLabel = today
+    ? today.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "";
+
+  if (!today) {
+    return (
+      <main style={{
+        minHeight: "100vh",
+        backgroundColor: colors.cream,
+        color: colors.purple,
+        padding: "40px 20px",
+        textAlign: "center",
+      }}>
+        Preparing your devotional...
+      </main>
+    );
+  }
 
   return (
-    <main
-      style={{
-        minHeight: "100vh",
-        background: "linear-gradient(180deg, #0d1b2a 0%, #1b263b 100%)",
-        padding: "40px 20px",
-        display: "flex",
-        justifyContent: "center",
-      }}
-    >
-      <section
-        style={{
-          width: "100%",
-          maxWidth: "800px",
-          backgroundColor: "rgba(255,255,255,0.05)",
+    <main style={{
+      minHeight: "100vh",
+      backgroundColor: colors.cream,
+      color: colors.text,
+      padding: "24px 16px 100px",
+      fontFamily: "Arial, sans-serif",
+    }}>
+
+      <div style={{
+        width: "100%",
+        maxWidth: "760px",
+        margin: "0 auto",
+      }}>
+
+        {/* PAGE HEADER */}
+
+        <header style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "12px",
+          marginBottom: "24px",
+        }}>
+
+          <Link href="/" style={{
+            color: colors.purple,
+            textDecoration: "none",
+            fontWeight: "600",
+            fontSize: "14px",
+          }}>
+            ← Home
+          </Link>
+
+          <h1 style={{
+            ...headingStyle,
+            fontSize: "24px",
+            margin: 0,
+            textAlign: "center",
+          }}>
+            Daily Devotional
+          </h1>
+
+          <Link href="/devotionals" style={{
+            color: colors.softPurple,
+            textDecoration: "none",
+            fontSize: "14px",
+            fontWeight: "600",
+          }}>
+            Archive
+          </Link>
+
+        </header>
+
+        {/* MONTHLY THEME */}
+
+        <section style={{
+          backgroundColor: colors.purple,
+          color: colors.white,
           borderRadius: "20px",
-          padding: "32px",
-          color: "white",
-          boxShadow: "0 12px 30px rgba(0,0,0,0.25)",
-          border: "1px solid rgba(255,255,255,0.08)",
-        }}
-      >
-        <p
-          style={{
-            color: "#ffeb3b",
-            fontSize: "13px",
-            letterSpacing: "2px",
-            marginBottom: "10px",
-          }}
-        >
-          TODAY’S DEVOTIONAL
-        </p>
+          overflow: "hidden",
+          marginBottom: "24px",
+        }}>
 
-        <p
-          style={{
-            color: "#d9d9d9",
-            fontSize: "14px",
-            marginBottom: "8px",
-          }}
-        >
-          {dateLabel}
-        </p>
-
-        <p
-          style={{
-            color: "#d9d9d9",
-            fontSize: "14px",
-            marginBottom: "12px",
-          }}
-        >
-          Day {todayIndex + 1} of {devotionals.length}
-        </p>
-
-        <div
-          style={{
-            display: "flex",
-            gap: "10px",
-            flexWrap: "wrap",
-            marginBottom: "20px",
-            justifyContent: "center",
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: "rgba(255,255,255,0.06)",
-              padding: "10px 14px",
-              borderRadius: "999px",
-              fontSize: "14px",
-            }}
-          >
-            Streak: {streak} day{streak === 1 ? "" : "s"}
-          </div>
-
-          <div
-            style={{
-              backgroundColor: isComplete
-                ? "rgba(255,235,59,0.15)"
-                : "rgba(255,255,255,0.06)",
-              color: isComplete ? "#ffeb3b" : "white",
-              padding: "10px 14px",
-              borderRadius: "999px",
-              fontSize: "14px",
-            }}
-          >
-            {isComplete ? "Completed Today" : "Not Completed Yet"}
-          </div>
-        </div>
-
-        <h1
-          style={{
-            color: "#ffeb3b",
-            fontSize: "30px",
-            marginBottom: "10px",
-            lineHeight: "1.3",
-          }}
-        >
-          {devotional.week}
-        </h1>
-
-        <h2
-          style={{
-            fontSize: "22px",
-            marginBottom: "10px",
-            lineHeight: "1.4",
-          }}
-        >
-          {devotional.day}
-        </h2>
-
-        <p
-          style={{
-            fontStyle: "italic",
-            color: "#d9d9d9",
-            marginBottom: "24px",
-            lineHeight: "1.7",
-          }}
-        >
-          {devotional.scripture}
-        </p>
-
-        <div style={{ marginBottom: "24px" }}>
-          <p
-            style={{
-              color: "#ffeb3b",
-              fontSize: "13px",
-              letterSpacing: "2px",
-              marginBottom: "8px",
-            }}
-          >
-            REFLECTION
-          </p>
-
-          <p
-            style={{
-              fontSize: "17px",
-              lineHeight: "1.9",
-              margin: 0,
-            }}
-          >
-            {devotional.reflection}
-          </p>
-        </div>
-
-        <div
-          style={{
-            marginBottom: "20px",
-            padding: "20px",
-            backgroundColor: "rgba(255,255,255,0.06)",
-            borderRadius: "14px",
-          }}
-        >
-          <p
-            style={{
-              color: "#ffeb3b",
-              fontSize: "13px",
-              letterSpacing: "2px",
-              marginBottom: "8px",
-            }}
-          >
-            HEART WORK
-          </p>
-
-          <p
-            style={{
-              fontSize: "16px",
-              lineHeight: "1.7",
-              margin: 0,
-            }}
-          >
-            {devotional.heartWork}
-          </p>
-        </div>
-
-        <div
-          style={{
-            marginBottom: "20px",
-            padding: "20px",
-            backgroundColor: "rgba(255,255,255,0.06)",
-            borderRadius: "14px",
-          }}
-        >
-          <p
-            style={{
-              color: "#ffeb3b",
-              fontSize: "13px",
-              letterSpacing: "2px",
-              marginBottom: "8px",
-            }}
-          >
-            PRAYER FOCUS
-          </p>
-
-          <p
-            style={{
-              fontSize: "16px",
-              lineHeight: "1.7",
-              margin: 0,
-            }}
-          >
-            {devotional.prayerFocus}
-          </p>
-        </div>
-
-        <div
-          style={{
-            marginBottom: "24px",
-            padding: "20px",
-            backgroundColor: "rgba(255,255,255,0.06)",
-            borderRadius: "14px",
-          }}
-        >
-          <p
-            style={{
-              color: "#ffeb3b",
-              fontSize: "13px",
-              letterSpacing: "2px",
-              marginBottom: "8px",
-            }}
-          >
-            JOURNAL
-          </p>
-
-          <textarea
-            value={journalText}
-            onChange={(e) => setJournalText(e.target.value)}
-            placeholder="Write what God is showing you..."
-            style={{
-              width: "100%",
-              minHeight: "140px",
-              borderRadius: "10px",
-              border: "1px solid rgba(255,255,255,0.12)",
-              padding: "12px",
-              fontSize: "14px",
-              lineHeight: "1.6",
-              backgroundColor: "rgba(255,255,255,0.04)",
-              color: "white",
-              resize: "vertical",
-              boxSizing: "border-box",
-            }}
-          />
-
-          <div
-            style={{
-              display: "flex",
-              gap: "12px",
-              flexWrap: "wrap",
-              marginTop: "14px",
-            }}
-          >
-            <button
-              onClick={handleSaveJournal}
+          {monthlyTheme?.image_url && (
+            <img
+              src={monthlyTheme.image_url}
+              alt={monthlyTheme.title}
               style={{
-                backgroundColor: "#ffeb3b",
-                color: "#0d1b2a",
-                padding: "12px 18px",
-                borderRadius: "8px",
-                border: "none",
-                fontWeight: "700",
-                cursor: "pointer",
+                width: "100%",
+                aspectRatio: "16 / 9",
+                objectFit: "cover",
+                display: "block",
               }}
-            >
-              Save Journal
-            </button>
-
-            <button
-              onClick={handleMarkComplete}
-              disabled={isComplete}
-              style={{
-                backgroundColor: isComplete ? "#6b7280" : "#642a9d",
-                color: "white",
-                padding: "12px 18px",
-                borderRadius: "8px",
-                border: "none",
-                fontWeight: "700",
-                cursor: isComplete ? "default" : "pointer",
-              }}
-            >
-              {isComplete ? "Completed" : "Mark as Complete"}
-            </button>
-              <a
-  href="/devotionals"
-  style={{
-    backgroundColor: "#374151",
-    color: "white",
-    textDecoration: "none",
-    borderRadius: "8px",
-    padding: "12px 18px",
-    fontWeight: "700",
-    display: "inline-block",
-  }}
->
-  Revisit the Journey
-</a>
-          </div>
-
-          {savedMessage && (
-            <p
-              style={{
-                marginTop: "12px",
-                color: "#ffeb3b",
-                fontSize: "14px",
-              }}
-            >
-              {savedMessage}
-            </p>
+            />
           )}
-        </div>
 
-        <div style={{ marginTop: "30px" }}>
-          <a
-            href="/"
-            style={{
-              display: "inline-block",
-              color: "white",
-              textDecoration: "underline",
-              marginRight: "16px",
-            }}
-          >
-            ← Back to Home
-          </a>
+          <div style={{ padding: "26px" }}>
 
-  <button
-  onClick={handleContinue}
-  style={{
-    display: "inline-block",
-    backgroundColor: "#642a9d",
-    color: "white",
-    padding: "12px 18px",
-    borderRadius: "8px",
-    border: "none",
-    fontWeight: "600",
-    cursor: "pointer",
-    marginRight: "12px",
-  }}
->
-  Continue the Journey →
-</button>
+            <p style={{
+              color: "#E5C66B",
+              fontSize: "12px",
+              fontWeight: "700",
+              letterSpacing: "1.5px",
+              textTransform: "uppercase",
+              marginTop: 0,
+            }}>
+              {dateLabel}
+            </p>
 
-<button
-  disabled
-  style={{
-    display: "inline-block",
-    backgroundColor: "#6b7280",
-    color: "white",
-    padding: "12px 18px",
-    borderRadius: "8px",
-    border: "none",
-    fontWeight: "600",
-    cursor: "not-allowed",
-  }}
->
-  Next day unlocks tomorrow
-</button>
-        </div>
-      </section>
+            <h2 style={{
+              fontFamily: "Georgia, serif",
+              fontSize: "30px",
+              lineHeight: "1.3",
+              margin: "12px 0",
+              color: colors.white,
+            }}>
+              {monthlyTheme?.title ||
+                "Your Journey of Becoming"}
+            </h2>
+
+            {monthlyTheme?.scripture && (
+              <p style={{
+                fontStyle: "italic",
+                color: "#F1E8CE",
+                marginBottom: 0,
+              }}>
+                {monthlyTheme.scripture}
+              </p>
+            )}
+
+          </div>
+
+        </section>
+
+        {!devotional ? (
+
+          <section style={cardStyle}>
+
+            <h2 style={headingStyle}>
+              A Moment with God
+            </h2>
+
+            <p style={{ lineHeight: "1.8" }}>
+              Today's devotional is not available yet.
+              Take time to pray, reflect and revisit
+              a previous devotional.
+            </p>
+
+            <Link href="/devotionals" style={{
+              ...buttonStyle,
+              backgroundColor: colors.purple,
+              color: colors.white,
+            }}>
+              Revisit the Journey
+            </Link>
+
+          </section>
+
+        ) : (
+
+          <>
+
+            {/* SPIRITUAL PROGRESS */}
+
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+              gap: "12px",
+              marginBottom: "24px",
+            }}>
+
+              <div style={{
+                backgroundColor: colors.lavender,
+                borderRadius: "14px",
+                padding: "18px 10px",
+                textAlign: "center",
+              }}>
+
+                <p style={labelStyle}>Daily Streak</p>
+
+                <h2 style={{
+                  color: colors.purple,
+                  fontSize: "26px",
+                  margin: "8px 0",
+                }}>
+                  {streak} {streak === 1 ? "Day" : "Days"}
+                </h2>
+
+                <p style={{
+                  fontSize: "12px",
+                  color: colors.softPurple,
+                  marginBottom: 0,
+                }}>
+                  Stay consistent
+                </p>
+
+              </div>
+
+              <div style={{
+                backgroundColor: colors.softGold,
+                borderRadius: "14px",
+                padding: "18px 10px",
+                textAlign: "center",
+              }}>
+
+                <p style={labelStyle}>Today's Progress</p>
+
+                <h2 style={{
+                  color: colors.purple,
+                  fontSize: "20px",
+                  margin: "8px 0",
+                }}>
+                  {isComplete ? "✓ Completed" : "In Progress"}
+                </h2>
+
+                <p style={{
+                  fontSize: "12px",
+                  color: colors.softPurple,
+                  marginBottom: 0,
+                }}>
+                  Grow with intention
+                </p>
+
+              </div>
+
+            </div>
+
+            {/* DEVOTIONAL READING */}
+
+            <section style={cardStyle}>
+
+              <p style={labelStyle}>
+                Today's Devotional
+              </p>
+
+              <h2 style={{
+                ...headingStyle,
+                fontSize: "27px",
+              }}>
+                {devotional.week}
+              </h2>
+
+              <p style={{
+                fontWeight: "600",
+                color: colors.softPurple,
+                marginBottom: "22px",
+              }}>
+                {typeof devotional.day === "number"
+                  ? `Day ${devotional.day}`
+                  : devotional.day}
+              </p>
+
+              <div style={{
+                backgroundColor: colors.lavender,
+                borderLeft: `4px solid ${colors.purple}`,
+                borderRadius: "12px",
+                padding: "20px",
+                marginBottom: "28px",
+              }}>
+
+                <p style={labelStyle}>Scripture</p>
+
+                <p style={{
+                  fontFamily: "Georgia, serif",
+                  fontSize: "18px",
+                  fontStyle: "italic",
+                  color: colors.purple,
+                  lineHeight: "1.8",
+                  whiteSpace: "pre-wrap",
+                }}>
+                  {devotional.verse ||
+                    devotional.scripture}
+                </p>
+
+                {devotional.verse && (
+                  <p style={{
+                    color: colors.softPurple,
+                    fontWeight: "600",
+                    fontSize: "14px",
+                    marginBottom: 0,
+                  }}>
+                    {devotional.scripture}
+                  </p>
+                )}
+
+              </div>
+
+              <h2 style={headingStyle}>
+                Reflection
+              </h2>
+
+              <p style={{
+                lineHeight: "1.9",
+                fontSize: "16px",
+                whiteSpace: "pre-wrap",
+                marginBottom: 0,
+              }}>
+                {devotional.reflection}
+              </p>
+
+            </section>
+
+            {/* HEART WORK */}
+
+            <section style={{
+              ...cardStyle,
+              backgroundColor: colors.lavender,
+              border: "none",
+            }}>
+
+              <p style={labelStyle}>
+                Reflect & Apply
+              </p>
+
+              <h2 style={headingStyle}>
+                Heart Work
+              </h2>
+
+              <p style={{
+                lineHeight: "1.8",
+                fontSize: "16px",
+                whiteSpace: "pre-wrap",
+                marginBottom: 0,
+              }}>
+                {devotional.heartWork}
+              </p>
+
+            </section>
+
+            {/* PRAYER FOCUS */}
+
+            <section style={{
+              ...cardStyle,
+              backgroundColor: colors.softGold,
+              border: "none",
+            }}>
+
+              <p style={labelStyle}>
+                Fellowship with God
+              </p>
+
+              <h2 style={headingStyle}>
+                Prayer Focus
+              </h2>
+
+              <p style={{
+                lineHeight: "1.8",
+                fontSize: "16px",
+                whiteSpace: "pre-wrap",
+                marginBottom: 0,
+              }}>
+                {devotional.prayerFocus}
+              </p>
+
+            </section>
+
+            {/* BECOMING JOURNAL */}
+
+            <section style={cardStyle}>
+
+              <p style={labelStyle}>
+                Personal Reflection
+              </p>
+
+              <h2 style={headingStyle}>
+                My BEcoming Journal
+              </h2>
+
+              <p style={{
+                lineHeight: "1.7",
+                fontSize: "14px",
+                color: colors.softPurple,
+              }}>
+                Take a moment to record what God
+                is showing you today.
+              </p>
+
+              <textarea
+                aria-label="My BEcoming Journal entry"
+                value={journalText}
+                onChange={(e) =>
+                  setJournalText(e.target.value)
+                }
+                placeholder="What is God showing you today?"
+                style={{
+                  width: "100%",
+                  minHeight: "180px",
+                  borderRadius: "12px",
+                  border: "1px solid #D7C7E0",
+                  backgroundColor: "#FCFAFD",
+                  color: colors.text,
+                  padding: "16px",
+                  fontSize: "16px",
+                  lineHeight: "1.7",
+                  resize: "vertical",
+                  boxSizing: "border-box",
+                }}
+              />
+
+              <button
+                onClick={handleSaveJournal}
+                style={{
+                  ...buttonStyle,
+                  backgroundColor: colors.gold,
+                  color: colors.purple,
+                  marginTop: "16px",
+                }}
+              >
+                Save Journal Entry
+              </button>
+
+              {savedMessage && (
+                <p role="status" style={{
+                  color: colors.purple,
+                  fontSize: "14px",
+                  textAlign: "center",
+                  marginTop: "12px",
+                }}>
+                  {savedMessage}
+                </p>
+              )}
+
+              <button
+                onClick={handleMarkComplete}
+                disabled={isComplete}
+                style={{
+                  ...buttonStyle,
+                  backgroundColor: isComplete
+                    ? "#E0EAE2"
+                    : colors.purple,
+                  color: isComplete
+                    ? "#315B3A"
+                    : colors.white,
+                  marginTop: "12px",
+                  cursor: isComplete
+                    ? "default"
+                    : "pointer",
+                }}
+              >
+                {isComplete
+                  ? "✓ Devotional Completed"
+                  : "Mark as Complete"}
+              </button>
+
+              {isComplete && (
+                <p style={{
+                  color: colors.softPurple,
+                  fontSize: "14px",
+                  textAlign: "center",
+                  lineHeight: "1.7",
+                }}>
+                  Every step of obedience matters.
+                  Continue growing with intention.
+                </p>
+              )}
+
+              <p style={{
+                color: colors.softPurple,
+                fontSize: "12px",
+                lineHeight: "1.6",
+                marginBottom: 0,
+                textAlign: "center",
+              }}>
+                Journal entries and progress are currently
+                saved on this browser.
+              </p>
+
+            </section>
+
+          </>
+
+        )}
+
+        {/* PREVIOUS DEVOTIONALS */}
+
+        <section style={{
+          ...cardStyle,
+          textAlign: "center",
+        }}>
+
+          <h2 style={headingStyle}>
+            Revisit the Journey
+          </h2>
+
+          <p style={{
+            color: colors.softPurple,
+            fontSize: "14px",
+            lineHeight: "1.7",
+          }}>
+            Continue reflecting on previous devotionals
+            and revisit the truths that have strengthened
+            your journey.
+          </p>
+
+          <Link href="/devotionals" style={{
+            ...buttonStyle,
+            backgroundColor: colors.lavender,
+            color: colors.purple,
+          }}>
+            Explore Previous Devotionals
+          </Link>
+
+        </section>
+
+        {/* FOOTER */}
+
+        <footer style={{
+          textAlign: "center",
+          padding: "20px 0",
+          color: colors.softPurple,
+        }}>
+
+          <p style={{
+            fontFamily: "Georgia, serif",
+            fontSize: "20px",
+            color: colors.purple,
+            fontWeight: "600",
+            marginBottom: "8px",
+          }}>
+            Rise Higher. Become More.
+          </p>
+
+          <p style={{ fontSize: "12px" }}>
+            Ascent &amp; Becoming Institute
+          </p>
+
+          <Link href="/" style={{
+            color: colors.purple,
+            fontWeight: "600",
+            textDecoration: "none",
+            fontSize: "14px",
+          }}>
+            ← Return to Home
+          </Link>
+
+        </footer>
+
+      </div>
+
     </main>
   );
 }
