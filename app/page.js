@@ -551,37 +551,7 @@ useEffect(() => {
           </div>
         </section>
 
-        {/* PRIVACY AND ACCOUNT MANAGEMENT */}
-
-        <footer className="ab-footer">
-
-          <p>
-            ASCENT &amp; BEcoming Institute
-            <br />
-            Rise Higher. Become More.
-          </p>
-<p>
-  <a
-    href="https://www.michelleshifts.com"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    michelleshifts.com
-  </a>
-</p>
-          <a href="/privacy">
-            Privacy Policy
-          </a>
-
-          <a href="/account-deletion">
-            Account Deletion
-          </a>
-
-          <p>
-            &copy; {new Date().getFullYear()} Ascent &amp; BEcoming.
-          </p>
-
-        </footer>
+   
 
       </main>
 {/* LEGAL FOOTER */}
@@ -595,7 +565,22 @@ useEffect(() => {
     fontSize: "13px",
   }}
 >
-  <div
+  <p style={{ fontSize: "16px", fontWeight: "bold", color: "#facc15", marginBottom: "8px" }}>
+  Ascent &amp; Becoming Institute
+</p>
+
+<p style={{ marginBottom: "16px" }}>
+  <a
+    href="https://www.michelleshifts.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    style={{ color: "#facc15", textDecoration: "underline" }}
+  >
+    www.michelleshifts.com
+  </a>
+</p>
+      
+      <div
     style={{
       display: "flex",
       justifyContent: "center",
