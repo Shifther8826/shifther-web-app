@@ -1,6 +1,7 @@
+
 export const metadata = {
-  title: "Privacy Policy | SHIFTHer App",
-  description: "Privacy Policy for the SHIFTHer App",
+  title: "Privacy Policy | Ascent & Becoming Institute",
+  description: "Privacy Policy for the Ascent & Becoming Institute App",
 };
 
 export default function PrivacyPolicyPage() {
@@ -29,123 +30,170 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
 
+        <p style={{ color: "#facc15", fontWeight: "bold" }}>
+          Ascent & Becoming Institute
+        </p>
+
         <p style={{ marginBottom: "24px", color: "#e5e7eb" }}>
-          Effective Date: May 12, 2026
+          Originally Effective: May 12, 2026
+          <br />
+          Last Updated: December 24, 2026
         </p>
 
         <p>
-          SHIFTHer App respects your privacy. This Privacy Policy explains how
-          we collect, use, store, and protect information when you use the
-          SHIFTHer App, website, resources, devotionals, decrees, and related
-          services.
+          Ascent & Becoming Institute respects your privacy. This Privacy
+          Policy explains how we collect, use, store, and protect information
+          when you use our app, website, devotionals, weekly decrees,
+          spiritual development resources, and related services.
         </p>
 
         <h2 style={headingStyle}>1. Information We Collect</h2>
 
         <p>
-          When you use the SHIFTHer App, we may collect information such as your
-          name, email address, login information, saved content, app activity,
-          and any information you voluntarily submit through forms, prayer
-          requests, journal features, or other interactive areas of the app.
+          Depending on the features you use, we may collect the following
+          information:
+        </p>
+
+        <ul>
+          <li>Name and email address</li>
+          <li>Account identifiers and authentication information</li>
+          <li>Saved decrees, favorites, and other saved content</li>
+          <li>App activity and usage information</li>
+          <li>Prayer requests and voluntarily submitted information</li>
+          <li>Reflections or journal entries, where available</li>
+          <li>Device, browser, and technical information</li>
+        </ul>
+
+        <h2 style={headingStyle}>2. Account Authentication and Google Sign-In</h2>
+
+        <p>
+          Ascent & Becoming Institute uses Clerk to provide account
+          registration, authentication, and account management.
         </p>
 
         <p>
-          We may also collect basic technical information such as device type,
-          browser type, pages visited, and general usage data to help improve the
-          app experience.
+          If you choose to sign in using Google, we may receive basic
+          account information authorized by you, such as your name,
+          email address, profile image, and account identifier.
+          This information is used to authenticate your account and
+          provide access to app features.
         </p>
 
-        <h2 style={headingStyle}>2. How We Use Your Information</h2>
+        <p>
+          We do not receive your Google account password. Google
+          authentication is managed through Google and Clerk.
+        </p>
+
+        <h2 style={headingStyle}>3. How We Use Your Information</h2>
 
         <p>We use your information to:</p>
 
         <ul>
-          <li>Provide access to the SHIFTHer App and its features</li>
-          <li>Allow users to sign in and manage their account</li>
-          <li>Display devotionals, decrees, resources, and saved content</li>
+          <li>Provide access to the app and its features</li>
+          <li>Authenticate users and manage accounts</li>
+          <li>Provide devotionals, decrees, and spiritual resources</li>
+          <li>Maintain saved content and account preferences</li>
           <li>Improve app functionality and user experience</li>
-          <li>Respond to support requests, prayer requests, or inquiries</li>
-          <li>Communicate important updates about the app</li>
-          <li>Maintain safety, security, and proper use of the app</li>
+          <li>Respond to support requests and prayer requests</li>
+          <li>Communicate important service updates</li>
+          <li>Maintain platform security and prevent misuse</li>
         </ul>
 
-        <h2 style={headingStyle}>3. Third-Party Services</h2>
+        <h2 style={headingStyle}>4. Third-Party Service Providers</h2>
 
         <p>
-          The SHIFTHer App may use trusted third-party services to operate the
-          app, including authentication, hosting, database storage, analytics,
-          and communication tools.
+          We use third-party service providers to support the operation,
+          authentication, hosting, and storage of the app.
         </p>
-
-        <p>These services may include:</p>
 
         <ul>
-          <li>Clerk for account authentication and sign-in</li>
-          <li>Supabase for database and storage services</li>
-          <li>Vercel for app hosting and deployment</li>
-          <li>Google services where applicable for forms, links, or app distribution</li>
+          <li>Clerk: account authentication and management</li>
+          <li>Supabase: database and storage services</li>
+          <li>Vercel: application hosting and deployment</li>
+          <li>Google: optional sign-in and external forms</li>
         </ul>
 
         <p>
-          These third-party providers may process limited user information as
-          needed to provide their services. We do not sell your personal
-          information.
-        </p>
-
-        <h2 style={headingStyle}>4. Prayer Requests and Submitted Content</h2>
-
-        <p>
-          If you submit a prayer request, reflection, form response, or other
-          personal content through the app, that information may be received and
-          reviewed by SHIFTHer App leadership or support personnel for the
-          purpose of responding, praying, providing support, or improving the
-          app experience.
+          These providers may process information necessary to deliver
+          their respective services and are subject to their own
+          applicable privacy policies.
         </p>
 
         <p>
-          Please do not submit sensitive personal information that you do not
-          want reviewed by the SHIFTHer App team.
+          We do not sell, rent, or trade your personal information.
         </p>
 
-        <h2 style={headingStyle}>5. Saved Content and App Activity</h2>
+        <h2 style={headingStyle}>5. Prayer Requests and Submitted Content</h2>
 
         <p>
-          The app may allow you to save devotionals, decrees, resources, or other
-          content. This information may be stored so that you can access it
-          within your account.
+          Information voluntarily submitted through prayer requests,
+          forms, reflections, or other interactive features may be
+          processed or reviewed by authorized personnel when necessary
+          to respond to requests, provide support, or operate the app.
         </p>
 
-        <h2 style={headingStyle}>6. Data Sharing</h2>
-
         <p>
-          We do not sell, rent, or trade your personal information. We may share
-          limited information with trusted service providers only as necessary
-          to operate the app, comply with legal requirements, protect user
-          safety, or maintain the security of the platform.
+          Please exercise discretion when submitting sensitive personal,
+          medical, financial, or confidential information. The app is
+          not intended to serve as a confidential clinical record or
+          emergency support service.
         </p>
 
-        <h2 style={headingStyle}>7. Data Security</h2>
+        <h2 style={headingStyle}>6. Saved Content and App Activity</h2>
 
         <p>
-          We take reasonable steps to protect your information from unauthorized
-          access, misuse, loss, or disclosure. However, no online platform can
-          guarantee complete security.
+          The app may allow you to save decrees, devotionals, favorites,
+          and other resources. Saved information may be associated with
+          your account so that you can access it when you return.
         </p>
 
-        <h2 style={headingStyle}>8. Children’s Privacy</h2>
-
         <p>
-          The SHIFTHer App is not directed to children under the age of 13. We do
-          not knowingly collect personal information from children under 13. If
-          we become aware that information from a child under 13 has been
-          collected, we will take steps to delete it.
+          App activity information may also be used to support
+          functionality, understand engagement, and improve the
+          overall user experience.
         </p>
 
-        <h2 style={headingStyle}>9. Account Deletion and Data Requests</h2>
+        <h2 style={headingStyle}>7. Data Sharing</h2>
 
         <p>
-          Users may request account deletion or removal of personal data by
-          contacting us at:
+          We may share information with service providers as necessary
+          to operate the app, comply with legal obligations, protect
+          user safety, or maintain the security of the platform.
+        </p>
+
+        <h2 style={headingStyle}>8. Data Security and Retention</h2>
+
+        <p>
+          We take reasonable steps to protect personal information
+          against unauthorized access, misuse, loss, and disclosure.
+          However, no online platform can guarantee complete security.
+        </p>
+
+        <p>
+          Personal information may be retained for as long as necessary
+          to provide our services, maintain accounts, resolve disputes,
+          comply with legal obligations, and protect platform security.
+        </p>
+
+        <h2 style={headingStyle}>9. Children's Privacy</h2>
+
+        <p>
+          The Ascent & Becoming Institute App is not directed to
+          children under the age of 13. We do not knowingly collect
+          personal information from children under 13.
+        </p>
+
+        <p>
+          If we become aware that personal information from a child
+          under 13 has been collected, we will take appropriate steps
+          to delete it.
+        </p>
+
+        <h2 style={headingStyle}>10. Account Deletion and Privacy Requests</h2>
+
+        <p>
+          Users may request access to, correction of, or deletion of
+          their personal information by contacting us at:
         </p>
 
         <p>
@@ -156,26 +204,65 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <p>
-          Please include the email address connected to your SHIFTHer App
-          account so we can locate and process your request.
-        </p>
-
-        <h2 style={headingStyle}>10. Changes to This Policy</h2>
-
-        <p>
-          We may update this Privacy Policy from time to time. Updates will be
-          posted on this page with a revised effective date.
-        </p>
-
-        <h2 style={headingStyle}>11. Contact Us</h2>
-
-        <p>
-          If you have questions about this Privacy Policy or how your information
-          is handled, contact us at:
+          Please include the email address associated with your account.
+          We may need to verify your identity before processing a
+          request.
         </p>
 
         <p>
-          <strong>SHIFTHer App</strong>
+          Account deletion information is available on our{" "}
+          <a href="/account-deletion" style={linkStyle}>
+            Account Deletion page
+          </a>.
+        </p>
+
+        <p>
+          Certain information may be retained when required by law
+          or for legitimate security and legal purposes.
+        </p>
+
+        <h2 style={headingStyle}>11. External Links</h2>
+
+        <p>
+          Our app may contain links to external websites, videos,
+          registration forms, and other resources. We are not
+          responsible for the privacy practices of independently
+          operated third-party websites.
+        </p>
+
+        <h2 style={headingStyle}>12. Nature of Our Services</h2>
+
+        <p>
+          Ascent & Becoming Institute provides Christian spiritual
+          development, educational, inspirational, and personal
+          growth resources.
+        </p>
+
+        <p>
+          These resources are not a substitute for professional
+          medical care, psychological treatment, or emergency
+          assistance.
+        </p>
+
+        <h2 style={headingStyle}>13. Changes to This Policy</h2>
+
+        <p>
+          We may update this Privacy Policy as our services evolve.
+          Updates will be posted on this page with a revised
+          last-updated date.
+        </p>
+
+        <h2 style={headingStyle}>14. Contact Us</h2>
+
+        <p>
+          If you have questions about this Privacy Policy or how
+          your personal information is handled, please contact us.
+        </p>
+
+        <p>
+          <strong>Ascent & Becoming Institute</strong>
+          <br />
+          Rise Higher. Become More.
           <br />
           Email:{" "}
           <a href="mailto:info@michelleshifts.com" style={linkStyle}>
@@ -183,14 +270,14 @@ export default function PrivacyPolicyPage() {
           </a>
           <br />
           Website:{" "}
-          <a href="https://michelleshifts.com" style={linkStyle}>
-            https://michelleshifts.com
+          <a href="https://www.michelleshifts.com" style={linkStyle}>
+            www.michelleshifts.com
           </a>
         </p>
 
         <div style={{ marginTop: "32px" }}>
           <a href="/" style={buttonStyle}>
-            Back to SHIFTHer App
+            Back to Ascent & Becoming
           </a>
         </div>
       </section>
