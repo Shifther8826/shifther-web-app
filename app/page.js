@@ -584,7 +584,54 @@ useEffect(() => {
         </footer>
 
       </main>
+{/* LEGAL FOOTER */}
+<footer
+  style={{
+    backgroundColor: "#2b0a3d",
+    color: "#e5e7eb",
+    textAlign: "center",
+    padding: "24px 16px 100px",
+    marginTop: "32px",
+    fontSize: "13px",
+  }}
+>
+  <div
+    style={{
+      display: "flex",
+      justifyContent: "center",
+      flexWrap: "wrap",
+      gap: "16px",
+      marginBottom: "20px",
+    }}
+  >
+    <a href="/privacy" style={{ color: "#facc15" }}>
+      Privacy Policy
+    </a>
 
+    <a href="/terms" style={{ color: "#facc15" }}>
+      Terms of Service
+    </a>
+
+    <a href="/account-deletion" style={{ color: "#facc15" }}>
+      Account Deletion
+    </a>
+  </div>
+
+  <div
+    style={{
+      borderTop: "1px solid rgba(255,255,255,0.15)",
+      paddingTop: "20px",
+    }}
+  >
+    <p>
+      © 2027 Ascent &amp; Becoming Institute
+    </p>
+
+    <p style={{ color: "#facc15", marginTop: "8px" }}>
+      Rise Higher. Become More.
+    </p>
+  </div>
+</footer>
       {/* BOTTOM NAVIGATION */}
 
       <nav
