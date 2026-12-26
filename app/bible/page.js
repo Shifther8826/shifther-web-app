@@ -2,12 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useUser } from "@clerk/nextjs";
-import { createClient } from "@supabase/supabase-js";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-);
 
 const curatedScriptures = [
   {
@@ -99,24 +93,40 @@ export default function BiblePage() {
   }, [search]);
 
   useEffect(() => {
+    let active = true;
+    setSavedVerses([]);
+
     async function loadSavedVerses() {
       if (!isLoaded || !user) return;
 
-      const { data, error } = await supabase
-        .from("saved_scriptures")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
+      try {
+        const response = await fetch("/api/saved-scriptures", {
+          method: "GET",
+          cache: "no-store",
+        });
 
-      if (error) {
-        console.error("Error loading saved scriptures:", error);
-        return;
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error("Unable to load saved scriptures.");
+        }
+
+        if (active) {
+          setSavedVerses(result.data || []);
+        }
+      } catch (error) {
+        if (active) {
+          console.error("Error loading saved scriptures:", error);
+          setStatusMessage("Unable to load saved scriptures.");
+        }
       }
-
-      setSavedVerses(data || []);
     }
 
     loadSavedVerses();
+
+    return () => {
+      active = false;
+    };
   }, [isLoaded, user]);
 
   async function lookupBibleReference() {
@@ -172,53 +182,70 @@ export default function BiblePage() {
       return;
     }
 
-    const { error } = await supabase.from("saved_scriptures").upsert(
-      {
-        user_id: user.id,
-        verse_reference: selectedVerse.reference,
-        verse_text: selectedVerse.text,
-        topic: selectedVerse.topic,
-        reflection_prompt: selectedVerse.prompt,
-      },
-      {
-        onConflict: "user_id,verse_reference",
+    try {
+      const response = await fetch("/api/saved-scriptures", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          verse_reference: selectedVerse.reference,
+          verse_text: selectedVerse.text,
+          topic: selectedVerse.topic,
+          reflection_prompt: selectedVerse.prompt,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to save scripture.");
       }
-    );
 
-    if (error) {
-      console.error("Error saving scripture:", error);
-      setStatusMessage("This scripture could not be saved. Please try again.");
-      return;
+      setStatusMessage("Scripture saved.");
+
+      const refreshResponse = await fetch("/api/saved-scriptures", {
+        method: "GET",
+        cache: "no-store",
+      });
+
+      if (!refreshResponse.ok) {
+        setStatusMessage("Scripture saved, but unable to refresh the list.");
+        return;
+      }
+
+      const result = await refreshResponse.json();
+      setSavedVerses(result.data || []);
+
+    } catch (error) {
+      console.error("Error saving or refreshing scripture:", error);
+      setStatusMessage("Unable to complete the request. Please try again.");
     }
-
-    setStatusMessage("Scripture saved.");
-
-    const { data } = await supabase
-      .from("saved_scriptures")
-      .select("*")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false });
-
-    setSavedVerses(data || []);
   }
 
   async function removeSavedVerse(id) {
     if (!user) return;
 
-    const { error } = await supabase
-      .from("saved_scriptures")
-      .delete()
-      .eq("id", id)
-      .eq("user_id", user.id);
+    try {
+      const response = await fetch(
+        `/api/saved-scriptures?id=${encodeURIComponent(id)}`,
+        {
+          method: "DELETE",
+          cache: "no-store",
+        }
+      );
 
-    if (error) {
+      if (!response.ok) {
+        throw new Error("Unable to remove scripture.");
+      }
+
+      setSavedVerses((prev) =>
+        prev.filter((item) => item.id !== id)
+      );
+
+      setStatusMessage("Scripture removed.");
+    } catch (error) {
       console.error("Error removing scripture:", error);
       setStatusMessage("This scripture could not be removed.");
-      return;
     }
-
-    setSavedVerses((prev) => prev.filter((item) => item.id !== id));
-    setStatusMessage("Scripture removed.");
   }
 
   return (
