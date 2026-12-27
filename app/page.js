@@ -551,40 +551,72 @@ useEffect(() => {
           </div>
         </section>
 
-        {/* PRIVACY AND ACCOUNT MANAGEMENT */}
+   
 
-        <footer className="ab-footer">
+      </main>
+{/* LEGAL FOOTER */}
+<footer
+  style={{
+    backgroundColor: "#2b0a3d",
+    color: "#e5e7eb",
+    textAlign: "center",
+    padding: "24px 16px 100px",
+    marginTop: "32px",
+    fontSize: "13px",
+  }}
+>
+  <p style={{ fontSize: "16px", fontWeight: "bold", color: "#facc15", marginBottom: "8px" }}>
+  Ascent &amp; Becoming Institute
+</p>
 
-          <p>
-            ASCENT &amp; BEcoming Institute
-            <br />
-            Rise Higher. Become More.
-          </p>
-<p>
+<p style={{ marginBottom: "16px" }}>
   <a
     href="https://www.michelleshifts.com"
     target="_blank"
     rel="noopener noreferrer"
+    style={{ color: "#facc15", textDecoration: "underline" }}
   >
-    michelleshifts.com
+    www.michelleshifts.com
   </a>
 </p>
-          <a href="/privacy">
-            Privacy Policy
-          </a>
+      
+      <div
+    style={{
+      display: "flex",
+      justifyContent: "center",
+      flexWrap: "wrap",
+      gap: "16px",
+      marginBottom: "20px",
+    }}
+  >
+    <a href="/privacy" style={{ color: "#facc15" }}>
+      Privacy Policy
+    </a>
 
-          <a href="/account-deletion">
-            Account Deletion
-          </a>
+    <a href="/terms" style={{ color: "#facc15" }}>
+      Terms of Service
+    </a>
 
-          <p>
-            &copy; {new Date().getFullYear()} Ascent &amp; BEcoming.
-          </p>
+    <a href="/account-deletion" style={{ color: "#facc15" }}>
+      Account Deletion
+    </a>
+  </div>
 
-        </footer>
+  <div
+    style={{
+      borderTop: "1px solid rgba(255,255,255,0.15)",
+      paddingTop: "20px",
+    }}
+  >
+    <p>
+      © 2027 Ascent &amp; Becoming Institute
+    </p>
 
-      </main>
-
+    <p style={{ color: "#facc15", marginTop: "8px" }}>
+      Rise Higher. Become More.
+    </p>
+  </div>
+</footer>
       {/* BOTTOM NAVIGATION */}
 
       <nav
