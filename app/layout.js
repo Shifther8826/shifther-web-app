@@ -1,5 +1,5 @@
 import { ClerkProvider } from "@clerk/nextjs";
-
+import "./globals.css";
 export const metadata = {
   title: "Ascent & Becoming App",
   description: "Ascent & Becoming devotional and prayer app",

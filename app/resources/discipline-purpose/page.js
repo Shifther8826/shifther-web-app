@@ -2,14 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/nextjs";
-import { createClient } from "@supabase/supabase-js";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-);
-
-const RESOURCE_SLUG = "discipline-purpose";
+const REFLECTIONS_API = "/api/resource-reflections";
 
 export default function DisciplinePurposePage() {
   const { user, isLoaded } = useUser();
@@ -78,34 +71,54 @@ export default function DisciplinePurposePage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
+
     async function loadAnswers() {
       if (!isLoaded) return;
+
+      setAnswers({});
+      setStatusMessage("");
 
       if (!user) {
         setLoadingAnswers(false);
         return;
       }
 
-      const { data, error } = await supabase
-        .from("resource_reflections")
-        .select("answers")
-        .eq("user_id", user.id)
-        .eq("resource_slug", RESOURCE_SLUG)
-        .maybeSingle();
+      setLoadingAnswers(true);
 
-      if (error) {
-        console.error("Error loading worksheet:", error);
-        setStatusMessage("There was a problem loading your saved reflection.");
+      try {
+        const response = await fetch(REFLECTIONS_API, {
+          method: "GET",
+          cache: "no-store",
+        });
+
+        if (!response.ok) {
+          throw new Error("Unable to load reflection.");
+        }
+
+        const result = await response.json();
+
+        if (!cancelled) {
+          setAnswers(result.data?.answers ?? result.answers ?? {});
+        }
+      } catch {
+        if (!cancelled) {
+          setStatusMessage(
+            "There was a problem loading your saved reflection."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLoadingAnswers(false);
+        }
       }
-
-      if (data?.answers) {
-        setAnswers(data.answers);
-      }
-
-      setLoadingAnswers(false);
     }
 
     loadAnswers();
+
+    return () => {
+      cancelled = true;
+    };
   }, [isLoaded, user]);
 
   function handleChange(prompt, value) {
@@ -122,59 +135,64 @@ export default function DisciplinePurposePage() {
       return;
     }
 
+    if (loadingAnswers || saving) return;
+
     setSaving(true);
     setStatusMessage("");
 
-    const { error } = await supabase.from("resource_reflections").upsert(
-      {
-        user_id: user.id,
-        resource_slug: RESOURCE_SLUG,
-        answers,
-        updated_at: new Date().toISOString(),
-      },
-      {
-        onConflict: "user_id,resource_slug",
+    try {
+      const response = await fetch(REFLECTIONS_API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ answers }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to save reflection.");
       }
-    );
 
-    if (error) {
-      console.error("Error saving worksheet:", error);
-      setStatusMessage("Your reflection could not be saved. Please try again.");
-    } else {
       setStatusMessage("Your reflection has been saved.");
+    } catch {
+      setStatusMessage(
+        "Your reflection could not be saved. Please try again."
+      );
+    } finally {
+      setSaving(false);
     }
-
-    setSaving(false);
   }
 
   async function clearAnswers() {
-    setAnswers({});
+    if (loadingAnswers || saving) return;
+
     setStatusMessage("");
 
     if (!user) {
+      setAnswers({});
       setStatusMessage("Worksheet cleared on this screen.");
       return;
     }
 
-    const { error } = await supabase
-      .from("resource_reflections")
-      .upsert(
-        {
-          user_id: user.id,
-          resource_slug: RESOURCE_SLUG,
-          answers: {},
-          updated_at: new Date().toISOString(),
-        },
-        {
-          onConflict: "user_id,resource_slug",
-        }
-      );
+    setSaving(true);
 
-    if (error) {
-      console.error("Error clearing worksheet:", error);
-      setStatusMessage("There was a problem clearing your saved reflection.");
-    } else {
+    try {
+      const response = await fetch(REFLECTIONS_API, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        throw new Error("Unable to clear reflection.");
+      }
+
+      setAnswers({});
       setStatusMessage("Your worksheet has been cleared.");
+    } catch {
+      setStatusMessage(
+        "There was a problem clearing your saved reflection."
+      );
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -219,7 +237,7 @@ export default function DisciplinePurposePage() {
 
           {!user && isLoaded && (
             <div style={warningBox}>
-              Please sign in to save your reflection to your SHIFTHer account.
+              Please sign in to save your reflection to your Ascent & Becoming Institute account.
             </div>
           )}
         </div>
@@ -300,7 +318,7 @@ export default function DisciplinePurposePage() {
             lineHeight: "1.6",
           }}
         >
-          Your saved reflection is connected to your signed-in SHIFTHer account.
+          Your saved reflection is connected to your Ascent & Becoming Institute account.
         </p>
       </section>
     </main>
