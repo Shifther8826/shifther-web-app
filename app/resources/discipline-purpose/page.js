@@ -237,7 +237,7 @@ export default function DisciplinePurposePage() {
 
           {!user && isLoaded && (
             <div style={warningBox}>
-              Please sign in to save your reflection to your SHIFTHer account.
+              Please sign in to save your reflection to your Ascent & Becoming Institute account.
             </div>
           )}
         </div>
@@ -318,7 +318,7 @@ export default function DisciplinePurposePage() {
             lineHeight: "1.6",
           }}
         >
-          Your saved reflection is connected to your signed-in SHIFTHer account.
+          Your saved reflection is connected to your Ascent & Becoming Institute account.
         </p>
       </section>
     </main>
