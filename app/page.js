@@ -7,6 +7,7 @@ import {
   SignedIn,
   SignedOut,
   UserButton,
+  useClerk,
 } from "@clerk/nextjs";
 import { supabase } from "../lib/supabase";
 const prayerUrl =
@@ -140,6 +141,7 @@ function Icon({ name }) {
 }
 
 export default function HomePage() {
+    const { openUserProfile, openSignIn } = useClerk();
   const [today, setToday] = useState(null);
   const [month, setMonth] = useState(null);
 
@@ -650,10 +652,25 @@ useEffect(() => {
             <span>Resources</span>
           </a>
 
-          <a href="#account">
-            <Icon name="user" />
-            <span>Account</span>
-          </a>
+         <SignedIn>
+  <button
+    type="button"
+    onClick={() => openUserProfile()}
+  >
+    <Icon name="user" />
+    <span>Account</span>
+  </button>
+</SignedIn>
+
+<SignedOut>
+  <button
+    type="button"
+    onClick={() => openSignIn()}
+  >
+    <Icon name="user" />
+    <span>Account</span>
+  </button>
+</SignedOut>
 
         </div>
 
